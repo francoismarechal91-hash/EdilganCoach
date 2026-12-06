@@ -2392,15 +2392,28 @@ html .dph a.credit,html .dph span.credit{color:#fff!important;text-decoration:no
 /* icône dessinée de chaque aliment du journal */
 #journal .jl .n{display:flow-root}
 #journal .jl .n>.jico{float:left;position:relative;width:44px;height:44px;margin:1px 12px 1px 0;border-radius:12px;overflow:hidden}
+#journal .jico>.dph.jph{display:block;position:absolute;inset:0;aspect-ratio:auto;border-radius:12px}
+#journal .jico .credit,#journal .jico .phchg{display:none}
 @media (prefers-reduced-motion:reduce){.dph .phimg,.dph .phil{transition:opacity .2s linear!important;transform:none!important;filter:none!important}}
 html[data-fx=off] .dph .phimg,html[data-fx=off] .dph .phil{transition:none!important;transform:none!important;filter:none!important}
-.phil.il10{background:radial-gradient(125% 100% at 25% 15%,var(--b1) 0%,var(--b2) 100%)}
-.phil.il10::before,.phil.il10::after{content:"";position:absolute;inset:0;pointer-events:none}
-.phil.il10[data-pat=lin]::before{background:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 2px,transparent 2px 7px),repeating-linear-gradient(-45deg,rgba(0,0,0,.035) 0 2px,transparent 2px 7px)}
-.phil.il10[data-pat=vichy]::before{background:linear-gradient(90deg,rgba(255,255,255,.17) 50%,transparent 0) 0 0/16px 16px,linear-gradient(rgba(255,255,255,.17) 50%,transparent 0) 0 0/16px 16px}
-.phil.il10::after{background:radial-gradient(closest-side,transparent 62%,rgba(40,20,10,.10))}
-.phil.il10 svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.phil.il10 .phfl{z-index:2}
+/* v3 : plus aucun dessin — fond neutre animé (couleur du thème) pendant la recherche de la photo */
+.phil.phsk{background:var(--fill2,var(--fill));overflow:hidden}
+.phil.phsk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,color-mix(in srgb,var(--ink) 9%,transparent) 50%,transparent 80%);transform:translateX(-100%);animation:phsk10 1.3s ease-in-out infinite}
+@keyframes phsk10{to{transform:translateX(100%)}}
+.dph.phwait .phil.phsk::after,html[data-fx=off] .phil.phsk::after{animation:none;opacity:0}
+@media (prefers-reduced-motion:reduce){.phil.phsk::after{animation:none;opacity:0}}
+/* bouton discret « Changer de photo » */
+.dph .phchg{position:absolute;z-index:4;left:6px;top:6px;width:34px;height:34px;min-height:0;min-width:0;padding:0;border:0;border-radius:999px;display:grid;place-items:center;background:rgba(18,12,8,.5);color:#fff;box-shadow:none;opacity:.88}
+.dph .phchg::before{content:"";position:absolute;inset:-6px}
+.dph .phchg svg{width:18px;height:18px}
+.dph.mini .phchg{left:auto;right:3px;top:auto;bottom:3px;width:26px;height:26px}.dph.mini .phchg svg{width:14px;height:14px}
+.dph .phchg:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.phgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.phcand{position:relative;aspect-ratio:1;padding:0;min-height:0;border:0;border-radius:var(--rad-in,14px);overflow:hidden;background:var(--fill2,var(--fill))}
+.phcand img{width:100%;height:100%;object-fit:cover;display:block}
+.phcand small{position:absolute;left:4px;bottom:4px;font-size:11px;padding:1px 6px;border-radius:999px;background:rgba(18,12,8,.6);color:#fff}
+.phcand.phsk{display:block;background:linear-gradient(100deg,var(--fill) 30%,var(--fill2,var(--fill)) 50%,var(--fill) 70%) 0 0/300% 100%;animation:dskl 1.3s linear infinite}
+a.phgoo{display:inline-flex;align-items:center;text-decoration:none}
 /* === fin ag10_images === */
 /* === ag10_ux === */
 /* praticité : bouton « + Noter » (zone du pouce), feuilles Noter / Chercher, raccourcis du profil,
@@ -10148,7 +10161,8 @@ const TH10=(()=>{
  return api;
 })();
 /* === ag10_images === */
-/* --- illustrations de secours dessinées (vue de dessus, style « nappe et assiette »), selon le type de plat ou d'aliment --- */
+/* --- v2 : plus aucune illustration dessinée (demande du propriétaire : toujours une PHOTO). On garde la détection du type de plat
+       (sert à chercher une photo de catégorie) ; pendant le chargement : fond neutre animé (shimmer) --- */
 const ILL10=(()=>{
   const mb=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   const f=x=>Math.round(x*10)/10;
@@ -10186,125 +10200,13 @@ const ILL10=(()=>{
   ];
   const cat=(name,course)=>{const n=N(name);if(course==='sauce'||/^(sauce|vinaigrette|mayonnaise|aioli|pesto|tzatziki|guacamole|ketchup|salsa|chimichurri|raita|tahini|coulis|dip)\b/.test(n))return 'sauce';for(const [k,re] of CAT)if(re.test(n))return k;
     return course==='dessert'?'dessert':course==='entree'?'entree':course==='boisson'?'boisson':course==='fruit'?'fruit':'plat'};
-  /* fonds de nappe : 2 tons doux par catégorie (lisibles en clair comme en sombre) */
-  const BG={soupe:['#f2b896','#cf6f4e'],salade:['#cfe5bd','#7fb07f'],pates:['#f6dca6','#e1a75c'],riz:['#f7e2a5','#d7a648'],pizza:['#f6b8a0','#d0644a'],
-    burger:['#f8d396','#de9442'],sushi:['#c3d6e4','#6a8eac'],dumpling:['#c6e3d3','#64a08b'],poisson:['#bfe1ea','#5a9fb8'],fruitsmer:['#f8c4b2','#db8167'],
-    oeuf:['#fbe9ad','#efc456'],volaille:['#f6d3a1','#d99553'],viande:['#efb7a4','#b45c48'],ragout:['#efc0a0','#b8643f'],curry:['#f6d08a','#d98a32'],gratin:['#f5ddb0','#cf9a58'],
-    legumes:['#d3e8b8','#82b35f'],frites:['#f9e2a0','#e3ab44'],pain:['#f3ddb6','#c99a5e'],crepe:['#f9e7c2','#e2b371'],gateau:['#f8cdd7','#d98aa0'],
-    creme:['#e8dbf4','#a993cc'],chocolat:['#e3c3ac','#94634b'],fruit:['#ffd9bf','#f0936f'],boisson:['#c9ece2','#62b5a2'],fromage:['#f8e8b2','#dcb455'],
-    cereales:['#f1e5cd','#c9ab7c'],sauce:['#f3e2c4','#cf9f62'],plat:['#f4d6b8','#d08a5f'],entree:['#d7ebc4','#8dbb73'],dessert:['#f6d0dc','#d98fa6']};
-  /* ---------- briques ---------- */
-  const sh=(x,y,rx,ry)=>`<ellipse cx="${f(x+2)}" cy="${f(y+4)}" rx="${f(rx)}" ry="${f(ry)}" fill="#3b2314" opacity=".2"/>`;
-  const plate=(x,y,r)=>sh(x,y,r,r*.97)+`<circle cx="${x}" cy="${y}" r="${r}" fill="#fffdf8"/><circle cx="${x}" cy="${y}" r="${f(r*.74)}" fill="#f3eee5"/><circle cx="${x}" cy="${y}" r="${f(r*.74)}" fill="none" stroke="#e2d9ca" stroke-width=".9"/>`;
-  const bowl=(x,y,r,cer,food)=>sh(x,y,r,r*.97)+`<circle cx="${x}" cy="${y}" r="${r}" fill="${cer}"/><circle cx="${x}" cy="${y}" r="${f(r*.83)}" fill="${food}"/><path d="M${f(x-r*.6)} ${f(y-r*.45)}A${f(r*.8)} ${f(r*.8)} 0 0 1 ${f(x+r*.1)} ${f(y-r*.79)}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2.2" stroke-linecap="round"/>`;
-  const g=(x,y,a,s,inner)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})${s&&s!==1?` scale(${f(s)})`:''}">${inner}</g>`;
-  const leaf=(x,y,a,s,c)=>g(x,y,a,s,`<path d="M0-7C5-4 5 4 0 7C-5 4-5-4 0-7Z" fill="${c}"/><path d="M0-5.5V5.5" stroke="#fff" stroke-opacity=".4" stroke-width=".8"/>`);
-  const fork=(x,y)=>`<g fill="#fff" opacity=".93">${[0,1,2,3].map(i=>`<rect x="${f(x-5.2+i*3.1)}" y="${y}" width="1.7" height="12" rx=".85"/>`).join('')}<rect x="${f(x-5.2)}" y="${y+9}" width="11" height="7" rx="3.5"/><rect x="${f(x-1.7)}" y="${y+14}" width="3.4" height="44" rx="1.7"/></g>`;
-  const knife=(x,y)=>`<g fill="#fff" opacity=".93"><path d="M${x} ${y}c4.6 3 5.4 13 4.6 27H${x}z"/><rect x="${x}" y="${y+25}" width="4.4" height="36" rx="2.2"/></g>`;
-  const spoon=(x,y)=>`<g fill="#fff" opacity=".93"><ellipse cx="${x}" cy="${y+8}" rx="6.2" ry="9"/><rect x="${f(x-1.7)}" y="${y+15}" width="3.4" height="44" rx="1.7"/></g>`;
-  const chop=(x,y)=>`<g fill="#3a2a22" opacity=".85"><rect x="${x}" y="${y}" width="3" height="66" rx="1.5" transform="rotate(8 ${x} ${y})"/><rect x="${x+7}" y="${y}" width="3" height="66" rx="1.5" transform="rotate(4 ${x} ${y})"/></g>`;
-  const steam=x=>`<g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.2" stroke-linecap="round"><path d="M${x-10} 15c-3-4 3-6 0-10"/><path d="M${x} 13c-3-4 3-6 0-10"/><path d="M${x+10} 15c-3-4 3-6 0-10"/></g>`;
-  const dots=(r,n,x,y,rad,c,s)=>Array.from({length:n},()=>{const a=r()*6.283,d=Math.sqrt(r())*rad;return `<circle cx="${f(x+Math.cos(a)*d)}" cy="${f(y+Math.sin(a)*d)}" r="${f(s*(.7+r()*.6))}" fill="${c}"/>`}).join('');
-  const ring=(r,n,x,y,rad,fn)=>Array.from({length:n},(_,i)=>{const a=i/n*6.283+r()*.5;return fn(x+Math.cos(a)*rad,y+Math.sin(a)*rad,a*57.3,i)}).join('');
-  const tomato=(x,y,s=4.2)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${s}" fill="#d9412f"/><circle cx="${f(x-s*.35)}" cy="${f(y-s*.35)}" r="${f(s*.32)}" fill="#fff" opacity=".45"/>`;
-  const GR=['#5f9e3a','#79b04a','#4d8a35','#93c25a'];
-  /* ---------- scènes : (rng, nom normalisé) → SVG ; assiette au centre (74,60), couverts à droite ---------- */
-  const X=74,Y=60;
-  const S={
-    soupe:(r,n)=>{const c=/bortsch|borsch|betterave/.test(n)?'#a3263f':/tomate|gaspacho|gazpacho/.test(n)?'#d6492f':/potiron|courge|carotte|harira|lentille/.test(n)?'#e5893a':/pois|brocoli|vert|cresson|epinard/.test(n)?'#7da544':/ramen|pho|bouillon|miso/.test(n)?'#d9a35c':['#e5893a','#d6492f','#7da544','#e7c27a'][r()*4|0];
-      const ramen=/ramen|pho|nouille|udon|laksa/.test(n);
-      return steam(X)+bowl(X,Y,37,'#fffaf2',c)+(ramen?`<g fill="none" stroke="#f3d27e" stroke-width="2.4" stroke-linecap="round">${[0,1,2,3].map(i=>`<path d="M${X-18} ${Y+4+i*4}c8-6 14 6 22 0s10 4 14 0"/>`).join('')}</g><circle cx="${X+9}" cy="${Y-10}" r="7" fill="#fff8ea"/><circle cx="${X+9}" cy="${Y-10}" r="3.6" fill="#f3a21f"/>`+leaf(X-12,Y-12,30,1,'#3f8a3a')
-        :`<path d="M${X-12} ${Y+2}c0-10 18-12 20-2s-12 12-15 4 6-8 9-3" fill="none" stroke="#fff6e8" stroke-width="3.2" stroke-linecap="round" opacity=".85"/>`+dots(r,5,X+6,Y-6,14,'#3f8a3a',1.6)+Array.from({length:4},()=>{const a=r()*6.28,d=10+r()*10;return `<rect x="${f(X+Math.cos(a)*d-2.6)}" y="${f(Y+Math.sin(a)*d-2.6)}" width="5.2" height="5.2" rx="1.2" fill="#e8b65c" transform="rotate(${r()*40|0} ${f(X+Math.cos(a)*d)} ${f(Y+Math.sin(a)*d)})"/>`}).join(''))+spoon(136,26)},
-    salade:(r,n)=>bowl(X,Y,38,'#fffaf2','#e9f2d9')+ring(r,9,X,Y,16,(x,y,a,i)=>leaf(x,y,a+90,2.1+r()*.6,GR[i%4]))+ring(r,5,X,Y,9,(x,y,a,i)=>leaf(x,y,a,1.5,GR[(i+1)%4]))
-      +(/olivier|vinegret|russe/.test(n)?dots(r,10,X,Y,16,'#f4e3a0',2.6)+dots(r,8,X,Y,16,'#e98b3a',2)+dots(r,6,X,Y,14,'#8fbf4f',1.8)
-        :tomato(X-9,Y-8)+tomato(X+11,Y+6)+tomato(X+3,Y-14,3.6)+`<circle cx="${X-10}" cy="${Y+11}" r="5" fill="#d8efc0" stroke="#7fb05a" stroke-width="1.4"/><circle cx="${X+14}" cy="${Y-8}" r="4.4" fill="#d8efc0" stroke="#7fb05a" stroke-width="1.4"/>`+`<rect x="${X-2}" y="${Y+2}" width="6" height="6" rx="1" fill="#fffdf4"/><rect x="${X+6}" y="${Y-4}" width="5" height="5" rx="1" fill="#fffdf4"/>`)+fork(136,26),
-    pates:(r,n)=>{const sauce=/carbonara|creme|alfredo|fromage/.test(n)?'#f6e6c2':/pesto|verte/.test(n)?'#6b9e3a':/nouille|noodle|ramen|udon|soba|pad thai|mie|chow|lo mein/.test(n)?'#b8692f':'#c9412e';
-      return plate(X,Y,40)+`<g fill="none" stroke="#efbf4f" stroke-width="3" stroke-linecap="round">${Array.from({length:7},(_,i)=>`<ellipse cx="${f(X+(r()-.5)*6)}" cy="${f(Y+(r()-.5)*6)}" rx="${18-i*1.6}" ry="${15-i*1.3}" transform="rotate(${r()*180|0} ${X} ${Y})"/>`).join('')}</g><path d="M${X-9} ${Y-3}c2-8 16-9 19-1s-4 13-12 11-9-4-7-10z" fill="${sauce}"/>`+dots(r,7,X,Y,9,'#fff7df',1.3)+leaf(X+4,Y-7,-30,1.3,'#3f8a3a')+leaf(X-3,Y-9,40,1.1,'#5a9e3a')+fork(136,26)},
-    riz:(r,n)=>{const y=/paella|biryani|jollof|kabsa|safran|jaune|curry|cantonais/.test(n),ris=/risotto|champignon|creme/.test(n);
-      return plate(X,Y,40)+`<path d="M${X-25} ${Y+6}c0-18 12-26 25-26s25 8 25 26c0 9-11 14-25 14s-25-5-25-14z" fill="${y?'#f0c24c':ris?'#f1e0b2':'#fbf6e9'}"/>`+Array.from({length:34},()=>{const x=X-20+r()*40,yy=Y-14+r()*30;return `<ellipse cx="${f(x)}" cy="${f(yy)}" rx="2" ry=".9" fill="${y?'#f7d77a':ris?'#f8edd0':'#fff'}" stroke="${y?'#dca434':ris?'#d9c08a':'#e6dcc8'}" stroke-width=".4" transform="rotate(${r()*180|0} ${f(x)} ${f(yy)})"/>`}).join('')
-        +(y?dots(r,6,X,Y,16,'#d9412f',2.2)+dots(r,8,X,Y,17,'#79b04a',1.6):(ris?ring(r,5,X,Y-2,11,(x,yy,a)=>g(x,yy,a,1,`<path d="M-5 1a5 5 0 0 1 10 0z" fill="#9a6a44"/><rect x="-1.4" y="0" width="2.8" height="4.6" rx="1" fill="#c9a37c"/>`)):'')+leaf(X+12,Y-6,20,1.2,'#5a9e3a')+leaf(X-10,Y+2,-40,1.1,'#79b04a'))+spoon(136,26)},
-    pizza:(r)=>sh(X,Y,40,39)+`<circle cx="${X}" cy="${Y}" r="40" fill="#c98a4b"/><circle cx="${X}" cy="${Y}" r="38" fill="#e8a95e"/><circle cx="${X}" cy="${Y}" r="32" fill="#cf4a2f"/>`+dots(r,9,X,Y,24,'#f7e2a6',6)+ring(r,7,X,Y,19,(x,y)=>`<circle cx="${f(x)}" cy="${f(y)}" r="4.4" fill="#a92f24"/><circle cx="${f(x-1)}" cy="${f(y-1)}" r="1.4" fill="#fff" opacity=".3"/>`)+leaf(X-6,Y-4,30,1.6,'#3f8a3a')+leaf(X+8,Y+10,-60,1.4,'#4d8a35')+`<g stroke="#b5733b" stroke-opacity=".5" stroke-width="1">${[0,60,120].map(a=>`<line x1="${f(X-38*Math.cos(a/57.3))}" y1="${f(Y-38*Math.sin(a/57.3))}" x2="${f(X+38*Math.cos(a/57.3))}" y2="${f(Y+38*Math.sin(a/57.3))}"/>`).join('')}</g>`,
-    burger:(r,n)=>{if(/tacos?\b|burrito|wrap|fajita|quesadilla/.test(n))return plate(X,Y,40)+g(X,Y,-20,1,`<path d="M-26 6C-26-14 26-14 26 6Z" fill="#f2cf7c"/><path d="M-22 4c4-8 8-2 12-8s8 4 12-4 8 4 12-2 6 6 8 4" fill="none" stroke="#5f9e3a" stroke-width="4" stroke-linecap="round"/><circle cx="-8" cy="-1" r="3" fill="#d9412f"/><circle cx="6" cy="-3" r="3" fill="#d9412f"/><path d="M-26 6C-26-14 26-14 26 6" fill="none" stroke="#d9a54a" stroke-width="2"/>`)+leaf(X+20,Y+18,10,1.2,'#5a9e3a')+knife(140,28);
-      return plate(X,Y,40)+`<path d="M${X-26} ${Y+12}h52a4 4 0 0 1-4 6h-44a4 4 0 0 1-4-6z" fill="#d9944a"/><rect x="${X-28}" y="${Y+3}" width="56" height="9" rx="4.5" fill="#6b3a26"/><path d="M${X-29} ${Y+3}c5-6 9 2 14-3s9 3 14-2 9 3 14-1 8 3 15 0v3h-57z" fill="#79b04a"/><path d="M${X-20} ${Y+1}l20 6 20-6z" fill="#f6c343"/><path d="M${X-27} ${Y}c0-19 54-19 54 0z" fill="#e3a24f"/>`+dots(r,9,X,Y-9,13,'#fff4d6',1)+knife(140,28)},
-    sushi:(r)=>`<rect x="${X-42}" y="${Y-26}" width="84" height="52" rx="6" fill="#d3a06a"/><rect x="${X-42}" y="${Y-26}" width="84" height="52" rx="6" fill="none" stroke="#b98450" stroke-width="1.2"/>`+[[-24,-9],[-6,-9],[12,-9]].map(([dx,dy],i)=>`<circle cx="${X+dx}" cy="${Y+dy}" r="8.5" fill="#2c3a2e"/><circle cx="${X+dx}" cy="${Y+dy}" r="6.6" fill="#fffdf6"/><circle cx="${X+dx}" cy="${Y+dy}" r="3" fill="${['#f0855a','#7fb84f','#f0855a'][i]}"/>`).join('')
-      +[[-20,12],[6,12]].map(([dx,dy])=>`<ellipse cx="${X+dx}" cy="${Y+dy}" rx="11" ry="5.6" fill="#fffdf6"/><path d="M${X+dx-11} ${Y+dy-1}c4-5 18-5 22 0c-2 4-20 4-22 0z" fill="#f0855a"/><path d="M${X+dx-6} ${Y+dy-3}l3 4M${X+dx} ${Y+dy-3.6}l3 4.4M${X+dx+6} ${Y+dy-3}l2 4" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>`).join('')
-      +`<circle cx="${X+28}" cy="${Y+14}" r="5" fill="#9bc36b"/>`+chop(132,22),
-    dumpling:(r,n)=>{const fried=/gyoza|empanada|samoussa|samosa|nem|borek|bourek|brik|chebureki/.test(n);
-      return bowl(X,Y,39,'#c99a5c',fried?'#e2bd7e':'#dcc08e')+`<circle cx="${X}" cy="${Y}" r="32" fill="none" stroke="#c49a5f" stroke-width=".8" stroke-dasharray="2 3"/>`+ring(r,5,X,Y,15,(x,y,a)=>g(x,y,a+90,1,`<path d="M-10 3C-10-8 10-8 10 3Z" fill="${fried?'#eeb85e':'#fffaf0'}"/><path d="M-10 3C-10-8 10-8 10 3Z" fill="none" stroke="${fried?'#c98a3a':'#d9c49a'}" stroke-width="1.1"/><path d="M-5-3l1 5M0-4.5v5.5M5-3l-1 5" stroke="${fried?'#c98a3a':'#d9c49a'}" stroke-width="1"/>`))+`<circle cx="${X}" cy="${Y}" r="6" fill="#fffaf0" stroke="#d9c49a"/>`+leaf(X,Y,20,.9,'#5a9e3a')+(/pelmeni|vareniki|pierogi|manti/.test(n)?`<path d="M${X+20} ${Y-30}a7 7 0 1 1 0 .1z" fill="#fffaf0"/>`:'')+sh(134,38,9,9)+`<circle cx="134" cy="38" r="9" fill="#fffaf2"/><circle cx="134" cy="38" r="6.5" fill="#5a2e1d"/>`+chop(128,52)},
-    poisson:(r,n)=>{const sal=/saumon|truite|gravlax/.test(n)||r()<.5;
-      return plate(X,Y,40)+g(X-3,Y+2,-18,1,sal?`<path d="M-24-7c10-7 38-7 48 0 4 6 4 10 0 14-10 6-38 6-48 0-4-4-4-8 0-14z" fill="#f08a5d"/>${[-14,-6,2,10,18].map(x=>`<path d="M${x}-9c3 4 3 14 0 18" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.4"/>`).join('')}`:`<path d="M-26 0c8-12 30-14 42-4l10-8v24l-10-8c-12 10-34 8-42-4z" fill="#b9c7cf"/><circle cx="-17" cy="-2" r="1.8" fill="#2b3a44"/><path d="M-8-6c3 4 3 9 0 12M0-7c3 4 3 11 0 14" fill="none" stroke="#fff" stroke-opacity=".6"/>`)
-        +`<circle cx="${X+18}" cy="${Y-16}" r="8" fill="#f6d64a"/><circle cx="${X+18}" cy="${Y-16}" r="6.4" fill="#fbe98a"/>${[0,60,120].map(a=>`<line x1="${f(X+18-6*Math.cos(a/57.3))}" y1="${f(Y-16-6*Math.sin(a/57.3))}" x2="${f(X+18+6*Math.cos(a/57.3))}" y2="${f(Y-16+6*Math.sin(a/57.3))}" stroke="#f0cf3a" stroke-width=".9"/>`).join('')}`+leaf(X-18,Y-16,50,1.1,'#5a9e3a')+leaf(X-12,Y-19,-10,1,'#79b04a')+dots(r,6,X+8,Y+18,8,'#79b04a',1.6)+fork(132,26)+knife(142,30)},
-    fruitsmer:(r)=>plate(X,Y,40)+ring(r,5,X,Y,15,(x,y,a)=>g(x,y,a,1,`<path d="M-7-6a8 8 0 1 1 0 12" fill="none" stroke="#f07a55" stroke-width="5" stroke-linecap="round"/><path d="M-4-6.6l1.4 3M0-7.4v3.2M3.4-6.4l-1.2 3" stroke="#ffd2bf" stroke-width="1"/>`))+[[-2,-2],[8,6]].map(([dx,dy])=>`<ellipse cx="${X+dx}" cy="${Y+dy}" rx="6" ry="4" fill="#2e3044"/><ellipse cx="${X+dx}" cy="${Y+dy}" rx="3.6" ry="2.2" fill="#f2a356"/>`).join('')+`<path d="M${X-20} ${Y+18}a9 9 0 0 1 16 0z" fill="#f6d64a"/>`+dots(r,6,X,Y,22,'#5a9e3a',1.6)+fork(136,26),
-    oeuf:(r,n)=>{if(/omelette|frittata|tortilla|tamagoyaki/.test(n))return plate(X,Y,40)+g(X,Y,-15,1,`<path d="M-26 4C-24-16 24-16 26 4Z" fill="#f5cd56"/><path d="M-26 4C-24-16 24-16 26 4" fill="none" stroke="#e5ae2d" stroke-width="2"/>`)+dots(r,9,X,Y-4,11,'#4d8a35',1.4)+tomato(X+16,Y+14,4.4)+leaf(X-16,Y+16,30,1.3,'#5a9e3a')+fork(136,26);
-      if(/quiche/.test(n))return plate(X,Y,40)+`<circle cx="${X}" cy="${Y}" r="30" fill="#d99a4e"/><circle cx="${X}" cy="${Y}" r="26" fill="#f2cf6a"/>`+dots(r,10,X,Y,20,'#e4a64a',3)+dots(r,7,X,Y,18,'#c56a3a',1.8)+knife(140,28);
-      return plate(X,Y,40)+g(X-6,Y-2,r()*90,1,`<path d="M-15-4c2-10 16-12 22-6 8-2 14 6 10 13-2 8-12 10-18 7-8 4-18 0-17-7-4-2-3-6 3-7z" fill="#fffefa"/>`)+`<circle cx="${X-5}" cy="${Y-2}" r="7.4" fill="#f6b21b"/><circle cx="${X-7.4}" cy="${Y-4.6}" r="2" fill="#fff" opacity=".55"/>`+g(X+14,Y+12,r()*90,.7,`<path d="M-15-4c2-10 16-12 22-6 8-2 14 6 10 13-2 8-12 10-18 7-8 4-18 0-17-7-4-2-3-6 3-7z" fill="#fffefa"/><circle cx="1" cy="1" r="7.4" fill="#f6b21b"/>`)+dots(r,5,X,Y,22,'#3b3b3b',.8)+fork(136,26)},
-    volaille:(r,n)=>{const pane=/kiev|pane|cordon|schnitzel|escalope|nugget/.test(n);
-      return plate(X,Y,40)+(pane?g(X-4,Y-2,-12,1,`<ellipse cx="0" cy="0" rx="22" ry="13" fill="#d99a4a"/><ellipse cx="0" cy="0" rx="22" ry="13" fill="none" stroke="#b97a30" stroke-width="1"/>`)+dots(r,20,X-4,Y-2,17,'#f0c06e',1.1)
-        :g(X-6,Y-4,-25,1,`<path d="M-16-8c10-10 26-4 24 8-1 9-14 13-22 8L-22 14a4 4 0 1 1-4-4z" fill="#c9783b"/><path d="M-12-6c6-6 16-3 15 3" fill="none" stroke="#f2b36b" stroke-width="2.4" stroke-linecap="round" opacity=".8"/><circle cx="-24" cy="12" r="3.6" fill="#fff4dc"/>`))
-        +`<path d="M${X+4} ${Y+14}c0-8 8-12 14-12s14 4 14 12z" fill="#fbf6e9"/>`+dots(r,8,X+18,Y+9,7,'#fff',1)+`<g stroke="#5f9e3a" stroke-width="2.6" stroke-linecap="round">${[0,1,2,3].map(i=>`<line x1="${X-18+i*3}" y1="${Y+12}" x2="${X-6+i*3}" y2="${Y+22}"/>`).join('')}</g>`+knife(132,28)+fork(144,26)},
-    viande:(r,n)=>plate(X,Y,40)+g(X-6,Y-4,-10+r()*20,1,`<path d="M-18-10c10-6 30-4 34 4 3 8-4 16-14 16-12 0-26-4-24-12z" fill="#8e3b2a"/><g stroke="#5d2418" stroke-width="2.2" stroke-linecap="round" opacity=".8"><line x1="-12" y1="-6" x2="-2" y2="6"/><line x1="-2" y1="-8" x2="8" y2="4"/><line x1="8" y1="-8" x2="15" y2="2"/></g><path d="M-14-9c8-4 22-4 28 1" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.6"/>`)
-      +[[14,10],[22,2],[6,18]].map(([dx,dy])=>`<circle cx="${X+dx}" cy="${Y+dy}" r="5.6" fill="#f2c14e"/><circle cx="${X+dx-1.6}" cy="${Y+dy-1.6}" r="1.8" fill="#fff" opacity=".4"/>`).join('')+leaf(X-18,Y+14,20,1.6,'#5f9e3a')+leaf(X-10,Y+18,-30,1.4,'#79b04a')+dots(r,4,X+18,Y+6,10,'#3f8a3a',1)+knife(132,28)+fork(144,26),
-    ragout:(r,n)=>{const tj=/tajine|tagine|couscous/.test(n);
-      return steam(X)+bowl(X,Y,38,tj?'#c0653a':'#fffaf2',/blanquette|creme|stroganof|stroganov/.test(n)?'#e9c992':/chili|goulash|goulasch|paprika/.test(n)?'#b8402a':'#8f4428')+Array.from({length:8},()=>{const a=r()*6.28,d=Math.sqrt(r())*22,x=X+Math.cos(a)*d,y=Y+Math.sin(a)*d;return `<rect x="${f(x-4.5)}" y="${f(y-4)}" width="9" height="8" rx="3" fill="#6e2f1c" transform="rotate(${r()*90|0} ${f(x)} ${f(y)})"/>`}).join('')
-        +ring(r,4,X,Y,14,(x,y)=>`<circle cx="${f(x)}" cy="${f(y)}" r="3.6" fill="#ef8b2c"/><circle cx="${f(x)}" cy="${f(y)}" r="1.6" fill="#f6b260"/>`)+dots(r,6,X,Y,20,'#4d8a35',1.4)+spoon(136,26)},
-    curry:(r)=>steam(X)+bowl(X,Y,38,'#2f5466','#e3962e')+`<path d="M${X-30} ${Y-8}A31 31 0 0 0 ${X+6} ${Y+31}C${X-8} ${Y+20} ${X-22} ${Y+8} ${X-30} ${Y-8}z" fill="#fbf6e9"/>`+Array.from({length:22},()=>{const t=r(),x=X-27+t*24,y=Y-4+t*30+r()*6-3;return `<ellipse cx="${f(x)}" cy="${f(y)}" rx="1.8" ry=".8" fill="#fff" stroke="#e6dcc8" stroke-width=".3"/>`}).join('')+Array.from({length:6},()=>{const x=X+4+r()*20,y=Y-18+r()*30;return `<rect x="${f(x-4)}" y="${f(y-3.5)}" width="8" height="7" rx="2.6" fill="#f3c27a"/>`}).join('')+dots(r,7,X+10,Y-6,14,'#3f8a3a',1.5)+g(126,36,25,1,`<path d="M-10-12c6-4 16-2 18 6l-6 22c-8 2-16-4-16-12z" fill="#e7b66c"/>`+dots(r,6,-2,0,8,'#c7843d',1.2)),
-    gratin:(r)=>sh(X,Y,44,30)+`<rect x="${X-46}" y="${Y-30}" width="92" height="60" rx="18" fill="#2f6f8e"/><rect x="${X-40}" y="${Y-24}" width="80" height="48" rx="13" fill="#eebf68"/>`+dots(r,16,X,Y,26,'#c9853b',3.4)+dots(r,10,X,Y,26,'#f7dc94',2.6)+dots(r,6,X,Y,22,'#a75e2a',1.6)+`<rect x="${X-46}" y="${Y-6}" width="8" height="12" rx="4" fill="#245a74"/><rect x="${X+38}" y="${Y-6}" width="8" height="12" rx="4" fill="#245a74"/>`,
-    legumes:(r,n)=>plate(X,Y,40)+(/ratatouille|tian|confit byaldi/.test(n)||r()<.5?Array.from({length:16},(_,i)=>{const a=i/16*6.283*1.7,d=4+i*1.5,x=X+Math.cos(a)*d,y=Y+Math.sin(a)*d,c=['#7a9e3a','#d24b33','#6b3d6e','#f0b43c'][i%4];return `<circle cx="${f(x)}" cy="${f(y)}" r="6.4" fill="${c}"/><circle cx="${f(x)}" cy="${f(y)}" r="4.2" fill="#fff" opacity=".22"/>`}).join('')
-      :ring(r,6,X,Y,17,(x,y,a,i)=>i%2?g(x,y,a,1,`<circle r="7" fill="#4d8a35"/><circle cx="-3" cy="-2" r="3.6" fill="#5f9e3a"/><circle cx="3" cy="2" r="3.4" fill="#3f7a2e"/><rect x="-1.5" y="4" width="3" height="7" rx="1.5" fill="#9bc36b"/>`):g(x,y,a,1,`<path d="M-9-2.6h16l4 2.6-4 2.6h-16z" fill="#f08a2c"/><path d="M-5-2.4v4.8M1-2.4v4.8" stroke="#d9701e" stroke-width=".8"/>`))+`<circle cx="${X}" cy="${Y}" r="8" fill="#f3e3b2"/>`+dots(r,5,X,Y,5,'#e0b65a',1.6))+leaf(X+20,Y-20,30,1.2,'#5a9e3a')+fork(136,26),
-    frites:(r)=>plate(X,Y,40)+Array.from({length:16},()=>{const x=X-18+r()*30,y=Y-16+r()*30,a=r()*180;return `<rect x="${f(x-11)}" y="${f(y-2.4)}" width="22" height="4.8" rx="1.6" fill="#f2c14e" stroke="#dca234" stroke-width=".6" transform="rotate(${a|0} ${f(x)} ${f(y)})"/>`}).join('')+sh(X+24,Y+20,9,8)+`<circle cx="${X+24}" cy="${Y+20}" r="9" fill="#fffaf2"/><circle cx="${X+24}" cy="${Y+20}" r="6.6" fill="#c9302a"/>`+fork(136,26),
-    pain:(r,n)=>`<rect x="${X-46}" y="${Y-28}" width="92" height="58" rx="9" fill="#c98f58"/><rect x="${X-46}" y="${Y-28}" width="92" height="58" rx="9" fill="none" stroke="#a9733f" stroke-width="1.2"/><rect x="${X+42}" y="${Y-6}" width="14" height="10" rx="4" fill="#a9733f"/>`
-      +(/croissant|viennoiserie/.test(n)?g(X-4,Y-4,-8,1.45,`<path d="M-22 6C-20-10 20-10 22 6c-6 2-8-2-10-4-2 6-6 8-12 8s-10-2-12-8c-2 2-4 6-10 4z" fill="#d98a32"/><path d="M-20 4C-17-7 17-7 20 4" fill="none" stroke="#f3c477" stroke-width="2.4" stroke-linecap="round"/><path d="M-10-6l4 14M0-8v16M10-6l-4 14" stroke="#a9651f" stroke-width="1.6"/>`)+`<rect x="${X+10}" y="${Y+10}" width="16" height="11" rx="2" fill="#fff1a8"/>`
-        :g(X,Y,-14,1,`<path d="M-36-6c0-8 6-10 12-10h48c6 0 12 2 12 10s-6 10-12 10h-48c-6 0-12-2-12-10z" fill="#e0a356"/>${[-20,-6,8,22].map(x=>`<path d="M${x-5}-8c4 2 8 4 10 8" fill="none" stroke="#f6d896" stroke-width="2.6" stroke-linecap="round"/>`).join('')}`)+`<rect x="${X-22}" y="${Y+10}" width="20" height="14" rx="3" fill="#f7e9c8" stroke="#e7cf9c"/><rect x="${X+4}" y="${Y+12}" width="16" height="11" rx="2" fill="#fff1a8"/>`),
-    crepe:(r,n)=>{if(/blini|oladi|syrnik|pancake|dosa/.test(n)||r()<.5)return plate(X,Y,40)+[[-12,-6],[10,-8],[-2,10],[16,10],[-18,10]].slice(0,/syrnik/.test(n)?4:5).map(([dx,dy])=>`<circle cx="${X+dx}" cy="${Y+dy}" r="9.6" fill="#d98e3e"/><circle cx="${X+dx}" cy="${Y+dy}" r="8" fill="#eab260"/>`).join('')+`<path d="M${X-6} ${Y-8}c3-4 9-3 10 0s-3 6-6 6-6-2-4-6z" fill="#fffaf0"/>`+dots(r,6,X,Y,16,'#c2213a',2)+leaf(X+4,Y-12,30,1,'#5a9e3a')+fork(136,26);
-      return plate(X,Y,40)+g(X,Y,-20,1,`<path d="M-24 14L0-22 24 14z" fill="#efc275"/><path d="M-24 14L0-22 24 14" fill="none" stroke="#d99a4e" stroke-width="1.6"/><path d="M-14 2c6 2 10-2 16 0s8 4 12 2" fill="none" stroke="#c98a3a" stroke-width="1" opacity=".6"/>`)+`<path d="M${X-10} ${Y+12}c4-6 16-6 20 0" fill="none" stroke="#6b3a26" stroke-width="3.2" stroke-linecap="round"/>`+dots(r,5,X+20,Y-12,8,'#c2213a',2.2)+fork(136,26)},
-    gateau:(r,n)=>{if(/tarte|tartelette|pie\b|clafoutis|far/.test(n)){const fr2=/citron/.test(n)?'#f6dc5a':/pomme|tatin/.test(n)?'#e9b04a':/chocolat/.test(n)?'#5b3224':'#d8323f';
-        return plate(X,Y,41)+`<circle cx="${X}" cy="${Y}" r="33" fill="#d89848"/><circle cx="${X}" cy="${Y}" r="28" fill="${/pomme|tatin/.test(n)?'#f2d38c':fr2}"/>`+(/pomme|tatin/.test(n)?ring(r,12,X,Y,18,(x,y,a)=>g(x,y,a,1,`<path d="M-6-3a7 7 0 0 0 12 0z" fill="#e9b04a" stroke="#c98a3a" stroke-width=".6"/>`)):/citron|chocolat/.test(n)?dots(r,5,X,Y,16,'#fff6e0',2.4):ring(r,10,X,Y,17,(x,y)=>`<circle cx="${f(x)}" cy="${f(y)}" r="5" fill="#c71f35"/><circle cx="${f(x-1.5)}" cy="${f(y-1.5)}" r="1.4" fill="#fff" opacity=".5"/>`)+`<circle cx="${X}" cy="${Y}" r="7" fill="#c71f35"/>`)+fork(136,26)}
-      if(/mille.?feuille|napoleon|eclair|opera|tiramisu|trifle|baklava|brownie|medovik/.test(n)){const top=/tiramisu|brownie|opera|medovik/.test(n)?'#7a4a32':'#fffaf0';
-        return plate(X,Y,40)+g(X,Y,-12,1,`<rect x="-24" y="-16" width="48" height="32" rx="3" fill="#e4b46a"/><rect x="-24" y="-16" width="48" height="32" rx="3" fill="${top}"/>${top==='#fffaf0'?'<path d="M-20-10l8 6-8 6 8 6M-6-10l8 6-8 6 8 6M8-10l8 6-8 6 8 6" fill="none" stroke="#7a4a32" stroke-width="1.6" stroke-linecap="round"/>':''}${/tiramisu|medovik/.test(n)?'<rect x="-24" y="-16" width="48" height="32" rx="3" fill="#8b5a3c" opacity=".4"/>':''}<rect x="-24" y="-16" width="48" height="32" rx="3" fill="none" stroke="#c49052" stroke-width="1.4"/>`)+dots(r,5,X+20,Y+20,6,'#c71f35',2)+fork(136,26)}
-      if(/pavlova|meringue/.test(n))return plate(X,Y,41)+`<path d="${Array.from({length:14},(_,i)=>{const a=i/14*6.283,rr=i%2?27:31;return (i?'L':'M')+f(X+Math.cos(a)*rr)+' '+f(Y+Math.sin(a)*rr)}).join('')}z" fill="#fffaf2" stroke="#efe4d0"/><circle cx="${X}" cy="${Y}" r="20" fill="#fff6e4"/>`+dots(r,8,X,Y,14,'#c71f35',3)+dots(r,6,X,Y,14,'#3b4fa8',2.4)+dots(r,3,X,Y,10,'#f6c343',3)+leaf(X+4,Y-4,40,1.1,'#5a9e3a')+fork(136,26);
-      const ic=/chocolat|foret|sacher|brownie/.test(n)?'#6b3a26':/citron/.test(n)?'#f6e08a':/fraise|fraisier|framboise/.test(n)?'#f6b8c4':['#f6c8d2','#fbe7c2','#7a4a32','#e8d8f4'][r()*4|0];
-      return plate(X,Y,41)+`<circle cx="${X}" cy="${Y}" r="31" fill="#e2b06a"/><circle cx="${X}" cy="${Y}" r="29" fill="${ic}"/><path d="M${X} ${Y}L${f(X+29*Math.cos(-.3))} ${f(Y+29*Math.sin(-.3))}A29 29 0 0 1 ${f(X+29*Math.cos(.45))} ${f(Y+29*Math.sin(.45))}z" fill="#f3eee5"/><path d="M${X} ${Y}L${f(X+29*Math.cos(-.3))} ${f(Y+29*Math.sin(-.3))}M${X} ${Y}L${f(X+29*Math.cos(.45))} ${f(Y+29*Math.sin(.45))}" stroke="#f5e1b8" stroke-width="2"/>`+ring(r,8,X,Y,23,(x,y)=>`<circle cx="${f(x)}" cy="${f(y)}" r="3.6" fill="#c71f35"/>`).replace(/<circle cx="(\d+\.?\d*)" cy="(\d+\.?\d*)"[^>]*>/g,(m,x,y)=>{const a=Math.atan2(y-Y,x-X);return a>-.35&&a<.5?'':m})+`<circle cx="${X}" cy="${Y}" r="5" fill="#fffaf2"/>`+fork(136,26)},
-    creme:(r,n)=>{if(/glace|sorbet|gelato|ice cream|kulfi/.test(n))return bowl(X,Y,36,'#fffaf2','#f3ede2')+[[-10,-6,'#f6b8c4'],[10,-6,'#fbe7c2'],[0,10,'#7a4a32']].map(([dx,dy,c])=>`<circle cx="${X+dx}" cy="${Y+dy}" r="12" fill="${c}"/><circle cx="${X+dx-4}" cy="${Y+dy-4}" r="3.4" fill="#fff" opacity=".35"/>`).join('')+g(X+18,Y-18,30,1,`<rect x="-3" y="-10" width="6" height="18" rx="2" fill="#e7b66c"/>`)+leaf(X-2,Y-2,20,1,'#5a9e3a')+spoon(136,26);
-      const yg=/yaourt|yogourt|yogurt|skyr|fromage blanc|faisselle|petit.suisse|tvorog/.test(n),col=/chocolat|cafe/.test(n)?'#6b3a26':/caramel|brulee|flan/.test(n)?'#e7a94c':yg?'#fffdf7':/fraise|framboise|fruits rouges/.test(n)?'#f2a3b3':'#f6e7c4';
-      return bowl(X,Y,34,'#ffffff',col)+`<circle cx="${X}" cy="${Y}" r="34" fill="none" stroke="#ece4d6" stroke-width="2.2" stroke-dasharray="3 3"/>`+(/brulee|caramel/.test(n)?dots(r,7,X,Y,16,'#c47d2c',4):yg?dots(r,7,X+4,Y-4,13,'#3b4fa8',2.6)+dots(r,6,X-6,Y+4,12,'#c71f35',2.4)+dots(r,10,X,Y+8,10,'#d9a54a',1.4):`<path d="M${X-12} ${Y-2}c4-8 20-8 24 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>`+dots(r,3,X,Y,8,'#c71f35',2.6))+leaf(X+10,Y-12,30,1,'#5a9e3a')+spoon(136,26)},
-    chocolat:(r)=>sh(X,Y,34,22)+g(X,Y,-10,1,`<rect x="-34" y="-22" width="62" height="44" rx="3" fill="#5a3022"/>${[0,1,2,3].map(i=>[0,1,2].map(j=>`<rect x="${-32+i*15}" y="${-20+j*14}" width="13" height="12" rx="1.6" fill="#6e3c2a"/><rect x="${-31+i*15}" y="${-19+j*14}" width="11" height="3" rx="1" fill="#8a5038"/>`).join('')).join('')}`)+g(X+30,Y+14,25,1,`<rect x="-7" y="-6" width="13" height="12" rx="1.6" fill="#6e3c2a"/><rect x="-6" y="-5" width="11" height="3" rx="1" fill="#8a5038"/>`)+dots(r,10,X+26,Y+20,10,'#4a2618',.9),
-    fruit:(r,n)=>{const apple=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}"/><circle cx="${x-4}" cy="${y-4}" r="3.4" fill="#fff" opacity=".35"/><path d="M${x} ${y-11}c0-4 1-6 3-7" stroke="#6b4a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>`+leaf(x+6,y-15,60,1,'#5a9e3a');
-      const banana=(x,y)=>g(x,y,-20,1,`<path d="M-22-4c10 14 34 14 44-2-6 18-38 20-44 2z" fill="#f6d34a"/><path d="M-22-4c10 14 34 14 44-2" fill="none" stroke="#d9b02a" stroke-width="1.2"/><rect x="20" y="-8" width="4" height="5" rx="1" fill="#6b4a2a"/>`);
-      const orange=(x,y)=>`<circle cx="${x}" cy="${y}" r="13" fill="#f39a2b"/><circle cx="${x}" cy="${y}" r="10.6" fill="#ffbd4a"/>${[0,45,90,135].map(a=>`<line x1="${f(x-10*Math.cos(a/57.3))}" y1="${f(y-10*Math.sin(a/57.3))}" x2="${f(x+10*Math.cos(a/57.3))}" y2="${f(y+10*Math.sin(a/57.3))}" stroke="#fff1c8" stroke-width="1.1"/>`).join('')}`;
-      const straw=(x,y,a)=>g(x,y,a,1,`<path d="M-6-4c0-6 12-6 12 0 0 8-4 12-6 12s-6-4-6-12z" fill="#e0283f"/><path d="M-6-5c3 2 9 2 12 0l-2-4h-8z" fill="#4d8a35"/>`)+dots(r,4,x,y+2,4,'#ffe3a0',.7);
-      const grapes=(x,y)=>Array.from({length:9},(_,i)=>`<circle cx="${f(x+(i%3-1)*7+(i/3|0)*1.5)}" cy="${f(y+(i/3|0)*6.5)}" r="4.2" fill="#7d3c8c"/>`).join('')+leaf(x+2,y-8,10,1.2,'#5a9e3a');
-      const pick=/banane/.test(n)?'b':/orange|clementine|mandarine|agrume|pamplemousse/.test(n)?'o':/fraise|framboise|fruits rouges|myrtille|cerise/.test(n)?'s':/raisin/.test(n)?'g':/poire/.test(n)?'p':/pomme|apple/.test(n)?'a':/amande|noix|noisette|pistache|cacahuete|oleagineux/.test(n)?'n':'m';
-      const nut=(x,y,a)=>g(x,y,a,1,`<ellipse rx="5.6" ry="3.6" fill="#c08a52"/><path d="M-4 0h8" stroke="#a06a3a" stroke-width=".8"/>`);
-      const body={a:apple(X-8,Y+2,'#d8392b')+apple(X+16,Y+8,'#8fbf3f'),p:g(X,Y,15,1,`<path d="M0-18c6 0 6 8 8 12 6 6 8 22-8 24-16-2-14-18-8-24 2-4 2-12 8-12z" fill="#c9d34a"/>`)+leaf(X+6,Y-20,40,1,'#5a9e3a'),b:banana(X,Y),o:orange(X-8,Y-2)+orange(X+14,Y+10),s:[[-10,-6,0],[8,-8,30],[0,10,-20],[16,8,15],[-14,12,40]].map(([dx,dy,a])=>straw(X+dx,Y+dy,a)).join(''),g:grapes(X,Y-6),n:Array.from({length:12},()=>nut(X+(r()-.5)*40,Y+(r()-.5)*34,r()*180)).join(''),m:apple(X-14,Y-4,'#d8392b')+banana(X+8,Y+12)+straw(X+16,Y-12,20)}[pick];
-      return (pick==='n'||pick==='s'||pick==='g'?bowl(X,Y,38,'#fffaf2','#f6efe2'):plate(X,Y,41))+body+(pick==='a'||pick==='o'||pick==='b'?'':'')},
-    boisson:(r,n)=>{const hot=/cafe|the\b|tea|tisane|infusion|chocolat|cappuccino|latte|lait chaud/.test(n),c=/cafe|cappuccino|latte/.test(n)?'#7a4a2e':/chocolat|cacao/.test(n)?'#5b3224':/the\b|tea|tisane|infusion/.test(n)?'#c98a3a':/orange|mangue|multifruit/.test(n)?'#f6a62c':/fraise|framboise|fruits rouges|betterave/.test(n)?'#e2475d':/vert|kiwi|detox|matcha/.test(n)?'#8fbf4f':/lait|lassi|ayran|kefir|milk|smoothie banane/.test(n)?'#fbf6ea':/eau/.test(n)?'#d9f1f6':'#f0b54a';
-      if(hot)return steam(X)+sh(X,Y,30,29)+`<path d="M${X+27} ${Y-8}c14 0 14 16 0 16" fill="none" stroke="#fffaf2" stroke-width="5"/><circle cx="${X}" cy="${Y}" r="30" fill="#fffaf2"/><circle cx="${X}" cy="${Y}" r="24" fill="${c}"/>`+(/cafe|cappuccino|latte|chocolat/.test(n)?`<path d="M${X} ${Y+10}c-14-8-12-20-4-20 3 0 4 3 4 5 0-2 1-5 4-5 8 0 10 12-4 20z" fill="#f6e7cf" opacity=".95"/>`:`<path d="M${X+16} ${Y-30}l-8 18" stroke="#fffaf2" stroke-width="1.2"/><rect x="${X+12}" y="${Y-40}" width="9" height="11" rx="1.6" fill="#f6efe2"/>`);
-      return sh(X,Y,28,27)+`<circle cx="${X}" cy="${Y}" r="28" fill="#ffffff" fill-opacity=".75"/><circle cx="${X}" cy="${Y}" r="24" fill="${c}"/>`+(/eau|soda|limonade|cocktail|jus/.test(n)?`<rect x="${X-12}" y="${Y-10}" width="11" height="11" rx="2.6" fill="#fff" opacity=".55"/><rect x="${X+2}" y="${Y+2}" width="10" height="10" rx="2.6" fill="#fff" opacity=".5"/>`:'')+`<circle cx="${X+14}" cy="${Y-14}" r="9" fill="#f6d64a" opacity="${/citron|eau|limonade|soda|cocktail/.test(n)?1:0}"/>`+g(X+6,Y-6,-35,1,`<rect x="-2" y="-40" width="4" height="44" rx="2" fill="#f3f3f3"/><rect x="-2" y="-40" width="4" height="10" fill="#e2475d"/>`)+`<path d="M${X-17} ${Y-14}a22 22 0 0 1 14-8" stroke="#fff" stroke-opacity=".6" stroke-width="2.2" fill="none" stroke-linecap="round"/>`},
-    fromage:(r)=>`<rect x="${X-46}" y="${Y-28}" width="92" height="58" rx="9" fill="#c98f58"/><rect x="${X-46}" y="${Y-28}" width="92" height="58" rx="9" fill="none" stroke="#a9733f" stroke-width="1.2"/>`+`<path d="M${X-30} ${Y+16}L${X+6} ${Y-20}L${X+10} ${Y+16}z" fill="#f6d36b"/><path d="M${X-30} ${Y+16}L${X+6} ${Y-20}" stroke="#e2b23e" stroke-width="2"/>`+[[-10,6,3],[0,-4,2.4],[2,10,2]].map(([dx,dy,s])=>`<circle cx="${X+dx}" cy="${Y+dy}" r="${s}" fill="#e2b23e"/>`).join('')+`<circle cx="${X+28}" cy="${Y-4}" r="15" fill="#fbf4e2"/><circle cx="${X+28}" cy="${Y-4}" r="15" fill="none" stroke="#efe2c2" stroke-width="2"/>`+Array.from({length:7},(_,i)=>`<circle cx="${f(X+20+(i%3)*6)}" cy="${f(Y+16+(i/3|0)*5)}" r="3.4" fill="#7d3c8c"/>`).join(''),
-    cereales:(r,n)=>bowl(X,Y,38,'#fffaf2',/polenta|semoule|couscous/.test(n)?'#f2d37a':'#e9d4ac')+dots(r,22,X,Y,26,'#d7bb88',2.2)+ring(r,5,X,Y,12,(x,y)=>`<circle cx="${f(x)}" cy="${f(y)}" r="5" fill="#fbf1c6"/><circle cx="${f(x)}" cy="${f(y)}" r="2" fill="#e9d28a"/>`)+dots(r,6,X+10,Y-12,7,'#3b4fa8',2.6)+dots(r,4,X-14,Y+12,6,'#c71f35',2.6)+dots(r,10,X,Y,20,'#6b4a2a',.8)+spoon(136,26),
-  };
-  /* plat inconnu : assiette composée neutre (féculent, légumes, protéine), couleurs variées */
-  S.sauce=(r,n)=>{const c=/yaourt|tzatziki|raita|blanche|fromage blanc|mayonnaise|aioli|ail|creme|cesar|caesar/.test(n)?'#fbf6ea':/tomate|ketchup|salsa|arrabbiata|rouge|poivron|harissa|chili|piment/.test(n)?'#d6492f':/pesto|verte|chimichurri|guacamole|herbe|basilic|avocat/.test(n)?'#7da544':/curry|moutarde|cheddar|safran/.test(n)?'#e7b43a':/soja|teriyaki|barbecue|bbq|caramel|chocolat/.test(n)?'#6b3a26':'#e9c992';
-    return sh(X-4,Y+4,30,29)+`<circle cx="${X-4}" cy="${Y+4}" r="30" fill="#fffaf2"/><circle cx="${X-4}" cy="${Y+4}" r="24" fill="${c}"/><path d="M${X-16} ${Y-4}c6-6 18-6 24 2" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>`+dots(r,6,X,Y+6,12,c==='#fbf6ea'?'#7da544':'#fffaf0',1.4)+leaf(X+6,Y-6,30,1.1,'#5a9e3a')
-      +g(X+22,Y-26,35,1,`<ellipse cx="0" cy="0" rx="6" ry="8.6" fill="#fff" opacity=".95"/><ellipse cx="0" cy="0" rx="4.2" ry="6.4" fill="${c}"/><rect x="-1.7" y="7" width="3.4" height="34" rx="1.7" fill="#fff" opacity=".95"/>`)+g(X+30,Y+20,-28,1,`<rect x="-16" y="-3" width="32" height="6" rx="3" fill="#ef8b2c"/><rect x="-14" y="5" width="30" height="6" rx="3" fill="#b9d98a"/><rect x="-12" y="5" width="26" height="2" rx="1" fill="#7fb05a"/>`)};
-  S.plat=(r)=>{const st=['#f1e0b2','#fbf6e9','#e9c77a','#d9b98a'][r()*4|0],pr=['#8e3b2a','#c9783b','#f08a5d','#d99a4a','#b9c7cf'][r()*5|0],a=r()*360|0;
-    return plate(X,Y,40)+g(X,Y,a,1,`<path d="M0 0L-27-9A28 28 0 0 1 9-27z" fill="${st}"/><path d="M0 0L9-27A28 28 0 0 1 19 20z" fill="#e9f2d9"/><path d="M0 0L19 20A28 28 0 0 1-27-9z" fill="#f3eee5"/>`)
-      +Array.from({length:14},()=>{const t=r()*1.9-.3+a/57.3+3.5,d=6+r()*18;return `<circle cx="${f(X+Math.cos(t)*d)}" cy="${f(Y+Math.sin(t)*d)}" r="${f(1+r())}" fill="#fffdf4" opacity=".9"/>`}).join('')
-      +[0,1,2].map(i=>{const t=a/57.3+.1+i*.36;return g(X+Math.cos(t)*14,Y+Math.sin(t)*14,t*57.3+90,1,`<rect x="-8" y="-4" width="16" height="8" rx="3.4" fill="${pr}"/><rect x="-6" y="-3" width="12" height="2" rx="1" fill="#fff" opacity=".22"/>`)}).join('')
-      +[0,1,2,3].map(i=>{const t=a/57.3+1.5+i*.4;return leaf(X+Math.cos(t)*15,Y+Math.sin(t)*15,t*57.3,1.5,GR[i])}).join('')+tomato(X+Math.cos(a/57.3+2.3)*8,Y+Math.sin(a/57.3+2.3)*8,3.8)+knife(132,28)+fork(144,26)};
-  /* entrée inconnue : petites assiettes à partager (trois sauces et pain) */
-  S.entree=(r)=>plate(X,Y,40)+[[-12,-9,'#e9cf9a'],[12,-9,'#d9583b'],[0,12,'#8fbf4f']].map(([dx,dy,c])=>`<circle cx="${X+dx}" cy="${Y+dy}" r="11" fill="#fffaf2" stroke="#e2d9ca"/><circle cx="${X+dx}" cy="${Y+dy}" r="8" fill="${c}"/><path d="M${X+dx-4} ${Y+dy-1}c2-3 6-3 8 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>`).join('')
-      +dots(r,4,X-12,Y-9,4,'#b34a2a',1)+`<circle cx="${X-12}" cy="${Y-9}" r="1.6" fill="#7a9e3a"/>`+[[-24,14,-30],[24,14,30]].map(([dx,dy,a])=>g(X+dx,Y+dy,a,1,`<path d="M-7 5L0-9 7 5z" fill="#e6b56a"/><path d="M-7 5L0-9 7 5" fill="none" stroke="#c98d45"/>`)).join('')+fork(136,26);
-  S.dessert=(r,n)=>[S.gateau,S.creme][r()*2|0](r,n);
-  let gid=0;
-  function html(name,course,pays,mini){const n=N(name),k=cat(name,course),h=phHash((name||'plat')+'|'+k),r=mb(h),bg=BG[k]||BG.plat,pat=['lin','vichy','uni','lin'][h%4];
-    let svg='';try{svg=S[k](r,n)}catch(e){svg=S.plat(mb(1),'')}
-    const fl=!mini&&pays&&typeof WSEL!=='undefined'&&WSEL&&WSEL.n===pays&&WSEL.a?flag(WSEL.a):'';gid++;
-    return `<div class="phil il10" data-k="${k}" data-pat="${pat}" style="--b1:${bg[0]};--b2:${bg[1]}" aria-hidden="true"><svg viewBox="${mini?'25 11 98 98':'6 3 148 111'}" preserveAspectRatio="xMidYMid ${mini?'slice':'meet'}">${svg}</svg>${fl?`<span class="phfl">${fl}</span>`:''}</div>`}
+  function html(){return '<div class="phil phsk" aria-hidden="true"></div>'}
   return {html,cat,N};
 })();
-/* --- chaîne de photos v2 : justes (pas de personne, pas de logo, bon plat), rapides (vignettes Wikimedia standard, recherches en parallèle),
-       gardées hors ligne (cache « edg-img »), avec une illustration dessinée affichée tout de suite et qui reste si rien ne vient --- */
+/* --- chaîne de photos v3 (ag10_images2-v3) : TOUJOURS une vraie photo. Plat exact (Wikipédia FR/EN, TheMealDB, Openverse, Commons,
+       Open Food Facts) → nom simplifié → ingrédient principal → photo de la catégorie → photo réaliste générée (Pollinations).
+       Recherches en parallèle, relances espacées si le réseau échoue, cache « edg-img » + banque de photos de catégories hors ligne,
+       bouton « Changer de photo » (6 à 12 candidates, choix mémorisé dans coach_photoChoix). --- */
 const IMG10=(()=>{
   const N=ILL10.N,STEP=[120,250,330,500,960,1280];
   const tmo=(p,ms)=>Promise.race([p,new Promise((_,ko)=>setTimeout(()=>ko(new Error('délai')),ms))]);
@@ -10321,25 +10223,41 @@ const IMG10=(()=>{
   const WHO=/\b(1\d{3}|20\d{2})\s?[-–]\s?(1\d{3}|20\d{2})\b|\b(acteur|actrice|actor|actress|chanteu\w+|singer|musicien\w*|musician|compositeu\w+|composer|peintre|painter|danseu\w+|dancer|ballerin\w+|empereur|emperor|imperatrice|empress|reine|queen|politi\w+|footballeu\w+|footballer|joueu\w+|player|ecrivain\w*|writer|poete|poet|cuisinier\w*|chef cuisinier|personnalite|restaurant|hotel|chaine|chain|entreprise|company|brand|marque|film|movie|album|chanson|song|roman|novel|magazine)\b/;
   const BADF=/\.svg|\.gif$|\.tiff?|\bflag|drapeau|\bmap\b|_map|carte_|locator|logo|blason|coat_of_arms|wappen|signature|portrait|headshot|selfie|\(cropped\)|_cropped|bundesarchiv|stamp|timbre|poster|affiche|banknote|billet|diagram|schema|icon|_icon|pictogram|menu_/i;
   /* une page Wikipédia → photo acceptable ? */
-  function pick(pages,key){const qw=[...new Set(tok(key))];let best=null,bs=-1;
+  function pick(pages,key,all){const qw=[...new Set(tok(key))],L=[];
     for(const p of pages){const th=p&&p.thumbnail&&p.thumbnail.source;if(!th||BADF.test(th)||BADF.test(decodeURIComponent(th)))continue;
       if(p.pageprops&&'disambiguation' in p.pageprops||/homonymie|disambiguation/i.test(p.title||''))continue;
       const d=N(p.description||''),food=!d||FOOD.test(d);if(!food||d&&WHO.test(d))continue;
       const tw=[...new Set(tok(p.title))];let hit=0;for(const w of qw)if(tw.some(t=>pre(w,t)))hit++;
       const sub=tw.length&&tw.every(t=>qw.some(w=>pre(w,t)));
       if(qw.length?!(hit>=Math.min(2,qw.length)||hit>=1&&sub):N(p.title).trim()!==N(key).trim())continue;
-      const sc=hit*10+(d?3:0)+(sub?2:0)-(p.index||9)*.1;if(sc>bs){bs=sc;best=p}}
-    return best?{src:best.thumbnail.source,ow:best.original&&best.original.width||0,t:best.title,h:''}:null}
+      L.push({sc:hit*10+(d?3:0)+(sub?2:0)-(p.index||9)*.1,src:p.thumbnail.source,ow:p.original&&p.original.width||0,t:p.title,h:''})}
+    L.sort((a,b)=>b.sc-a.sc);return all?L:L[0]||null}
   let saveT=0;const phcSave=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{const ks=Object.keys(PHC);if(ks.length>420)ks.slice(0,ks.length-420).forEach(k=>delete PHC[k]);store.set('phc2',PHC)}catch(e){}},1200)};
-  async function wiki(host,q,key){const ck='w10|'+host+'|'+q;if(PHC[ck]!==undefined)return PHC[ck];
+  async function wiki(host,q,key,all){const ck='w10|'+host+'|'+q;if(!all&&PHC[ck]!==undefined)return PHC[ck];
     try{const r=await tmo(fetch(`https://${host}/w/api.php?action=query&format=json&formatversion=2&origin=*&generator=search&gsrnamespace=0&gsrlimit=5&prop=pageimages|description|pageprops&piprop=thumbnail|original&pithumbsize=500&pilicense=free&ppprop=disambiguation&gsrsearch=`+encodeURIComponent(q)).then(r=>r.json()),5500);
-      const v=pick(arr(r&&r.query&&r.query.pages).sort((a,b)=>(a.index||0)-(b.index||0)),key||q);if(v)v.h=host;PHC[ck]=v;phcSave();return v}catch(e){return undefined}}
-  async function commons(q){const ck='c10|'+q;if(PHC[ck]!==undefined)return PHC[ck];
+      const L=pick(arr(r&&r.query&&r.query.pages).sort((a,b)=>(a.index||0)-(b.index||0)),key||q,1);L.forEach(v=>v.h=host);if(all)return L;const v=L[0]||null;PHC[ck]=v;phcSave();return v}catch(e){return undefined}}
+  /* page Wikipédia choisie (ingrédient principal, catégorie) : son image principale */
+  async function wikiTitle(host,title){const ck='t10|'+host+'|'+title;if(PHC[ck]!==undefined)return PHC[ck];
+    try{const r=await tmo(fetch(`https://${host}/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages&piprop=thumbnail|original&pithumbsize=500&pilicense=free&titles=`+encodeURIComponent(title)).then(r=>r.json()),5500);
+      const p=arr(r&&r.query&&r.query.pages).find(p=>p&&p.thumbnail&&p.thumbnail.source&&!BADF.test(p.thumbnail.source));const v=p?{src:p.thumbnail.source,ow:p.original&&p.original.width||0,t:p.title,h:host}:null;PHC[ck]=v;phcSave();return v}catch(e){return undefined}}
+  /* Openverse : des centaines de millions d'images libres (beaucoup de photos de plats), sans clé ; plusieurs candidates filtrées */
+  const PEOPLE=/\b(people|person|persons|woman|women|man|men|girl|boy|kid|child|children|portrait|selfie|chef|cook|family|wedding|party|crowd|face|logo|menu|sign|signage|poster|restaurant|shop|store|market|street|festival|map|flag|text|screenshot|drawing|illustration|cartoon|clipart|vector|icon)\b/i;
+  const FOODT=/\b(food|dish|meal|cuisine|dinner|lunch|breakfast|dessert|soup|salad|plate|recipe|cooking|homemade|delicious|yummy|foodporn|tasty|bowl|cake|bread|pasta|rice|meat|fish|vegetable|fruit)\b/i;
+  async function openverse(q,key,all){const ck='o10|'+q;if(!all&&PHC[ck]!==undefined)return PHC[ck];
+    try{const r=await tmo(fetch('https://api.openverse.org/v1/images/?page_size=20&mature=false&q='+encodeURIComponent(q)).then(r=>r.json()),6500);
+      const qw=[...new Set(tok(key||q))],L=[];
+      for(const x of arr(r&&r.results)){if(!x||x.mature||!(x.thumbnail||x.url))continue;const tags=arr(x.tags).map(t=>t&&t.name||'').join(' '),txt=(x.title||'')+' '+tags;
+        if(PEOPLE.test(txt)||BADF.test(x.url||'')||(x.width&&x.width<320)||(x.height&&x.height<220))continue;
+        const tw=tok(txt);let hit=0;for(const w of qw)if(tw.some(t=>pre(w,t)))hit++;if(qw.length&&hit<Math.min(2,qw.length))continue;
+        L.push({sc:hit*10+(FOODT.test(txt)?4:0)+Math.min(3,(x.width||0)/600),src:x.thumbnail||x.url,full:x.url,t:x.title||'',h:'ov',au:String(x.creator||'').slice(0,60),lic:(String(x.license||'').toUpperCase()+' '+(x.license_version||'')).trim(),pg:x.foreign_landing_url||''})}
+      L.sort((a,b)=>b.sc-a.sc);if(all)return L;const v=L[0]||null;PHC[ck]=v;phcSave();return v}catch(e){return undefined}}
+  async function commons(q,all){const ck='c10|'+q;if(!all&&PHC[ck]!==undefined)return PHC[ck];
     try{const r=await tmo(fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=500&gsrsearch='+encodeURIComponent(q+' food dish')).then(r=>r.json()),5500);
-      const qw=tok(q),pg=arr(r&&r.query&&r.query.pages).find(p=>{const ii=p&&p.imageinfo&&p.imageinfo[0];if(!ii||!/jpe?g|png|webp/i.test(ii.mime||'')||!ii.thumburl||BADF.test(p.title||'')||/\b(people|person|woman|man|girl|boy|chef|family|portrait|festival|market|shop|street|restaurant|logo|menu)\b/i.test(p.title||''))return false;const tw=tok(p.title);return qw.some(w=>tw.some(t=>pre(w,t)))});
-      const v=pg?{src:pg.imageinfo[0].thumburl,ow:pg.imageinfo[0].width||0,t:pg.title,h:'commons.wikimedia.org'}:null;PHC[ck]=v;phcSave();return v}catch(e){return undefined}}
+      const qw=tok(q),ok=p=>{const ii=p&&p.imageinfo&&p.imageinfo[0];if(!ii||!/jpe?g|png|webp/i.test(ii.mime||'')||!ii.thumburl||BADF.test(p.title||'')||/\b(people|person|woman|man|girl|boy|chef|family|portrait|festival|market|shop|street|restaurant|logo|menu)\b/i.test(p.title||''))return false;const tw=tok(p.title);return qw.some(w=>tw.some(t=>pre(w,t)))},
+        L=arr(r&&r.query&&r.query.pages).filter(ok).map(pg=>({src:pg.imageinfo[0].thumburl,ow:pg.imageinfo[0].width||0,t:pg.title,h:'commons.wikimedia.org'}));
+      if(all)return L;const v=L[0]||null;PHC[ck]=v;phcSave();return v}catch(e){return undefined}}
   /* ---------- cache des images (Cache API « edg-img », gardé par le service worker) ---------- */
-  const CN='edg-img',MAX=120,mem=new Map(),cOK=()=>{try{return 'caches' in window&&window.isSecureContext&&/^https?:/.test(location.protocol)}catch(e){return false}};
+  const CN='edg-img',MAX=160,mem=new Map(),cOK=()=>{try{return 'caches' in window&&window.isSecureContext&&/^https?:/.test(location.protocol)}catch(e){return false}};
   const ckey=k=>new URL('__edgimg/'+encodeURIComponent(k),location.href).href;
   async function cget(k){if(mem.has(k))return mem.get(k);if(!cOK())return null;
     try{const c=await tmo(caches.open(CN),1500),r=await tmo(c.match(ckey(k)),1500);if(!r)return null;const b=await r.blob();if(!b.size||!/^image\//.test(b.type))return null;
@@ -10349,7 +10267,7 @@ const IMG10=(()=>{
       const ks=await c.keys();if(ks.length>MAX)await Promise.all(ks.slice(0,ks.length-MAX).map(q=>c.delete(q)))}catch(e){}}
   function memSet(k,v){mem.set(k,v);if(mem.size>160){const [k0,v0]=mem.entries().next().value;mem.delete(k0);if(v0&&v0.blob)setTimeout(()=>{try{URL.revokeObjectURL(v0.u)}catch(e){}},30000)}}
   /* ---------- chargement d'une image : fetch (pour la garder) sinon <img> classique ; validée, décodée ---------- */
-  const NOCORS=new Set(),BAD=new Set(),CORSH=/^https:\/\/(upload\.wikimedia\.org|image\.pollinations\.ai|images\.openfoodfacts\.org|static\.openfoodfacts\.org)\//;
+  const NOCORS=new Set(),BAD=new Set(),CORSH=/^https:\/\/(upload\.wikimedia\.org|image\.pollinations\.ai|images\.openfoodfacts\.org|static\.openfoodfacts\.org|api\.openverse\.org)\//;
   function tryImg(src,ok,ms){return new Promise(res=>{const im=new Image();let done=0;const end=v=>{if(!done){done=1;clearTimeout(t);res(v)}},t=setTimeout(()=>end(null),ms||10000);
     im.decoding='async';im.referrerPolicy='no-referrer';im.onload=()=>{if(im.naturalWidth<40||ok&&!ok(im))return end(null);(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>end(im))};im.onerror=()=>end(null);im.src=src})}
   async function load(src,ok,ms){const host=(src.match(/^https:\/\/([^/]+)/)||[])[1]||'';
@@ -10358,71 +10276,132 @@ const IMG10=(()=>{
         if(!r.ok)return null;const b=await r.blob();if(!/^image\//.test(b.type)||b.size<300)return null;const u=URL.createObjectURL(b),im=await tryImg(u,ok,ms);if(im)return{im,blob:b,u};URL.revokeObjectURL(u);return null}
       catch(e){clearTimeout(t);if(e&&e.name==='AbortError')return null;NOCORS.add(host)}}
     const im=await tryImg(src,ok,ms);return im?{im}:null}
-  /* ---------- affichage : l'illustration reste dessous, la photo arrive par-dessus en fondu (flou → net), sans saut de mise en page ---------- */
-  const credit=(w)=>{const site=w.h==='themealdb'?'TheMealDB':w.h==='commons.wikimedia.org'?'Wikimedia Commons':w.h==='ia'?'':w.h==='off'?'Open Food Facts':'Wikipédia',
-      href=w.h==='themealdb'?'https://www.themealdb.com/':w.h==='off'?'https://fr.openfoodfacts.org/':w.h==='ia'?'':`https://${w.h}/wiki/${encodeURIComponent(w.t||'')}`;
-    return w.h==='ia'?'<span class="credit">Illustration IA</span>':`<a class="credit" href="${esc(href)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Photo : ${site}</a>`};
+/* ---------- affichage : fond neutre animé pendant la recherche, puis la photo en fondu (flou → net), sans saut de mise en page ---------- */
+  const LICREQ=/^(BY|BY-SA|BY-ND|BY-NC|BY-NC-SA|BY-NC-ND)\b/;
+  function credit(w){if(w.h==='ia')return '<span class="credit">Photo générée (IA)</span>';
+    if(w.h==='ov'){const lic=String(w.lic||'').replace(/^CC0.*/,'CC0').replace(/^PDM.*/,'domaine public'),need=LICREQ.test(String(w.lic||''));
+      const txt=need?`Photo : ${w.au||'auteur inconnu'} · CC ${lic}`:'Photo : Openverse';return w.pg?`<a class="credit" href="${esc(w.pg)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${esc(txt)}</a>`:`<span class="credit">${esc(txt)}</span>`}
+    const site=w.h==='themealdb'?'TheMealDB':w.h==='commons.wikimedia.org'?'Wikimedia Commons':w.h==='off'?'Open Food Facts':'Wikipédia',
+      href=w.h==='themealdb'?'https://www.themealdb.com/':w.h==='off'?'https://fr.openfoodfacts.org/':w.h==='commons.wikimedia.org'?`https://commons.wikimedia.org/wiki/${encodeURIComponent(w.t||'')}`:`https://${w.h}/wiki/${encodeURIComponent(w.t||'')}`;
+    return `<a class="credit" href="${esc(href)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Photo : ${site}</a>`}
+  const pickable=box=>!box.classList.contains('prodph')&&!box.classList.contains('jph');
   function show(box,im,meta,now){if(!box||!box.isConnected)return false;const ill=box.querySelector('.phil');
-    im.alt=box.classList.contains('mini')||box.classList.contains('prodph')?'':'Photo : '+(box.dataset.n||box.dataset.q||'');im.className='phimg';im.decoding='async';im.draggable=false;
+    im.alt=box.classList.contains('mini')||!pickable(box)?'':'Photo : '+(box.dataset.n||box.dataset.q||'');im.className='phimg';im.decoding='async';im.draggable=false;
     box.querySelectorAll('.phimg,.credit').forEach(x=>x.remove());box.appendChild(im);if(meta&&meta.h)box.insertAdjacentHTML('beforeend',credit(meta));
-    box.dataset.ph=meta&&meta.h||'1';
+    box.dataset.ph=meta&&meta.h||'1';box.classList.remove('phwait');
+    if(pickable(box)&&!box.querySelector('.phchg'))box.insertAdjacentHTML('beforeend',`<button type="button" class="phchg" data-act="phPick" aria-label="Changer de photo" title="Changer de photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 13.5a3 3 0 0 0 5.6 1.4M15 12.5a3 3 0 0 0-5.6-1.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>`);
     if(now){box.classList.add('ph-now');im.classList.add('in');if(ill)ill.classList.add('gone')}
     else requestAnimationFrame(()=>requestAnimationFrame(()=>{im.classList.add('in');if(ill)setTimeout(()=>ill.classList.add('gone'),260)}));return true}
   const keyOf=box=>{const d=box.dataset;return d.kind==='prod'?'off|'+(d.ean||N(d.n)):N(d.q||d.n||'')+'|'+N(d.pays||'')};
-  async function tryShow(box,w,key){if(!w||!w.src)return false;let src=w.src;const want=wantW(box);
+  /* ---------- banque hors ligne : photos de catégorie et d'ingrédient gardées dès qu'elles ont été vues une fois ---------- */
+  let bankP=null;const bankKeys=()=>bankP||(bankP=(async()=>{const S=new Set();try{if(cOK()){const c=await tmo(caches.open(CN),1500),ks=await tmo(c.keys(),2000);ks.forEach(r=>{try{S.add(decodeURIComponent(r.url.split('/__edgimg/')[1]||''))}catch(e){}})}}catch(e){}return S})());
+  async function bank(k,blob,meta){if(!k||!blob)return;const S=await bankKeys();if(S.has(k))return;S.add(k);cput(k,blob,meta)}
+  async function tryShow(box,w,key,ctx){if(!w||!w.src)return false;let src=w.src;const want=wantW(box);
     if(/upload\.wikimedia\.org/.test(src))src=wmSize(src,want,w.ow);else if(w.h==='themealdb')src=src.replace(/\/(small|medium|large|preview)$/,'')+(want<=250?'/small':want<=350?'/medium':'/large');
-    if(BAD.has(src))return false;let r=await load(src);if(!r&&w.h==='themealdb'&&src!==w.src)r=await load(w.src);
-    if(!r){BAD.add(src);return false}const meta={h:w.h,t:w.t};
-    if(!show(box,r.im,meta))return true;memSet(key,{u:r.u||r.im.src,meta,blob:!!r.blob});if(r.blob)cput(key,r.blob,meta);return true}
-  const aiSrc=(q,pays,k)=>'https://image.pollinations.ai/prompt/'+encodeURIComponent(`photo culinaire réaliste du plat ${q}${pays?' ('+pays+')':''}, servi dans une assiette, vue de trois quarts, lumière naturelle, appétissant, sans personne, sans texte, sans logo`)+'?width=640&height=440&nologo=true&seed='+((phHash(q)+k*7919)%99991);
-  async function offImg(box,key){const ean=box.dataset.ean;if(!ean||!/^\d{6,14}$/.test(ean))return false;const ck='off10|'+ean;let w=PHC[ck];
+    if(BAD.has(src))return false;let r=await load(src);if(!r&&src!==w.src)r=await load(w.src);if(!r&&w.full&&w.full!==w.src)r=await load(w.full);
+    if(!r){BAD.add(src);return false}const meta={h:w.h,t:w.t,au:w.au,lic:w.lic,pg:w.pg,lvl:ctx&&ctx.lvl||0};
+    if(!show(box,r.im,meta))return true;memSet(key,{u:r.u||r.im.src,meta,blob:!!r.blob});
+    if(r.blob){(await bankKeys()).add(key);cput(key,r.blob,meta);if(ctx){if(ctx.cat)bank('cat|'+ctx.cat,r.blob,meta);if(ctx.ing&&ctx.lvl<=3)bank('ing|'+ctx.ing,r.blob,meta)}}
+    return true}
+  /* ---------- nom simplifié, ingrédient principal, catégorie ---------- */
+  function simplify(n){let s=String(n||'').replace(/\(.*?\)/g,' ').replace(/[,;:].*$/,'');
+    s=s.split(/\s+(?:aux|au|à la|à l['’]|a la|avec|et|façon|facon|sans|sur|en|maison|express|léger|légère|light|protéiné|protéinée|revisité|revisitée|du chef)\s+|\s+(?:maison|express|light|minute)$/i)[0];
+    s=s.replace(/\s+de\s+(grand-mère|mamie|saison|printemps|été|automne|hiver)$/i,'').trim();return s.length>=3&&N(s)!==N(n)?s:''}
+  const ING=[[/saumon/,'Salmon as food'],[/\bthon/,'Tuna as food'],[/cabillaud|morue|colin|merlu|lieu noir/,'Cod as food'],[/crevette|gambas/,'Shrimp and prawn as food'],
+    [/poulet|volaille|blanc de poulet/,'Chicken as food'],[/dinde/,'Turkey as food'],[/canard|magret/,'Duck as food'],[/\bboeuf|steak|bavette|entrecote|hache/,'Beef'],[/\bveau/,'Veal'],[/agneau|mouton/,'Lamb and mutton'],[/\bporc|jambon|lardon|saucisse/,'Pork'],
+    [/\boeufs?\b|omelette/,'Egg as food'],[/lentille/,'Lentil'],[/pois chiche|houmous/,'Chickpea'],[/haricot/,'Bean'],[/quinoa/,'Quinoa'],[/\btofu/,'Tofu'],[/\briz\b/,'Rice'],[/\bpates\b|spaghett|tagliatell|penne|fusilli|macaroni/,'Pasta'],[/nouille/,'Noodle'],
+    [/pomme de terre|pommes de terre|patate douce|patate/,'Potato'],[/courgette/,'Zucchini'],[/aubergine/,'Eggplant'],[/epinard/,'Spinach'],[/champignon/,'Edible mushroom'],[/brocoli/,'Broccoli'],[/carotte/,'Carrot'],[/tomate/,'Tomato'],[/avocat/,'Avocado'],[/potiron|courge|butternut/,'Cucurbita'],
+    [/chocolat/,'Chocolate'],[/fraise/,'Strawberry'],[/framboise/,'Raspberry'],[/myrtille/,'Blueberry'],[/banane/,'Banana'],[/\bpommes?\b/,'Apple'],[/\bpoires?\b/,'Pear'],[/\borange/,'Orange (fruit)'],[/citron/,'Lemon'],
+    [/yaourt|yogourt|skyr|fromage blanc/,'Yogurt'],[/fromage|comte|emmental|chevre|mozzarella|feta/,'Cheese'],[/\blait\b/,'Milk'],[/avoine|porridge|flocons/,'Oatmeal'],[/\bpain\b|tartine|baguette/,'Bread'],[/\bcafe\b/,'Coffee'],[/\bthe\b|tisane/,'Tea']];
+  const ingOf=n=>{n=N(n);const x=ING.find(([re])=>re.test(n));return x?x[1]:''};
+  const CATW={soupe:['Soup','soup bowl'],salade:['Salad','salad bowl'],pates:['Spaghetti','pasta dish'],riz:['Risotto','rice dish'],pizza:['Pizza','pizza'],burger:['Hamburger','burger'],sushi:['Sushi','sushi'],
+    dumpling:['Dumpling','dumplings'],poisson:['Fish as food','grilled fish dish'],fruitsmer:['Seafood','seafood dish'],oeuf:['Omelette','omelette'],volaille:['Roast chicken','chicken dish'],viande:['Steak','steak dish'],
+    ragout:['Stew','beef stew'],curry:['Curry','curry dish'],gratin:['Gratin','gratin dish'],legumes:['Ratatouille','vegetable dish'],frites:['French fries','french fries'],pain:['Bread','bread loaf'],crepe:['Crêpe','crepes'],
+    gateau:['Cake','cake slice'],creme:['Custard','custard dessert'],chocolat:['Chocolate cake','chocolate dessert'],fruit:['Fruit','fruit bowl'],boisson:['Juice','drink glass'],fromage:['Cheese','cheese plate'],
+    cereales:['Porridge','porridge bowl'],sauce:['Sauce','sauce bowl'],plat:['Meal','plated dish'],entree:["Hors d'oeuvre",'appetizer plate'],dessert:['Dessert','plated dessert']};
+  const aiSrc=(q,pays,k)=>'https://image.pollinations.ai/prompt/'+encodeURIComponent(`professional food photography of ${q}${pays?' ('+pays+' cuisine)':''}, served on a plate, natural light, shallow depth of field, appetizing, no people, no text, no logo`)+'?width=640&height=440&nologo=true&seed='+((phHash(q)+k*7919)%99991);
+  async function offImg(box,key){const ean=box.dataset.ean;if(!ean||!/^\d{6,14}$/.test(ean))return null;const ck='off10|'+ean;let w=PHC[ck];
     if(w===undefined){try{const r=await tmo(fetch(`https://fr.openfoodfacts.org/api/v2/product/${ean}.json?fields=image_front_small_url,image_front_url,image_url`).then(r=>r.json()),6000);const p=r&&r.product||{};
-      const s=wantW(box)>220?(p.image_front_url||p.image_url||p.image_front_small_url):(p.image_front_small_url||p.image_front_url||p.image_url);w=PHC[ck]=s&&/^https:\/\//.test(s)?{src:s,h:'off',t:''}:null;phcSave()}catch(e){return false}}
-    return tryShow(box,w,key)}
-  /* ---------- remplissage d'un cadre ---------- */
-  async function fill(box){if(!box||box.dataset.done)return;box.dataset.done=1;const d=box.dataset,q=d.q||d.n||'',n=d.n||q,pays=d.pays||'',en=d.en||'',loc=d.loc||'',mini=box.classList.contains('mini');
-    ensure(box);if(!q)return;const key=keyOf(box);
+      const s=wantW(box)>220?(p.image_front_url||p.image_url||p.image_front_small_url):(p.image_front_small_url||p.image_front_url||p.image_url);w=PHC[ck]=s&&/^https:\/\//.test(s)?{src:s,h:'off',t:''}:null;phcSave()}catch(e){return undefined}}
+    return w}
+  /* choix de la personne (coach_photoChoix) */
+  let PCH=null;const pch=()=>{if(!PCH){PCH=store.get('photoChoix',{});if(!PCH||typeof PCH!=='object'||Array.isArray(PCH))PCH={}}return PCH};
+  /* ---------- remplissage d'un cadre : tenace, en parallèle, jusqu'à une vraie photo ---------- */
+  const WAIT=new Set();
+  async function fill(box){if(!box||box.dataset.done)return;box.dataset.done=1;const d=box.dataset,q=d.q||d.n||'',n=d.n||q,pays=d.pays||'',en=d.en||'',loc=d.loc||'',prod=d.kind==='prod';
+    ensure(box);if(!q){box.classList.add('phwait');return}const key=keyOf(box),cat=prod?'':ILL10.cat(n,d.c||''),ing=ingOf(n)||ingOf(q),ctx={cat,ing,lvl:0};
+    /* 1) déjà vue (mémoire ou cache), y compris hors ligne */
     for(const get of [()=>mem.get(key),()=>cget(key)]){const h=await get();if(!h)continue;const im=await tryImg(h.u,null,4000);if(!box.isConnected)return;
-      if(im){show(box,im,h.meta,true);if(im.naturalWidth>=wantW(box)*.7||navigator.onLine===false||h.meta&&h.meta.h==='ia')return;break}}   // trop petite pour ce cadre (ex. grande photo de la recette) : on va chercher plus net
-    if(navigator.onLine===false)return;                       // hors ligne : l'illustration reste, rien ne reste vide
-    if(d.kind==='prod'){await offImg(box,key);return}
-    const W1=[pays?()=>wiki('fr.wikipedia.org',q+' '+pays,q):null,()=>wiki('fr.wikipedia.org',q),en?()=>wiki('en.wikipedia.org',en):null,en&&!mini?()=>mdbThumb(en):null].filter(Boolean);
-    const W2=mini?[n!==q?()=>wiki('fr.wikipedia.org',n):null].filter(Boolean):[loc&&loc!==q?()=>wiki('en.wikipedia.org',loc):null,()=>wiki('en.wikipedia.org',n+(pays?' '+pays:''),n),()=>commons(en||loc||q)].filter(Boolean);
-    for(const wave of [W1,W2]){const ps=wave.map(fn=>{try{return Promise.resolve(fn()).catch(()=>null)}catch(e){return Promise.resolve(null)}});
-      for(const p of ps){let w=null;try{w=await p}catch(e){}if(!box.isConnected)return;if(w&&await tryShow(box,w,key))return}}
-    if(mini||d.noai)return;                                     // petites vignettes : le dessin suffit, pas d'image IA
-    for(let k=0;k<2;k++){const r=await load(aiSrc(q,pays,k),x=>x.naturalWidth===640&&x.naturalHeight===440,20000);if(!box.isConnected)return;
-      if(r){const meta={h:'ia'};show(box,r.im,meta);memSet(key,{u:r.u||r.im.src,meta,blob:!!r.blob});if(r.blob)cput(key,r.blob,meta);return}
-      await new Promise(ok=>setTimeout(ok,2500))}}
-  /* illustration posée tout de suite dans tout cadre vide (même ceux créés ailleurs dans l'app) */
-  function ensure(box){if(box.querySelector('.phil,.phimg'))return;const d=box.dataset;box.insertAdjacentHTML('afterbegin',ILL10.html(d.n||d.q||'',d.c||'',d.pays||'',box.classList.contains('mini')||box.classList.contains('prodph')))}
-  /* chargement paresseux, mais toute la rangée d'un coup (la 3e carte hors écran à droite n'attend plus) */
+      if(im){show(box,im,h.meta,true);if(im.naturalWidth>=wantW(box)*.7||navigator.onLine===false||h.meta&&h.meta.h==='ia')return;break}}
+    const offline=async()=>{for(const k of [ing&&'ing|'+ing,cat&&'cat|'+cat])if(k){const h=await cget(k);if(h){const im=await tryImg(h.u,null,4000);if(im&&box.isConnected&&!box.querySelector('.phimg')){show(box,im,h.meta,true);return true}}}return false};
+    if(navigator.onLine===false){if(!box.querySelector('.phimg')&&!await offline()){box.classList.add('phwait');WAIT.add(box)}return}
+    let net=0;const C=fn=>()=>Promise.resolve().then(fn).then(v=>{if(v===undefined)net++;return v},()=>{net++;return undefined});
+    const ch=pch()[key];
+    const stages=[
+      ch?[C(()=>ch)]:[],
+      prod?[C(()=>offImg(box,key))]:[C(()=>pays?wiki('fr.wikipedia.org',q+' '+pays,q):null),C(()=>wiki('fr.wikipedia.org',q)),C(()=>en?wiki('en.wikipedia.org',en):null),C(()=>en?mdbThumb(en):null),
+        C(()=>n!==q?wiki('fr.wikipedia.org',n):null),C(()=>loc&&loc!==q?wiki('en.wikipedia.org',loc):null),C(()=>wiki('en.wikipedia.org',n+(pays?' '+pays:''),n)),C(()=>openverse(en||q,en||q)),C(()=>en&&N(en)!==N(q)?openverse(q,q):null),C(()=>commons(en||loc||q))],
+      (s=>s?[C(()=>wiki('fr.wikipedia.org',s)),C(()=>openverse(s,s)),C(()=>commons(s))]:[])(simplify(n)),
+      ing?[C(()=>wikiTitle('en.wikipedia.org',ing))]:[],
+      cat&&CATW[cat]?[C(()=>wikiTitle('en.wikipedia.org',CATW[cat][0])),C(()=>openverse(CATW[cat][1],CATW[cat][1]))]:[]];
+    for(let i=0;i<stages.length;i++){const ps=stages[i].map(fn=>fn());ctx.lvl=i;
+      for(const p of ps){let w=null;try{w=await p}catch(e){}if(!box.isConnected)return;if(w&&await tryShow(box,w,key,ctx))return}}
+    /* dernier recours : photo réaliste générée ; l'image « occupé » du service (mauvaise taille) est rejetée */
+    for(let k=0;k<3;k++){const r=await load(aiSrc(n||q,pays,k),x=>x.naturalWidth===640&&x.naturalHeight===440,25000);if(!box.isConnected)return;
+      if(r){const meta={h:'ia',lvl:9};show(box,r.im,meta);memSet(key,{u:r.u||r.im.src,meta,blob:!!r.blob});if(r.blob)cput(key,r.blob,meta);return}
+      net++;await new Promise(ok=>setTimeout(ok,1500+k*1500))}
+    /* rien : photo de la même catégorie déjà gardée, puis relances espacées */
+    if(await offline())return;
+    const tries=+(d.retry||0);box.classList.add('phwait');WAIT.add(box);
+    if(net&&tries<3)setTimeout(()=>{if(box.isConnected&&!box.querySelector('.phimg')){box.dataset.retry=tries+1;delete box.dataset.done;box.classList.remove('phwait');fill(box)}},[4000,12000,30000][tries])}
+  addEventListener('online',()=>{for(const b of [...WAIT]){WAIT.delete(b);if(b.isConnected&&!b.querySelector('.phimg')){delete b.dataset.done;delete b.dataset.retry;b.classList.remove('phwait');fill(b)}}});
+  /* fond neutre animé dans tout cadre vide (même ceux créés ailleurs dans l'app) : jamais de dessin */
+  function ensure(box){box.querySelectorAll('.phil:not(.phsk)').forEach(x=>x.remove());if(box.querySelector('.phil,.phimg'))return;box.insertAdjacentHTML('afterbegin',ILL10.html())}
   const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);fill(e.target);
     const row=e.target.closest('.drow,.dgrid,.wcourse');if(row)row.querySelectorAll('.dph:not([data-done])').forEach(b=>{io.unobserve(b);fill(b)})}),{rootMargin:'320px 0px'}):null;
-  function watch(root){(root||document).querySelectorAll('.dph:not([data-done]):not([data-io])').forEach(b=>{ensure(b);b.dataset.io=1;io?io.observe(b):fill(b)})}
-  /* vignettes décoratives : journal (icône par type d'aliment) et produit scanné (photo du paquet) */
+  function watch(root){(root||document).querySelectorAll('.dph:not([data-done]):not([data-io])').forEach(b=>{ensure(b);b.dataset.io=1;io&&!b.classList.contains('jph')&&!b.classList.contains('prodph')?io.observe(b):fill(b)})}
+  /* journal : vraie petite photo de chaque aliment ; produit scanné : photo du paquet */
   function decorate(root){root=root||document;
     root.querySelectorAll('#journal .jl:not([data-ico])').forEach(r=>{r.dataset.ico=1;const n=r.querySelector('.n');if(!n)return;const nm=(n.firstChild&&n.firstChild.nodeType===3?n.firstChild.textContent:n.textContent.split('\n')[0]).trim();if(!nm)return;
-      n.insertAdjacentHTML('afterbegin',`<span class="jico" aria-hidden="true">${ILL10.html(nm,'','',true)}</span>`)});
+      n.insertAdjacentHTML('afterbegin',`<span class="jico" aria-hidden="true"><span class="dph jph" data-q="${esc(nm)}" data-n="${esc(nm)}"></span></span>`)});
     root.querySelectorAll('#prodRes .verdict:not([data-ico])').forEach(v=>{v.dataset.ico=1;const p=typeof PROD!=='undefined'&&PROD||{};const nm=p.nom||(v.querySelector('.mute')||{}).textContent||'Produit';
       const tx=v.querySelector('.vscore+div .mute')||v;tx.insertAdjacentHTML(tx===v?'beforeend':'afterbegin',`<div class="dph prodph" data-kind="prod" data-q="${esc(nm)}" data-n="${esc(nm)}" data-ean="${esc(p.ean||'')}" data-c=""></div>`)})}
   let sch=0;const run=()=>{sch=0;try{decorate();watch()}catch(e){}};
   const mo=new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes){if(nd.nodeType!==1)continue;
       if(nd.classList&&(nd.classList.contains('dph')||nd.classList.contains('jl')||nd.classList.contains('verdict'))||nd.querySelector&&nd.querySelector('.dph,.jl,.verdict')){
-        nd.querySelectorAll&&[...(nd.classList.contains('dph')?[nd]:[]),...nd.querySelectorAll('.dph')].forEach(ensure);   // avant le prochain affichage : jamais de cadre vide
+        nd.querySelectorAll&&[...(nd.classList.contains('dph')?[nd]:[]),...nd.querySelectorAll('.dph')].forEach(ensure);
         if(!sch){sch=1;(window.requestIdleCallback||requestAnimationFrame)(run,{timeout:120})}break}}});
   const start=()=>{try{mo.observe(document.body,{childList:true,subtree:true});run()}catch(e){}};
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
-  return {fill,watch,ensure,wmSize,pick,tok,cget,keyOf,_mem:mem,_bad:BAD};
+  /* ---------- « Changer de photo » : 6 à 12 candidates, la personne choisit ---------- */
+  let PK=null;
+  async function candidates(box){const d=box.dataset,q=d.q||d.n||'',n=d.n||q,en=d.en||'',pays=d.pays||'',s=simplify(n),seen=new Set(),out=[];
+    const add=L=>arr(L).forEach(w=>{if(!w||!w.src)return;const id=w.src.replace(/\/\d+px-/,'/').replace(/\?.*$/,'');if(seen.has(id))return;seen.add(id);out.push(w)});
+    const R=await Promise.all([wiki('fr.wikipedia.org',q,q,1),en?wiki('en.wikipedia.org',en,en,1):null,wiki('en.wikipedia.org',n+(pays?' '+pays:''),n,1),openverse(q,q,1),en?openverse(en,en,1):null,s?openverse(s,s,1):null,commons(en||q,1),s?commons(s,1):null,en?mdbThumb(en):null].map(p=>Promise.resolve(p).catch(()=>null)));
+    R.forEach(add);return out.slice(0,12)}
+  async function openPick(btn){const box=btn&&btn.closest('.dph');if(!box)return;const d=box.dataset,nm=d.n||d.q||'',key=keyOf(box);PK={key,box,L:[]};
+    const g='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(nm);
+    openSheet(`<h2 style="margin-top:0">Choisis la photo</h2><p class="sub" style="margin-top:0">« ${esc(nm)} » : touche celle que tu préfères, je la garde pour ce plat.</p><div class="phgrid" id="phGrid">${'<span class="phcand phsk"></span>'.repeat(6)}</div>
+      <div class="row" style="margin-top:12px;gap:8px">${pch()[key]?'<button class="ghost sm" data-act="phAuto">Photo automatique</button>':''}<a class="ghost sm phgoo" href="${esc(g)}" target="_blank" rel="noopener noreferrer">Voir sur Google Images</a><button class="sm" data-act="closeSheet">Fermer</button></div>
+      <p class="mute" style="font-size:13px">Photos libres (Wikipédia, Wikimedia Commons, Openverse, TheMealDB). Google Images s'ouvre seulement pour regarder.</p>`);
+    let L=[];try{L=await candidates(box)}catch(e){}if(!PK||PK.key!==key)return;PK.L=L;const gr=$('phGrid');if(!gr)return;
+    gr.innerHTML=L.length?L.map((w,i)=>`<button class="phcand" data-act="phSet" data-i="${i}" aria-label="Choisir la photo ${i+1}${w.au?' de '+esc(w.au):''}"><img src="${esc(/upload\.wikimedia\.org/.test(w.src)?wmSize(w.src,330,w.ow):w.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><small>${esc(w.h==='ov'?'Openverse':w.h==='themealdb'?'TheMealDB':w.h==='commons.wikimedia.org'?'Commons':'Wikipédia')}</small></button>`).join('')
+      :'<p class="mute">Je n\'ai pas trouvé d\'autres photos pour l\'instant (connexion ?). Essaie « Voir sur Google Images » pour regarder.</p>'}
+  function refreshKey(key){mem.delete(key);document.querySelectorAll('.dph').forEach(b=>{if(keyOf(b)!==key)return;b.querySelectorAll('.phimg,.credit,.phchg').forEach(x=>x.remove());b.classList.remove('ph-now');delete b.dataset.done;delete b.dataset.retry;ensure(b);fill(b)})}
+  async function setPick(b){if(!PK)return;const w=PK.L[+b.dataset.i];if(!w)return;const P=pch();P[PK.key]={src:w.src,ow:w.ow||0,t:w.t||'',h:w.h,au:w.au||'',lic:w.lic||'',pg:w.pg||'',full:w.full||''};
+    const ks=Object.keys(P);if(ks.length>300)delete P[ks[0]];store.set('photoChoix',P);
+    try{const c=cOK()&&await caches.open(CN);if(c)await c.delete(ckey(PK.key))}catch(e){}refreshKey(PK.key);try{A.closeSheet()}catch(e){}toast('Photo choisie : je la garde pour ce plat.')}
+  async function autoPick(){if(!PK)return;const P=pch();delete P[PK.key];store.set('photoChoix',P);try{const c=cOK()&&await caches.open(CN);if(c)await c.delete(ckey(PK.key))}catch(e){}refreshKey(PK.key);try{A.closeSheet()}catch(e){}}
+  Promise.resolve().then(()=>{try{Object.assign(A,{phPick:b=>openPick(b),phSet:b=>setPick(b),phAuto:()=>autoPick()})}catch(e){}});
+  return {fill,watch,ensure,wmSize,pick,tok,cget,keyOf,simplify,ingOf,candidates,_mem:mem,_bad:BAD};
 })();
-phIllu=function(name,course,pays){return ILL10.html(name,course,pays)};
+phIllu=function(){return ILL10.html()};
 fillPhoto=IMG10.fill;
 loadPhotos=function(root){IMG10.watch(root||document)};
 phShow=function(box,im,cred){if(!box||!box.isConnected)return;const ill=box.querySelector('.phil');im.className='phimg';box.querySelectorAll('.phimg,.credit').forEach(x=>x.remove());box.appendChild(im);if(cred)box.insertAdjacentHTML('beforeend',cred);requestAnimationFrame(()=>requestAnimationFrame(()=>{im.classList.add('in');if(ill)ill.classList.add('gone')}))};
-/* vignette en tête des cartes recettes / menus / sauces / favoris (la carte « Soirée à thème » a déjà sa grande photo) */
+/* vignette photo en tête des cartes recettes / menus / sauces / favoris */
 function mealPh10(m,type){if(!m||typeof m!=='object'||m.pays||type==='menu')return'';const q=String(m.wiki||m.nom_local||m.nom||'').trim();if(!q)return'';
-  return `<div class="dph mini" data-q="${esc(q)}" data-n="${esc(m.nom||q)}" data-c="${type==='sauce'?'sauce':''}" data-en="${esc(m.nom_en||'')}">${ILL10.html(m.nom||q,type==='sauce'?'sauce':'','',true)}</div>`}
-/* « Voir en photo » : la vignette devient une grande photo */
+  return `<div class="dph mini" data-q="${esc(q)}" data-n="${esc(m.nom||q)}" data-c="${type==='sauce'?'sauce':''}" data-en="${esc(m.nom_en||'')}">${ILL10.html()}</div>`}
 if(typeof WORLD_ACTS==='object'&&WORLD_ACTS.dishPhoto){const _dp=WORLD_ACTS.dishPhoto;WORLD_ACTS.dishPhoto=function(b){const m=b&&b.closest('.meal');
   if(m&&!m.querySelector('.dph:not(.mini)')){const mi=m.querySelector('.dph.mini'),d=document.createElement('div');d.className='dph wide';d.dataset.q=(mi&&mi.dataset.q)||b.dataset.q||'';d.dataset.n=(mi&&mi.dataset.n)||b.dataset.q||'';if(mi)mi.remove();m.prepend(d);IMG10.ensure(d);IMG10.fill(d);b.remove();return}
   return _dp.apply(this,arguments)}}
@@ -12794,10 +12773,11 @@ function coachMsg(){const A=activeDays(),d1=dkey(Date.now()-864e5),d2=dkey(Date.
   const st=streak().st;if(st>=7&&st%7===0)return`${st} jours d'affilée : cette habitude devient vraiment la tienne !`;
   return'';}
 /* ---------- Mises à jour automatiques ---------- */
-const APP_VERSION='2026.12.06-106';
+const APP_VERSION='2026.12.06-107';
 
 /* ---- Quoi de neuf (après une mise à jour) ---- */
 const NEWS=[
+ ['2026.12.06-107','Toujours une vraie photo','Plus aucun dessin : chaque plat et chaque aliment affiche une vraie photo, cherchée dans plusieurs banques d\'images libres. Touche « Changer de photo » pour choisir parmi plusieurs photos du plat ; ton choix est gardé. Un lien ouvre aussi Google Images pour regarder.','cuisine',''],
  ['2026.12.06-106','Plus simple, plus beau, plus juste','Nouveau bouton « + Noter » en bas à droite : eau, repas, poids ou nuit en 1 toucher, avec « Annuler ». Une loupe en haut pour tout retrouver. L\'accueil te dit quoi faire maintenant. Séance : « Comme la dernière fois », repos qui continue écran verrouillé, et reprise si l\'app se ferme. Repas : « Comme hier », portions parlantes, protéines d\'abord. Nouveaux graphiques de progrès, photos de plats plus justes, une lumière propre à chaque thème et un nouveau thème Jardin zen.','accueil',''],
  ['2026.11.28-105','Reconnaissance plus sûre : 2 IA','Dans « C\'est quoi ? », 2 IA regardent ta photo chacune de leur côté. Si elles sont d\'accord, c\'est écrit ; si elles hésitent, le coach te demande la photo qui tranche (la tranche et l\'os d\'une viande, le dessous d\'un champignon…). Champignons cueillis : jamais d\'avis « comestible », même si les 2 IA sont d\'accord.','scan','quoi'],
  ['2026.11.28-104','Barre du bas remise à sa place','Sur iOS 26, après avoir tapé du texte, la barre Accueil · Sport · Scanner · Cuisine · Suivi pouvait rester au milieu de l\'écran (bug d\'Apple). L\'app la remet en bas toute seule.','accueil',''],
