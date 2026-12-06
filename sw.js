@@ -8,20 +8,27 @@
           le texte s'affiche sans attendre le réseau, même lent ; la page et les .json restent « réseau d'abord » comme avant ;
         - installation d'une nouvelle version : on ne retélécharge que la page et ce qui manque (avant : ~1 Mo à chaque mise à jour) ;
         - icon-512.png n'est plus précachée (sert seulement à l'installation, jamais hors connexion) : -225 Ko au premier lancement.
+   v4 (ag10_perf) : - les caches de la page « edg-flags » (notifications) ET « edg-img » (photos de plats) ne sont plus jamais effacés ;
+        - réseau lent : la copie en cache est servie après 2 s (au lieu de 3,5 s) ; la nouvelle version arrive quand même en fond
+          (mise en cache + version.json/checkUpdate) : aucune mise à jour perdue ;
+        - installation : polices, icônes et bibliothèques vendor (noms fixes/versionnés) reprises du cache HTTP du navigateur
+          (plus de 2e téléchargement juste après le 1er lancement) ; la page et les .json restent téléchargés frais.
    Si un jour tu changes une police ou une icône SANS changer son nom, change aussi C ci-dessous (ex. 'edilgan-v7'). */
-const C='edilgan-v9';
+const C='edilgan-v10';
 const SHELL=['./','manifest.json','icon.png','icon-192.png','world.json','ciqual.json','fonts/bricolage-var-latin.woff2','fonts/orbitron-var-latin.woff2','fonts/fredoka-var-latin.woff2','fonts/nunito-var-latin.woff2','vendor/zxing-library-0.21.3.min.js','vendor/qrcode-generator-1.4.4.js'];
-const NAV_MS=3500;
+const NAV_MS=2000;
 const okToCache=r=>!!r&&r.status===200&&r.type==='basic';
 const STATIC=/\.(woff2|png)$/; // fichiers fixes : cache d'abord, mise à jour en arrière-plan
+const KEEP=['edg-flags','edg-img']; // caches gérés par la page : jamais effacés
+const FIXED=/\.(woff2|png)$|^vendor\//; // noms fixes ou versionnés : le cache HTTP suffit à l'installation
 
 self.addEventListener('install',e=>{
   self.skipWaiting();
   e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>(u==='./'?Promise.resolve(null):c.match(u).catch(()=>null)).then(hit=>hit||
-    fetch(new Request(u,{cache:'reload'})).then(r=>okToCache(r)?c.put(u,r):null).catch(()=>null))))));
+    fetch(new Request(u,{cache:FIXED.test(u)?'default':'reload'})).then(r=>okToCache(r)?c.put(u,r):null).catch(()=>null))))));
 });
 self.addEventListener('activate',e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='edg-flags').map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&!KEEP.includes(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
 self.addEventListener('fetch',e=>{
   if(/\/sounds\//.test(e.request.url)||e.request.headers.has('range'))return; // sons : le navigateur gère les requêtes partielles (lecture iPhone)
