@@ -2414,6 +2414,8 @@ html[data-fx=off] .dph .phimg,html[data-fx=off] .dph .phil{transition:none!impor
 .phcand small{position:absolute;left:4px;bottom:4px;font-size:11px;padding:1px 6px;border-radius:999px;background:rgba(18,12,8,.6);color:#fff}
 .phcand.phsk{display:block;background:linear-gradient(100deg,var(--fill) 30%,var(--fill2,var(--fill)) 50%,var(--fill) 70%) 0 0/300% 100%;animation:dskl 1.3s linear infinite}
 a.phgoo{display:inline-flex;align-items:center;text-decoration:none}
+.dph .phimg.phold{z-index:0}
+.phcand .phok{position:absolute;right:4px;top:4px;z-index:1;font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:#1e7a3c;color:#fff}
 /* === fin ag10_images === */
 /* === ag10_ux === */
 /* praticité : bouton « + Noter » (zone du pouce), feuilles Noter / Chercher, raccourcis du profil,
@@ -10203,7 +10205,7 @@ const ILL10=(()=>{
   function html(){return '<div class="phil phsk" aria-hidden="true"></div>'}
   return {html,cat,N};
 })();
-/* --- chaîne de photos v3 (ag10_images2-v3) : TOUJOURS une vraie photo. Plat exact (Wikipédia FR/EN, TheMealDB, Openverse, Commons,
+/* --- chaîne de photos v3 (ag10_images2-v3, ag10_images3-vision) : TOUJOURS une vraie photo. Plat exact (Wikipédia FR/EN, TheMealDB, Openverse, Commons,
        Open Food Facts) → nom simplifié → ingrédient principal → photo de la catégorie → photo réaliste générée (Pollinations).
        Recherches en parallèle, relances espacées si le réseau échoue, cache « edg-img » + banque de photos de catégories hors ligne,
        bouton « Changer de photo » (6 à 12 candidates, choix mémorisé dans coach_photoChoix). --- */
@@ -10287,7 +10289,7 @@ const IMG10=(()=>{
   const pickable=box=>!box.classList.contains('prodph')&&!box.classList.contains('jph');
   function show(box,im,meta,now){if(!box||!box.isConnected)return false;const ill=box.querySelector('.phil');
     im.alt=box.classList.contains('mini')||!pickable(box)?'':'Photo : '+(box.dataset.n||box.dataset.q||'');im.className='phimg';im.decoding='async';im.draggable=false;
-    box.querySelectorAll('.phimg,.credit').forEach(x=>x.remove());box.appendChild(im);if(meta&&meta.h)box.insertAdjacentHTML('beforeend',credit(meta));
+    const old=[...box.querySelectorAll('.phimg')];box.querySelectorAll('.credit').forEach(x=>x.remove());if(now)old.forEach(x=>x.remove());else old.forEach(x=>{x.classList.add('phold');setTimeout(()=>x.remove(),700)});box.appendChild(im);box.dataset.src=meta&&meta.src||'';if(meta&&meta.h)box.insertAdjacentHTML('beforeend',credit(meta));
     box.dataset.ph=meta&&meta.h||'1';box.classList.remove('phwait');
     if(pickable(box)&&!box.querySelector('.phchg'))box.insertAdjacentHTML('beforeend',`<button type="button" class="phchg" data-act="phPick" aria-label="Changer de photo" title="Changer de photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 13.5a3 3 0 0 0 5.6 1.4M15 12.5a3 3 0 0 0-5.6-1.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>`);
     if(now){box.classList.add('ph-now');im.classList.add('in');if(ill)ill.classList.add('gone')}
@@ -10296,11 +10298,13 @@ const IMG10=(()=>{
   /* ---------- banque hors ligne : photos de catégorie et d'ingrédient gardées dès qu'elles ont été vues une fois ---------- */
   let bankP=null;const bankKeys=()=>bankP||(bankP=(async()=>{const S=new Set();try{if(cOK()){const c=await tmo(caches.open(CN),1500),ks=await tmo(c.keys(),2000);ks.forEach(r=>{try{S.add(decodeURIComponent(r.url.split('/__edgimg/')[1]||''))}catch(e){}})}}catch(e){}return S})());
   async function bank(k,blob,meta){if(!k||!blob)return;const S=await bankKeys();if(S.has(k))return;S.add(k);cput(k,blob,meta)}
-  async function tryShow(box,w,key,ctx){if(!w||!w.src)return false;let src=w.src;const want=wantW(box);
+  async function tryShow(box,w,key,ctx){const r=await loadW(box,w);return r?showW(box,w,r,key,ctx):false}
+  async function loadW(box,w){if(!w||!w.src)return null;let src=w.src;const want=wantW(box);
     if(/upload\.wikimedia\.org/.test(src))src=wmSize(src,want,w.ow);else if(w.h==='themealdb')src=src.replace(/\/(small|medium|large|preview)$/,'')+(want<=250?'/small':want<=350?'/medium':'/large');
-    if(BAD.has(src))return false;let r=await load(src);if(!r&&src!==w.src)r=await load(w.src);if(!r&&w.full&&w.full!==w.src)r=await load(w.full);
-    if(!r){BAD.add(src);return false}const meta={h:w.h,t:w.t,au:w.au,lic:w.lic,pg:w.pg,lvl:ctx&&ctx.lvl||0};
-    if(!show(box,r.im,meta))return true;memSet(key,{u:r.u||r.im.src,meta,blob:!!r.blob});
+    if(BAD.has(src))return null;let r=await load(src);if(!r&&src!==w.src)r=await load(w.src);if(!r&&w.full&&w.full!==w.src)r=await load(w.full);
+    if(!r){BAD.add(src);return null}return r}
+  async function showW(box,w,r,key,ctx,now){const meta={h:w.h,t:w.t,au:w.au,lic:w.lic,pg:w.pg,src:w.src,lvl:ctx&&ctx.lvl||0};
+    if(!show(box,r.im,meta,now))return true;memSet(key,{u:r.u||r.im.src,meta,blob:!!r.blob});
     if(r.blob){(await bankKeys()).add(key);cput(key,r.blob,meta);if(ctx){if(ctx.cat)bank('cat|'+ctx.cat,r.blob,meta);if(ctx.ing&&ctx.lvl<=3)bank('ing|'+ctx.ing,r.blob,meta)}}
     return true}
   /* ---------- nom simplifié, ingrédient principal, catégorie ---------- */
@@ -10324,6 +10328,28 @@ const IMG10=(()=>{
     if(w===undefined){try{const r=await tmo(fetch(`https://fr.openfoodfacts.org/api/v2/product/${ean}.json?fields=image_front_small_url,image_front_url,image_url`).then(r=>r.json()),6000);const p=r&&r.product||{};
       const s=wantW(box)>220?(p.image_front_url||p.image_url||p.image_front_small_url):(p.image_front_small_url||p.image_front_url||p.image_url);w=PHC[ck]=s&&/^https:\/\//.test(s)?{src:s,h:'off',t:''}:null;phcSave()}catch(e){return undefined}}
     return w}
+  /* ---------- vérification par l'IA vision : planche numérotée (1 appel par plat, verdict gardé dans coach_photoVerif) ---------- */
+  let PV=null;const pv=()=>{if(!PV){PV=store.get('photoVerif',{});if(!PV||typeof PV!=='object'||Array.isArray(PV))PV={}}return PV};
+  let pvT=0;const pvSave=()=>{clearTimeout(pvT);pvT=setTimeout(()=>{try{const ks=Object.keys(PV);if(ks.length>400)ks.slice(0,ks.length-400).forEach(k=>delete PV[k]);store.set('photoVerif',PV)}catch(e){}},800)};
+  const sid=s=>String(s||'').replace(/\/\d+px-/,'/').replace(/\?.*$/,'').slice(-90);
+  const VFAIL=new Set(),VQ=[];let VR=0;
+  const vis=b=>{try{const r=b.getBoundingClientRect();return r.width>0&&r.bottom>-50&&r.top<innerHeight+50?1:0}catch(e){return 0}};
+  function vqueue(box,fn){return new Promise(res=>{VQ.push({box,fn,res});pump()})}
+  function pump(){while(VR<2&&VQ.length){VQ.sort((a,b)=>vis(b.box)-vis(a.box));const t=VQ.shift();VR++;Promise.resolve().then(t.fn).then(t.res,()=>t.res(null)).finally(()=>{VR--;pump()})}}
+  async function planche(ims){const n=ims.length,cols=n<=1?1:n<=4?2:n<=9?3:4,rows=Math.ceil(n/cols),W=768,cw=W/cols,ch=Math.round(cw*.75),cv=document.createElement('canvas');cv.width=W;cv.height=ch*rows;
+    const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);
+    ims.forEach((im,i)=>{const x=(i%cols)*cw,y=(i/cols|0)*ch,s=Math.max(cw/im.naturalWidth,ch/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
+      g.save();g.beginPath();g.rect(x+2,y+2,cw-4,ch-4);g.clip();g.drawImage(im,x+(cw-w)/2,y+(ch-h)/2,w,h);g.restore();
+      g.fillStyle='rgba(0,0,0,.78)';g.beginPath();g.arc(x+24,y+24,19,0,7);g.fill();g.fillStyle='#fff';g.font='bold 22px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(String(i+1),x+24,y+25)});
+    return new Promise(ok=>{try{cv.toBlob(b=>ok(b),'image/jpeg',.7)}catch(e){ok(null)}})}
+  /* notes 0-10 pour chaque image (ordre de L) ; null si l'IA ne répond pas */
+  async function vnotes(name,en,desc,ims){if(!ims.length)return null;const pl=await planche(ims);if(!pl)return null;
+    const r=await tmo(askJSON(`Vérifie ces photos de plats. Sur la planche, chaque photo porte un numéro (1 à ${ims.length}).
+Le plat attendu : « ${name} »${en?` (en anglais : ${en})`:''}${desc?`. Description : ${String(desc).slice(0,140)}`:''}.
+Pour chaque numéro, dis si la photo montre bien CE plat, cuisiné et prêt à manger. Note 0 à 2 si : autre plat, ingrédient cru au lieu du plat cuisiné, personne visible, emballage ou logo, dessin ou illustration. Note 8 à 10 seulement si c'est clairement ce plat.
+Format JSON : {"photos":[{"n":1,"note":0,"raison":"5 mots maximum"}]}`,{images:[pl],modelTier:'default',cache:false}),30000);
+    const out=ims.map(()=>-1);arr(r&&r.photos).forEach(x=>{const i=Math.round(+(x&&x.n))-1,v=+(x&&x.note);if(i>=0&&i<out.length&&isFinite(v))out[i]=Math.max(0,Math.min(10,v))});
+    return out.some(v=>v>=0)?out:null}
   /* choix de la personne (coach_photoChoix) */
   let PCH=null;const pch=()=>{if(!PCH){PCH=store.get('photoChoix',{});if(!PCH||typeof PCH!=='object'||Array.isArray(PCH))PCH={}}return PCH};
   /* ---------- remplissage d'un cadre : tenace, en parallèle, jusqu'à une vraie photo ---------- */
@@ -10332,23 +10358,36 @@ const IMG10=(()=>{
     ensure(box);if(!q){box.classList.add('phwait');return}const key=keyOf(box),cat=prod?'':ILL10.cat(n,d.c||''),ing=ingOf(n)||ingOf(q),ctx={cat,ing,lvl:0};
     /* 1) déjà vue (mémoire ou cache), y compris hors ligne */
     for(const get of [()=>mem.get(key),()=>cget(key)]){const h=await get();if(!h)continue;const im=await tryImg(h.u,null,4000);if(!box.isConnected)return;
-      if(im){show(box,im,h.meta,true);if(im.naturalWidth>=wantW(box)*.7||navigator.onLine===false||h.meta&&h.meta.h==='ia')return;break}}
+      if(im){show(box,im,h.meta,true);if(navigator.onLine===false||(im.naturalWidth>=wantW(box)*.7&&(pv()[key]||pch()[key]||prod||h.meta&&h.meta.h==='ia')))return;break}}
     const offline=async()=>{for(const k of [ing&&'ing|'+ing,cat&&'cat|'+cat])if(k){const h=await cget(k);if(h){const im=await tryImg(h.u,null,4000);if(im&&box.isConnected&&!box.querySelector('.phimg')){show(box,im,h.meta,true);return true}}}return false};
     if(navigator.onLine===false){if(!box.querySelector('.phimg')&&!await offline()){box.classList.add('phwait');WAIT.add(box)}return}
     let net=0;const C=fn=>()=>Promise.resolve().then(fn).then(v=>{if(v===undefined)net++;return v},()=>{net++;return undefined});
-    const ch=pch()[key];
+    const ch=pch()[key],vd=!ch&&pv()[key];
+    if(vd&&vd.src&&box.dataset.src!==vd.src&&await tryShow(box,vd,key,ctx))return;          // verdict déjà rendu : jamais de 2e appel
+    const dish=box.closest('.dish,.meal'),ds=dish&&dish.querySelector('.dsub,p'),desc=d.desc||(ds&&ds.textContent)||'';
     const stages=[
       ch?[C(()=>ch)]:[],
-      prod?[C(()=>offImg(box,key))]:[C(()=>pays?wiki('fr.wikipedia.org',q+' '+pays,q):null),C(()=>wiki('fr.wikipedia.org',q)),C(()=>en?wiki('en.wikipedia.org',en):null),C(()=>en?mdbThumb(en):null),
+      prod?[C(()=>offImg(box,key))]:[C(()=>pays?wiki('fr.wikipedia.org',q+' '+pays,q):null),C(()=>openverse(en||q,en||q,1).then(L=>L&&L.slice(1,3))),C(()=>wiki('fr.wikipedia.org',q)),C(()=>en?wiki('en.wikipedia.org',en):null),C(()=>en?mdbThumb(en):null),
         C(()=>n!==q?wiki('fr.wikipedia.org',n):null),C(()=>loc&&loc!==q?wiki('en.wikipedia.org',loc):null),C(()=>wiki('en.wikipedia.org',n+(pays?' '+pays:''),n)),C(()=>openverse(en||q,en||q)),C(()=>en&&N(en)!==N(q)?openverse(q,q):null),C(()=>commons(en||loc||q))],
       (s=>s?[C(()=>wiki('fr.wikipedia.org',s)),C(()=>openverse(s,s)),C(()=>commons(s))]:[])(simplify(n)),
       ing?[C(()=>wikiTitle('en.wikipedia.org',ing))]:[],
       cat&&CATW[cat]?[C(()=>wikiTitle('en.wikipedia.org',CATW[cat][0])),C(()=>openverse(CATW[cat][1],CATW[cat][1]))]:[]];
-    for(let i=0;i<stages.length;i++){const ps=stages[i].map(fn=>fn());ctx.lvl=i;
-      for(const p of ps){let w=null;try{w=await p}catch(e){}if(!box.isConnected)return;if(w&&await tryShow(box,w,key,ctx))return}}
+    let bestAll=null;const noV=ch||prod||VFAIL.has(key);
+    for(let i=0;i<stages.length;i++){ctx.lvl=i;const res=await Promise.all(stages[i].map(fn=>fn()));if(!box.isConnected)return;
+      const seen=new Set(),Cs=res.flat().filter(w=>{if(!w||!w.src)return false;const k=sid(w.src);if(seen.has(k))return false;seen.add(k);return true}).slice(0,4);if(!Cs.length)continue;
+      const Ls=(await Promise.all(Cs.map(async w=>{const r=await loadW(box,w);return r?{w,r}:null}))).filter(Boolean);if(!box.isConnected)return;if(!Ls.length)continue;
+      const shown=box.querySelector('.phimg');if(!shown||noV){await showW(box,Ls[0].w,Ls[0].r,key,ctx);}
+      if(noV)return;
+      const V=Ls.filter(x=>x.r.blob);const notes=V.length?await vqueue(box,()=>vnotes(d.n||q,en,desc,V.map(x=>x.r.im))).catch(()=>null):null;if(!box.isConnected)return;
+      if(!notes){VFAIL.add(key);if(!shown)return;await showW(box,Ls[0].w,Ls[0].r,key,ctx);return}      // IA muette : on garde le classement actuel
+      let bi=0;notes.forEach((v,j)=>{if(v>notes[bi])bi=j});const best={...V[bi],sc:notes[bi],lvl:i};
+      if(!bestAll||best.sc>bestAll.sc)bestAll=best;
+      if(best.sc>=6){if(box.dataset.src!==best.w.src)await showW(box,best.w,best.r,key,ctx);
+        pv()[key]={src:best.w.src,ow:best.w.ow||0,t:best.w.t||'',h:best.w.h,au:best.w.au||'',lic:best.w.lic||'',pg:best.w.pg||'',full:best.w.full||'',sc:best.sc,lvl:i,c:V.map(x=>sid(x.w.src)),n:Object.fromEntries(V.map((x,j)=>[sid(x.w.src),notes[j]]))};pvSave();return}}
+    if(bestAll&&bestAll.sc>=4){if(box.dataset.src!==bestAll.w.src)await showW(box,bestAll.w,bestAll.r,key,ctx);pv()[key]={src:bestAll.w.src,h:bestAll.w.h,t:bestAll.w.t||'',au:bestAll.w.au||'',lic:bestAll.w.lic||'',pg:bestAll.w.pg||'',sc:bestAll.sc,lvl:bestAll.lvl};pvSave();return}
     /* dernier recours : photo réaliste générée ; l'image « occupé » du service (mauvaise taille) est rejetée */
     for(let k=0;k<3;k++){const r=await load(aiSrc(n||q,pays,k),x=>x.naturalWidth===640&&x.naturalHeight===440,25000);if(!box.isConnected)return;
-      if(r){const meta={h:'ia',lvl:9};show(box,r.im,meta);memSet(key,{u:r.u||r.im.src,meta,blob:!!r.blob});if(r.blob)cput(key,r.blob,meta);return}
+      if(r){const meta={h:'ia',lvl:9};show(box,r.im,meta);if(bestAll){pv()[key]={src:'',ia:1,sc:bestAll.sc};pvSave()}memSet(key,{u:r.u||r.im.src,meta,blob:!!r.blob});if(r.blob)cput(key,r.blob,meta);return}
       net++;await new Promise(ok=>setTimeout(ok,1500+k*1500))}
     /* rien : photo de la même catégorie déjà gardée, puis relances espacées */
     if(await offline())return;
@@ -10384,8 +10423,14 @@ const IMG10=(()=>{
     openSheet(`<h2 style="margin-top:0">Choisis la photo</h2><p class="sub" style="margin-top:0">« ${esc(nm)} » : touche celle que tu préfères, je la garde pour ce plat.</p><div class="phgrid" id="phGrid">${'<span class="phcand phsk"></span>'.repeat(6)}</div>
       <div class="row" style="margin-top:12px;gap:8px">${pch()[key]?'<button class="ghost sm" data-act="phAuto">Photo automatique</button>':''}<a class="ghost sm phgoo" href="${esc(g)}" target="_blank" rel="noopener noreferrer">Voir sur Google Images</a><button class="sm" data-act="closeSheet">Fermer</button></div>
       <p class="mute" style="font-size:13px">Photos libres (Wikipédia, Wikimedia Commons, Openverse, TheMealDB). Google Images s'ouvre seulement pour regarder.</p>`);
-    let L=[];try{L=await candidates(box)}catch(e){}if(!PK||PK.key!==key)return;PK.L=L;const gr=$('phGrid');if(!gr)return;
-    gr.innerHTML=L.length?L.map((w,i)=>`<button class="phcand" data-act="phSet" data-i="${i}" aria-label="Choisir la photo ${i+1}${w.au?' de '+esc(w.au):''}"><img src="${esc(/upload\.wikimedia\.org/.test(w.src)?wmSize(w.src,330,w.ow):w.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><small>${esc(w.h==='ov'?'Openverse':w.h==='themealdb'?'TheMealDB':w.h==='commons.wikimedia.org'?'Commons':'Wikipédia')}</small></button>`).join('')
+    let L=[];try{L=await candidates(box)}catch(e){}if(!PK||PK.key!==key)return;PK.L=L;paint(L);
+    /* tri selon l'IA (notes gardées par plat) */
+    const V=pv()[key]||{},nt=Object.assign({},V.n||{}),todo=L.filter(w=>nt[sid(w.src)]==null).slice(0,12);
+    if(todo.length&&navigator.onLine!==false){try{const Ls=(await Promise.all(todo.map(async w=>{const r=await load(/upload\.wikimedia\.org/.test(w.src)?wmSize(w.src,330,w.ow):w.src);return r&&r.blob?{w,r}:null}))).filter(Boolean);
+      const ns=Ls.length?await vqueue(box,()=>vnotes(d.n||d.q||'',d.en||'',d.desc||'',Ls.map(x=>x.r.im))):null;if(ns){Ls.forEach((x,j)=>{if(ns[j]>=0)nt[sid(x.w.src)]=ns[j]});const P=pv();P[key]=Object.assign(P[key]||{},{n:nt});pvSave()}}catch(e){}}
+    if(!PK||PK.key!==key)return;L.forEach(w=>w.note=nt[sid(w.src)]);L.sort((a,b)=>(b.note??-1)-(a.note??-1));PK.L=L;paint(L)}
+  function paint(L){const gr=$('phGrid');if(!gr)return;
+    gr.innerHTML=L.length?L.map((w,i)=>`<button class="phcand" data-act="phSet" data-i="${i}" aria-label="Choisir la photo ${i+1}${w.au?' de '+esc(w.au):''}${w.note>=8?' (vérifiée)':''}">${w.note>=8?'<em class="phok">✓ vérifiée</em>':''}<img src="${esc(/upload\.wikimedia\.org/.test(w.src)?wmSize(w.src,330,w.ow):w.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><small>${esc(w.h==='ov'?'Openverse':w.h==='themealdb'?'TheMealDB':w.h==='commons.wikimedia.org'?'Commons':'Wikipédia')}</small></button>`).join('')
       :'<p class="mute">Je n\'ai pas trouvé d\'autres photos pour l\'instant (connexion ?). Essaie « Voir sur Google Images » pour regarder.</p>'}
   function refreshKey(key){mem.delete(key);document.querySelectorAll('.dph').forEach(b=>{if(keyOf(b)!==key)return;b.querySelectorAll('.phimg,.credit,.phchg').forEach(x=>x.remove());b.classList.remove('ph-now');delete b.dataset.done;delete b.dataset.retry;ensure(b);fill(b)})}
   async function setPick(b){if(!PK)return;const w=PK.L[+b.dataset.i];if(!w)return;const P=pch();P[PK.key]={src:w.src,ow:w.ow||0,t:w.t||'',h:w.h,au:w.au||'',lic:w.lic||'',pg:w.pg||'',full:w.full||''};
@@ -12773,10 +12818,11 @@ function coachMsg(){const A=activeDays(),d1=dkey(Date.now()-864e5),d2=dkey(Date.
   const st=streak().st;if(st>=7&&st%7===0)return`${st} jours d'affilée : cette habitude devient vraiment la tienne !`;
   return'';}
 /* ---------- Mises à jour automatiques ---------- */
-const APP_VERSION='2026.12.06-107';
+const APP_VERSION='2026.12.06-108';
 
 /* ---- Quoi de neuf (après une mise à jour) ---- */
 const NEWS=[
+ ['2026.12.06-108','Photos vérifiées par l\'IA','Avant d\'afficher la photo d\'un plat, l\'IA regarde plusieurs photos trouvées et garde celle qui correspond vraiment au plat (pas un autre plat, pas l\'ingrédient cru, pas un emballage). Dans « Changer de photo », les meilleures portent « ✓ vérifiée ».','cuisine',''],
  ['2026.12.06-107','Toujours une vraie photo','Plus aucun dessin : chaque plat et chaque aliment affiche une vraie photo, cherchée dans plusieurs banques d\'images libres. Touche « Changer de photo » pour choisir parmi plusieurs photos du plat ; ton choix est gardé. Un lien ouvre aussi Google Images pour regarder.','cuisine',''],
  ['2026.12.06-106','Plus simple, plus beau, plus juste','Nouveau bouton « + Noter » en bas à droite : eau, repas, poids ou nuit en 1 toucher, avec « Annuler ». Une loupe en haut pour tout retrouver. L\'accueil te dit quoi faire maintenant. Séance : « Comme la dernière fois », repos qui continue écran verrouillé, et reprise si l\'app se ferme. Repas : « Comme hier », portions parlantes, protéines d\'abord. Nouveaux graphiques de progrès, photos de plats plus justes, une lumière propre à chaque thème et un nouveau thème Jardin zen.','accueil',''],
  ['2026.11.28-105','Reconnaissance plus sûre : 2 IA','Dans « C\'est quoi ? », 2 IA regardent ta photo chacune de leur côté. Si elles sont d\'accord, c\'est écrit ; si elles hésitent, le coach te demande la photo qui tranche (la tranche et l\'os d\'une viande, le dessous d\'un champignon…). Champignons cueillis : jamais d\'avis « comestible », même si les 2 IA sont d\'accord.','scan','quoi'],
