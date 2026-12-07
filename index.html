@@ -2805,6 +2805,245 @@ html .appbar .logo{min-height:44px}
 #wSize button{min-width:44px}
 [data-act=cqClose]{min-width:44px;min-height:44px}
 /* === /ag10_qa === */
+/* === s_nav === architecture simple */
+/* en-tête : logo + loupe + coach (cloche → Moi › Mes rappels ; avatar → onglet Moi) */
+html.sn-on .appbar #rapBtn,html.sn-on .appbar #avatar{display:none!important}
+/* barre du bas : 5 onglets, libellés lisibles */
+.tabs a{min-height:48px;font-size:12px;line-height:1.1;text-align:center}
+.tabs a span{display:block;max-width:100%;white-space:nowrap;font-size:11.5px;letter-spacing:-.02em}
+html[data-size=l] .tabs a span{font-size:10.5px;letter-spacing:-.03em}html[data-size=xl] .tabs a span{font-size:9.5px;letter-spacing:-.04em}
+/* sous-onglets : rangés dans « Plus » */
+.seg button.sn-hid{display:none!important}
+.seg.sn-seg{display:flex;flex-wrap:nowrap;overflow:visible;gap:6px}
+.seg.sn-seg>button{flex:1 1 auto;min-width:0;min-height:48px;height:auto;padding:4px 8px;font-size:15px;line-height:1.15;white-space:normal;overflow:visible;text-overflow:clip;text-align:center;justify-content:center;overflow-wrap:normal;word-break:normal;hyphens:none}
+.seg.sn-seg>button.sn-more{flex:0 1 auto;max-width:36%;display:inline-flex;align-items:center;gap:4px;padding:0 12px}
+.seg.sn-seg>button.sn-more span{min-width:0}
+.seg.sn-seg>button.sn-more::after{content:'';flex:none;width:7px;height:7px;margin:-3px 0 0 4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.seg .sn-more .i{width:18px;height:18px}
+/* Aujourd'hui : salut + anneaux + Maintenant + l'essentiel + tous les outils, rien d'autre */
+html.sn-on section[data-v=accueil]>:not(.hero):not(#agsToday):not(#homeStart):not(.sn-keep){display:none!important}
+#snEss{margin:0 0 12px}
+/* haut de l'accueil plus compact : l'essentiel remonte au 1er écran */
+html.sn-on section[data-v=accueil] .hero{min-height:0!important;padding-top:16px!important;padding-bottom:46px!important}
+html.sn-on section[data-v=accueil] .hero #sub{margin-bottom:6px}
+html.sn-on section[data-v=accueil] .rings{gap:8px!important;margin-top:8px!important}
+html.sn-on section[data-v=accueil] .rings svg{width:76px!important;height:76px!important}
+html.sn-on section[data-v=accueil] .rings .ring{font-size:14px}
+html.sn-on #agsToday .agscoach{display:none!important}
+.sn-h{font-size:19px;margin:18px 4px 10px;letter-spacing:-.01em}
+.tile.snrow,html .tile.snrow{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;gap:12px;width:100%;text-align:left;min-height:64px;padding:12px 14px;margin:0 0 8px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:var(--sh,0 1px 2px rgba(0,0,0,.06)),0 0 0 1px var(--line)}
+.tile.snrow .ic{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
+.tile.snrow .snt{text-align:left;align-items:flex-start;flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tile.snrow .snt b{font-size:17px;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.tile.snrow .snt small{font-size:15px;color:var(--mute);line-height:1.3}
+.tile.snrow>.i:last-child{flex:none;width:18px;height:18px;color:var(--mute)}
+.sn-toolsb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;font-size:16px}
+.sn-toolsb .i{width:20px;height:20px}
+.sn-toolsw{margin:6px 0 18px}
+/* Moi */
+html.sn-on section[data-v=moi] .uxback,html.sn-on section[data-v=moi] .uxjump{display:none!important}
+html.sn-on section[data-v=moi]>*{order:0!important}
+.sn-moi{margin:0 0 6px}
+.sn-advw{margin:18px 0 10px}
+.sn-advb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:60px;text-align:left;font-size:17px;padding:10px 16px}
+.sn-advb small{font-size:14px;font-weight:500;color:var(--mute)}
+.sn-advb[aria-expanded=true]{border-bottom-left-radius:6px;border-bottom-right-radius:6px}
+#snAdvIn{margin-top:12px}
+#snInfos>.card{box-shadow:none!important;background:none!important;border:0!important;padding:0!important;margin:10px 0 0!important}
+#snInfos>.card>h2{display:none}
+.snback{display:inline-block;margin-bottom:6px;font-weight:700;text-decoration:none;min-height:44px;line-height:44px}
+/* feuilles « Plus » et « Tous les outils » */
+.sn-tsub{margin:0 0 6px;font-size:15px}
+.sn-tg{display:flex;align-items:center;gap:8px;font-size:16px;margin:16px 2px 8px}
+.sn-tg .i{width:20px;height:20px;color:var(--tintink,var(--red))}
+.sn-tl .tile.uxhit.on{box-shadow:inset 0 0 0 2px var(--red)}
+/* === fin s_nav === */
+
+/* === s_cuisine === Manger : écran Courses, ingrédients visibles, sous-écrans plus simples */
+.scbadge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--red);color:#fff;font-size:13px;font-weight:800;line-height:1;vertical-align:1px}
+.scbadge[hidden]{display:none}
+.scshop{padding-top:16px}
+.scadd{display:flex;gap:8px;align-items:stretch}
+.scadd input{flex:1;margin:0;min-height:52px;font-size:17px}
+.scadd button{min-height:52px;padding:0 18px;flex:none}
+.scsum{margin:14px 0 2px;font-size:16px;color:var(--mute)}.scsum b{color:var(--ink);font-size:18px}
+.scempty{display:flex;flex-direction:column;gap:4px;margin:18px 0 4px;font-size:16px}.scempty span{color:var(--mute);font-size:15px}
+.scr{margin:18px 0 2px;font-weight:800;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:var(--red)}
+.scit{display:flex;align-items:center;gap:14px;min-height:60px;padding:6px 2px;margin:0;border-bottom:1px solid var(--line);font-size:18px;font-weight:500;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.scit input{width:30px;height:30px;min-width:30px;flex:none;margin:0;accent-color:var(--green,#2a9d5c)}
+.scit>span{display:flex;flex-direction:column;line-height:1.3}
+.scit small{font-size:14px;color:var(--mute);font-weight:500}
+.scit.ok>span{text-decoration:line-through;text-decoration-thickness:2px;opacity:.55}
+.scdone{margin-top:14px}.scdone>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--mute)}
+.scshop>.wide{margin-top:12px}
+.scmore{margin-top:12px;gap:8px}
+.scgo{display:flex;align-items:center;gap:12px;text-align:left;margin-top:16px;min-height:60px}
+.scgo>span{display:flex;flex-direction:column;flex:1}.scgo small{font-weight:500;opacity:.85;font-size:14px}
+.scgo .i{flex:none}
+.sctoast{display:flex;align-items:center;gap:12px;pointer-events:auto}
+.sctoast button{min-height:44px;padding:0 18px;pointer-events:auto}
+.scing{clear:both;display:flex;align-items:center;gap:10px;margin:8px 0 2px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.scing p{margin:0;flex:1;font-size:15px;line-height:1.4;color:var(--ink)}
+.scing button{flex:none;min-height:44px}
+.scdi{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:var(--mute)}
+.scdi b{color:var(--ink);font-weight:700}
+.scingh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.scingh h2{margin:0;font-size:24px}
+.scingh>.mute{font-size:14px}
+#ov .sclab{margin-top:4px}
+#ov .scks{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+#ov .scph{margin-top:18px!important}
+.scpre{margin-top:12px}.scpre h2{margin-top:0}
+.scback{margin:0 0 10px;display:inline-flex;align-items:center;gap:4px}
+@media (prefers-reduced-motion:reduce){.scit>span,.scit{transition:none}}
+details.scmb{margin-top:12px}details.scmb>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--mute)}
+#patRec[hidden]{display:none!important}
+/* === /s_cuisine === */
+
+/* === s_sport === Bouger simplifié (lot SIMPLE) : « Ma séance » = la séance du jour + 1 gros Démarrer + 2 choix ;
+   le reste rangé dans des écrans secondaires (Mon programme, Programmes santé) ; séances prêtes groupées et repliées ;
+   séance guidée épurée (série en cours seulement, gros chiffres, aides en liens discrets). Aucune règle existante réécrite. */
+section[data-v=sport] .pane[data-pane=programme] .spx-alt{display:none}
+section[data-v=sport] .pane[data-pane=programme] #progToday h2,section[data-v=sport] .pane[data-pane=programme] #spxToday h2{font-size:clamp(26px,7.4vw,32px)}
+section[data-v=sport] .pane[data-pane=programme] .sxstart{min-height:62px;font-size:19px}
+section[data-v=sport] .pane[data-pane=programme] #progToday .sxpre li:nth-child(n+4){display:none}
+section[data-v=sport] .ss-acts{display:grid;gap:10px;margin:14px 0 0}
+section[data-v=sport] .ss-act{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 16px;border-radius:var(--r2,18px);background:var(--card);color:var(--ink);border:0;box-shadow:var(--sh);text-align:left;font-size:17.5px;font-weight:700;line-height:1.2}
+section[data-v=sport] .ss-act .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red)}
+section[data-v=sport] .ss-act .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+section[data-v=sport] .ss-act span{flex:1;min-width:0}
+section[data-v=sport] .ss-act small{display:block;margin-top:2px;font-size:15px;font-weight:500;color:var(--mute)}
+section[data-v=sport] .ss-act .chev{flex:none;width:18px;height:18px;color:var(--mute)}
+section[data-v=sport] .ss-more{display:flex;justify-content:center;margin:14px 0 4px}
+section[data-v=sport] .ss-more button.ss-lnk,html[data-skin] section[data-v=sport] .ss-more button.ss-lnk{background:transparent;box-shadow:none;border:0;color:var(--red);font-weight:700;font-size:16px;min-height:44px;padding:0 12px;text-decoration:underline;text-underline-offset:3px}
+section[data-v=sport] .ss-fv{display:block;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--green) 12%,transparent);font-size:15px;line-height:1.35;color:var(--ink);text-align:left;width:100%;border:0;min-height:44px}
+section[data-v=sport] .ss-hd{margin:2px 2px 12px}
+section[data-v=sport] .ss-hd h2{margin:0 0 2px;font-size:24px}
+section[data-v=sport] .ss-hd p{margin:0;color:var(--mute);font-size:15.5px}
+section[data-v=sport] .ss-day{display:grid;gap:8px;margin:10px 0 0}
+section[data-v=sport] .ss-day button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;font-size:16.5px;text-align:left;padding:8px 16px}
+section[data-v=sport] .ss-day button small{flex:none;font-size:14.5px;font-weight:600;opacity:.85}
+section[data-v=sport] #pretsBox details.ss-grp{margin:0;padding:0;background:transparent;border-radius:0;box-shadow:none;border-top:1px solid var(--line)}
+section[data-v=sport] #pretsBox details.ss-grp>summary{display:flex;align-items:center;gap:10px;min-height:56px;font-size:17px;font-weight:750;cursor:pointer}
+section[data-v=sport] #pretsBox details.ss-grp>summary span{flex:1;min-width:0}
+section[data-v=sport] #pretsBox details.ss-grp>summary em{flex:none;font-style:normal;font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap}
+section[data-v=sport] #pretsBox details.ss-grp>*:last-child{margin-bottom:12px}
+section[data-v=sport] #pretsBox details.ss-grp>h3{display:none}
+section[data-v=sport] .pane[data-pane=sante] #patCard>h2,section[data-v=sport] .pane[data-pane=sante] #patCard>p.sub,section[data-v=sport] .pane[data-pane=plan] .ss-gc>h2{display:none}
+/* séance guidée : une chose à la fois */
+#ov .sxex .sxsets li.todo{display:none}
+#ov .sxex .sxsets li.ok{min-height:40px;padding-block:4px;opacity:.8}
+#ov .sxex .sxsets li.cur{min-height:60px}
+#ov .sxex .sxsets li.cur .sv{font-size:18px}
+#ov .sxex .xdbar-seance{gap:18px;justify-content:center;margin:2px auto 4px}
+html #ov .sxex .xdbar.xdbar-seance button,html[data-skin] #ov .sxex .xdbar.xdbar-seance button{flex:0 1 auto;min-height:44px;background:transparent;border:0;box-shadow:none;padding:4px 6px;font-size:15.5px;white-space:nowrap;font-weight:700;color:var(--cyan,var(--red));text-decoration:underline;text-underline-offset:3px}
+html[data-skin] #ov .sxex .xdbar.xdbar-seance button[aria-expanded=true]{background:transparent;color:var(--ink)}
+#ov .sxex .sxmeta .dose{font-size:22px}
+#ov .sxex .sxmeta .sxmach{display:none}
+#ov .sxex .sxup{opacity:.85}
+#ov .sxsr input{font-size:clamp(26px,8.4vw,36px)}
+#ov .sxex .kdone{min-height:62px;font-size:19px}
+/* === /s_sport === */
+/* === s_suivi === Progrès, Scanner, Rappels, Sauvegarde : version simple */
+.ss-off{display:none!important}
+.ss-h{font-size:22px;margin:4px 4px 12px}
+.ss-h3{font-size:17px;margin:18px 2px 8px}
+.ss-back{margin:0 0 6px}
+.ss-back .ghost{min-height:44px}
+/* lignes courtes (style réglages iPhone) */
+.ss-rows{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.ss-row{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 14px;text-align:left;border-radius:18px;background:var(--card);color:var(--ink);font:inherit;box-shadow:0 0 0 1px var(--line);border:0;cursor:pointer}
+.ss-row .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.ss-row .ic .i{width:22px;height:22px}
+.ss-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ss-rt b{font-size:17px;line-height:1.25}
+.ss-rt small{font-size:15px;color:var(--mute);line-height:1.3;font-weight:500}
+.ss-row .ss-chev{flex:none;width:18px;height:18px;color:var(--mute)}
+.ss-row .ic.ss-warn{box-shadow:0 0 0 2px var(--red)}
+.ss-row:focus-visible,.ss-open:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* carte poids */
+.ss-wcard .ss-wrow{display:none!important}
+.ss-add{display:flex!important;align-items:center;justify-content:center;gap:10px;min-height:56px;font-size:18px;margin-top:14px}
+.ss-add .i{width:22px;height:22px}
+/* feuille « Ajouter une mesure » */
+.ss-mf{margin:16px 0 4px}
+.ss-mf label{font-weight:700;font-size:16px}
+.ss-in{flex-wrap:nowrap;gap:8px;margin:6px 0 4px}
+.ss-in input{flex:1;min-width:0;margin:0;font-size:20px;min-height:52px}
+.ss-in button{flex:none;min-height:52px}
+.ss-mf small{font-size:15px;display:block}
+/* Scanner */
+.ss-hrow{margin:0 0 12px}
+.ss-badge{flex:none;display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:15px;background:var(--red);color:#fff;font-weight:800;font-size:15px}
+h2 .ss-badge{vertical-align:2px;margin-left:4px}
+.ss-cam{min-height:150px}
+.ss-gal{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:8px 0 0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:16px;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ss-gal .i{width:20px;height:20px}
+details.ss-alt{margin-top:10px}
+details.ss-alt>summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;font-size:16px}
+section[data-v=scan] #prodHistC{display:none!important}
+section[data-v=scan]:has(.pane[data-pane=machine].on,.pane[data-pane=corps].on,.pane[data-pane=fpic].on) #ssHistRow{display:none}
+/* liste « Déjà scannés » */
+.ss-list{display:flex;flex-direction:column;gap:10px}
+.ss-it{position:relative;border-radius:18px;background:color-mix(in srgb,var(--red) 85%,#000);overflow:hidden}
+.ss-it::after{content:"Enlever";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:#fff;font-weight:800;opacity:0;transition:opacity .15s}
+.ss-it.ss-go::after{opacity:1}
+.ss-sw{position:relative;z-index:1;background:var(--card);border-radius:18px;box-shadow:0 0 0 1px var(--line);padding:10px 12px;transition:transform .2s}
+.ss-open{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:0;color:var(--ink);font:inherit;cursor:pointer;min-height:60px}
+.ss-th{flex:none;width:56px;height:56px;border-radius:12px;overflow:hidden;background:var(--fill)}
+.ss-th .dph{width:100%;height:100%;display:block}
+.ss-th img{width:100%;height:100%;object-fit:cover}
+.ss-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ss-tx b{font-size:17px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ss-tx small{font-size:14.5px;color:var(--mute)}
+.ss-v{align-self:flex-start;font-size:14.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--vc,var(--mute)) 16%,transparent);color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vc,var(--mute)) 55%,transparent)}
+.ss-v:empty{display:none}
+.ss-acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.ss-acts .sm{min-height:44px;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ss-acts .sm .i{width:18px;height:18px}
+.ss-del{flex:none;width:48px;height:48px;min-height:48px;padding:0;display:inline-grid;place-items:center}
+.ss-del .i{width:22px;height:22px}
+.ss-del[disabled]{opacity:.35;cursor:not-allowed}
+.ss-clr{margin-top:16px}
+.ss-clr .wide{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px}
+.ss-clr .wide .i{width:20px;height:20px}
+.ss-confirm{padding:14px;border-radius:16px;box-shadow:inset 0 0 0 2px var(--red);background:color-mix(in srgb,var(--red) 7%,var(--card))}
+.ss-confirm p{margin:0 0 10px}
+.ss-confirm .row>button{flex:1;min-height:50px}
+.ss-danger{background:#b3261e!important;color:#fff!important}
+.ss-empty{text-align:center;padding:16px 4px}
+.ss-empty .wide{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;margin-top:10px}
+/* Rappels : alarmes du calendrier */
+.ss-alarm{margin-top:16px}
+.ss-albtn{display:flex!important;align-items:center;justify-content:center;gap:10px;min-height:60px;font-size:18px;text-align:center}
+.ss-albtn .i{width:24px;height:24px;flex:none}
+.ss-alex{display:flex;align-items:center;gap:12px;margin:12px 0 0}
+.ss-alex p{margin:0;font-size:15.5px;line-height:1.4}
+.ss-alimg{flex:none;width:84px;height:60px}
+.ss-alimg .a1{fill:var(--fill);stroke:var(--ink);stroke-width:2.5}
+.ss-alimg .a2{fill:var(--card);stroke:var(--red);stroke-width:2.5}
+.ss-alimg .a3{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.ss-alimg .a4{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linecap:round}
+.ss-ald{font-size:15px;margin:10px 0 0}
+/* Sauvegarde */
+.ss-rest{color:var(--ink)!important}
+details.ss-adv>summary{cursor:pointer;list-style:none;display:flex;align-items:center;min-height:52px}
+details.ss-adv>summary span{display:flex;flex-direction:column;gap:2px}
+details.ss-adv>summary b{font-size:18px}
+details.ss-adv>summary small{font-size:15px;color:var(--mute)}
+details.ss-adv>.card{box-shadow:none;padding-left:0;padding-right:0;margin:6px 0 0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+.ss-bks{font-weight:700;margin:4px 0 8px}
+.ss-bk{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.ss-bkt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ss-bkt small{font-size:14.5px;color:var(--mute)}
+.ss-bkt .ss-keep{color:var(--ink);font-weight:700}
+.ss-bka{flex:none;display:flex;gap:6px;align-items:center}
+.ss-bka .sm{min-height:44px}
+.ss-keep3{margin-top:12px;min-height:50px}
+@media (prefers-reduced-motion:reduce){.ss-sw,.ss-it::after{transition:none}}
+/* === fin s_suivi === */
+
+/* === s_final === */ .rings{position:relative;z-index:2} .rings .ring>b,.rings .ring>span{position:relative;z-index:2;background:color-mix(in srgb,var(--card,#fff) 86%,transparent);border-radius:8px;padding:1px 7px;-webkit-box-decoration-break:clone;box-decoration-break:clone} /* === /s_final === */
 .legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--mute);margin-top:4px}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:6px;vertical-align:-1px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -3482,7 +3721,7 @@ window.addEventListener('error',function(e){if(window.__edgOK)return;var m=e&&e.
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-snme" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.2 4.3-6.3 8-6.3s6.8 2.1 8 6.3"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
  <symbol id="i-dumb" viewBox="0 0 24 24"><path d="M2 12h3M19 12h3M5 8v8M19 8v8M8 6v12M16 6v12M8 12h8"/></symbol>
  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></symbol>
  <symbol id="i-fork" viewBox="0 0 24 24"><path d="M5 3v8a3 3 0 0 0 6 0V3M8 3v18M16 3c-2 2-2 8 0 9v9"/></symbol>
@@ -3519,7 +3758,7 @@ window.addEventListener('error',function(e){if(window.__edgOK)return;var m=e&&e.
 </header>
 
 <main>
-<div class="warn" id="noai">Le coach n'a pas encore d'IA disponible : ajoute une clé gratuite dans <a href="#moi" style="color:inherit">ton profil</a>, carte « Réglages avancés » (2 minutes).</div>
+<div class="warn" id="noai">Le coach n'a pas encore d'IA disponible : ajoute une clé gratuite dans <a href="#moi" style="color:inherit">l’onglet Moi</a>, « Réglages avancés » (2 minutes).</div>
 
 <!-- ================= ACCUEIL ================= -->
 <section data-v="accueil">
@@ -3974,7 +4213,7 @@ window.addEventListener('error',function(e){if(window.__edgOK)return;var m=e&&e.
 <!-- ================= CUISINE ================= -->
 <section data-v="cuisine">
   <div class="lt"><h1>Cuisine</h1><p id="mDate"></p></div>
-  <div class="seg"><button data-pane="journal" class="on">Mes repas</button><button data-pane="menus">Idées repas</button><button data-pane="frigo">Mon frigo</button><button data-pane="favoris">Favoris</button><button data-pane="monde">Tour du monde</button><button data-pane="sauces">Sauces</button><button data-pane="reperes">Bon à savoir</button></div>
+  <div class="seg"><button data-pane="journal" class="on">Mes repas</button><button data-pane="menus">Idées repas</button><button data-pane="courses">Courses <span class="scbadge" hidden></span></button><button data-pane="frigo">Mon frigo</button><button data-pane="favoris">Favoris</button><button data-pane="monde">Tour du monde</button><button data-pane="sauces">Sauces</button><button data-pane="reperes">Bon à savoir</button></div>
 
   <div class="pane on" data-pane="journal">
     <div class="card">
@@ -4017,12 +4256,14 @@ window.addEventListener('error',function(e){if(window.__edgOK)return;var m=e&&e.
       <button class="tile" data-act="go" data-to="cuisine/sauces"><span class="ic c-yel"><svg class="i"><use href="#i-plate"/></svg></span><span>Sauces maison<small>3 idées pour toi</small></span></button>
     </div>
     <div class="card">
-      <h2>Ma semaine et mes courses</h2>
-      <p class="sub">Les repas de la semaine et la liste de courses.</p>
+      <h2>Ma semaine de repas</h2>
+      <p class="sub">7 jours de repas. Les courses vont dans ta liste.</p>
       <button class="alt wide" data-act="genWeek" id="genWeek">Préparer ma semaine</button>
       <div id="week"></div>
     </div>
   </div>
+
+  <div class="pane" data-pane="courses"><div id="scShop"></div></div>
 
   <div class="pane" data-pane="frigo">
     <div class="card">
@@ -4124,12 +4365,12 @@ window.addEventListener('error',function(e){if(window.__edgOK)return;var m=e&&e.
 <div id="scanOv" role="dialog" aria-modal="true" aria-label="Scanner un code-barres"><video id="scanV" playsinline muted autoplay></video><div class="scanBox"><i></i></div><p id="scanMsg">Vise le code-barres, bien éclairé, à 15-20 cm.</p><button class="ghost" data-act="scanStop">Annuler</button></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Partager"><div class="in" id="sheetIn"></div></div>
 
-<nav class="tabs">
-  <a href="#accueil" data-t="accueil"><svg class="i"><use href="#i-home"/></svg>Accueil</a>
-  <a href="#sport" data-t="sport"><svg class="i"><use href="#i-dumb"/></svg>Sport</a>
-  <a href="#scan" data-t="scan"><svg class="i"><use href="#i-scan"/></svg>Scanner</a>
-  <a href="#cuisine" data-t="cuisine"><svg class="i"><use href="#i-fork"/></svg>Cuisine</a>
-  <a href="#suivi" data-t="suivi"><svg class="i"><use href="#i-trend"/></svg>Suivi</a>
+<nav class="tabs" aria-label="Navigation principale">
+  <a href="#accueil" data-t="accueil"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>Aujourd'hui</span></a>
+  <a href="#cuisine" data-t="cuisine"><svg class="i" aria-hidden="true"><use href="#i-fork"/></svg><span>Manger</span></a>
+  <a href="#sport" data-t="sport"><svg class="i" aria-hidden="true"><use href="#i-dumb"/></svg><span>Bouger</span></a>
+  <a href="#suivi" data-t="suivi"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg><span>Progrès</span></a>
+  <a href="#moi" data-t="moi"><svg class="i" aria-hidden="true"><use href="#i-snme"/></svg><span>Moi</span></a>
 </nav>
 
 <script>
@@ -4331,8 +4572,8 @@ async function askChat(conv,onText){
 }
 const errMsg=e=>e&&e.code==='not_granted'?"Il faut autoriser la page à utiliser Claude (accepte la demande d'accès)."
  :e&&e.code==='rate_limited'?"Limite atteinte (l'offre gratuite autorise un certain nombre de demandes par minute et par jour). Réessaie un peu plus tard."
- :e&&e.code==='unavailable'?"Pas d'IA disponible : ajoute une clé gratuite dans ton profil (rond en haut à droite), carte « Réglages avancés »."
- :e&&e.code==='badkey'?"Tes clés IA sont refusées : vérifie-les dans ton profil, carte « Réglages avancés »."
+ :e&&e.code==='unavailable'?"Pas d'IA disponible : ajoute une clé gratuite dans l’onglet Moi, « Réglages avancés »."
+ :e&&e.code==='badkey'?"Tes clés IA sont refusées : vérifie-les dans l’onglet Moi, « Réglages avancés »."
  :e&&e.code==='vision'?"Pour lire les photos, l'app utilise l'IA gratuite Puter : une fenêtre te propose de créer un compte gratuit la première fois. Accepte-la puis réessaie. Sinon, écris ce que tu vois en texte."
  :e&&e.code==='recette'?"L'IA n'a pas réussi à écrire cette recette en entier. Touche « Réessayer » : la deuxième fois marche presque toujours."
  :e&&e.code==='nofound'?"Ce code-barres n'est pas dans la base Open Food Facts. Prends l'étiquette en photo (tableau nutritionnel) et je la lirai."
@@ -6918,7 +7159,7 @@ const PATHO={
   sv:[['gluc'],['sucres']],pg:{f:'meta'},src:['dt1','dt2','nutdiab'],
   ias:'Diabète de type 1 : glycémie avant, pendant si long et après (hypoglycémie possible jusqu’à 12 h après) ; sucre rapide toujours sur soi ; ne jamais donner de dose d’insuline ; ne pas s’entraîner seul lors d’une nouvelle activité.',
   ian:'Diabète de type 1 : indique les glucides de chaque plat en grammes ; ne propose jamais de dose d’insuline.'},
- hta:{s:'HTA',r:'Une activité régulière fait baisser la tension, en plus de ton traitement, et limite les autres risques pour le cœur comme le surpoids ou le prédiabète. Après une séance, la tension reste un peu plus basse pendant plusieurs heures.',
+ hta:{s:'tension',r:'Une activité régulière fait baisser la tension, en plus de ton traitement, et limite les autres risques pour le cœur comme le surpoids ou le prédiabète. Après une séance, la tension reste un peu plus basse pendant plusieurs heures.',
   f:[['Endurance','3 à 7 jours par semaine, au moins 30 minutes par jour (d’un coup ou en plusieurs morceaux), effort modéré 5-6 sur 10. Commence par allonger la durée petit à petit.'],['Renforcement','2 à 3 jours par semaine non consécutifs, grands muscles, 2 à 4 séries de 8 à 12 répétitions, charges modérées ; débutant(e) ou senior, commence plus léger.'],['Exercices tenus (isométriques)','Ils font aussi baisser la tension (Société européenne de cardiologie, 2024) : chaise contre le mur, planche ou serrer une balle, 3 à 4 fois 1 à 2 minutes avec 1 à 2 minutes de repos, 2 à 3 jours par semaine, sans forcer au maximum. Respire normalement pendant toute la tenue, jamais en apnée. Seulement si ta tension est bien contrôlée et avec l’accord de ton médecin : le programme de l’app n’en met pas d’office.'],['Souplesse','2 à 3 fois par semaine, étirements de 10 à 30 secondes.'],['Avec un bêtabloquant','Ton cœur monte moins vite : fie-toi à ton essoufflement (échelle 0-10) plutôt qu’à ta montre.']],
   ev:['de bloquer ta respiration en forçant : souffle toujours pendant l’effort','de forcer au maximum, avec une charge lourde comme dans une position tenue (chaise contre le mur, planche), et les positions tenues tant que ta tension n’est pas équilibrée','un effort modéré ou intense si ta tension au repos est très haute (180/110 ou plus) : consulte d’abord','la grosse chaleur si tu prends un diurétique : bois régulièrement'],
   st:['un mal de tête violent ou une vue trouble','un vertige après la séance : assieds-toi, la tension peut baisser fort après l’effort, même quelques heures après'],
@@ -7009,7 +7250,7 @@ const PATHO={
   sv:[['sucres']],pg:{f:'meta'},src:['goutte','goutte2'],
   ias:'Goutte : activité modérée régulière hors crise, repos de l’articulation en crise, bonne hydratation.',
   ian:'Goutte : aucune bière (même sans alcool) ni alcool dans les recettes, aucun soda ni jus, peu d’abats, de gibier et de fruits de mer, eau à volonté.'},
- sopk:{s:'SOPK',r:'Les repères sont ceux de l’activité pour la santé : bouger aide à mieux gérer le poids et le sucre dans le sang. Le plus important est la régularité.',
+ sopk:{s:'ovaires (SOPK)',r:'Les repères sont ceux de l’activité pour la santé : bouger aide à mieux gérer le poids et le sucre dans le sang. Le plus important est la régularité.',
   f:[['Endurance','150 à 300 minutes par semaine, effort 5-6 sur 10.'],['Renforcement','Au moins 2 séances par semaine.']],ev:[],st:[],pr:'si tu as aussi un diabète ou une tension élevée',
   a:{k:['Index glycémique bas : féculents complets, légumineuses, légumes.','Des protéines et des fibres à chaque repas.','Peu de produits sucrés et de boissons sucrées.'],p:['légumineuses','légumes','féculents complets'],m:['boissons sucrées','pâtisseries'],pi:[]},
   sv:[['sucres'],['fibres',30]],pg:{f:'meta'},src:['guide'],ias:'SOPK : endurance 150 à 300 min/sem + renforcement 2 fois/sem.',ian:''},
@@ -7034,7 +7275,7 @@ const PATHO={
   h:['Garde ton traitement de crise sur toi pendant le sport.','Si ton médecin te l’a prescrit, prends ton traitement avant l’effort.'],
   sv:[],pg:{f:'resp',w:15,cx:'marche',cm:[10,15,15,20],eff:[[4,5],[4,5],[5,6],[5,6]]},src:['asthme','r10'],
   ias:'Asthme : échauffement long et progressif (10-15 min), cardio modéré, traitement de crise à portée de main, éviter froid sec et pollution, pas d’effort en crise.',ian:''},
- bpco:{s:'BPCO',fort:1,cap:5,r:'Avec une BPCO, l’essoufflement pousse à moins bouger, et moins bouger rend chaque effort plus dur : l’activité casse ce cercle. Elle diminue la gêne respiratoire et la fatigue et améliore ta qualité de vie.',
+ bpco:{s:'souffle (BPCO)',fort:1,cap:5,r:'Avec une BPCO, l’essoufflement pousse à moins bouger, et moins bouger rend chaque effort plus dur : l’activité casse ce cercle. Elle diminue la gêne respiratoire et la fatigue et améliore ta qualité de vie.',
   f:[['Endurance','3 à 5 fois par semaine, 30 à 45 minutes, dans ta vie de tous les jours (marche, vélo, escaliers), en commençant par des morceaux de quelques minutes.'],['Intensité','Ajustée à ton essoufflement : une gêne modérée que tu supportes (4-5 sur 10), jamais jusqu’à ne plus pouvoir parler.'],['Renforcement','Jambes et bras, 2 à 3 fois par semaine.'],['Réhabilitation respiratoire','Si ton médecin te la propose, c’est le meilleur moyen de démarrer.']],
   ev:['de fumer : arrêter le tabac est la priorité','l’effort par grand froid ou pendant un pic de pollution','de forcer jusqu’à ne plus pouvoir parler'],
   st:['une douleur dans la poitrine → arrête tout de suite et appelle le 15','un essoufflement qui ne redescend pas après quelques minutes de repos, des lèvres qui bleuissent'],
@@ -7125,7 +7366,7 @@ const PATHO={
   sv:[['fibres',0]],pg:{f:'meta'},src:['sii','sii2'],
   ias:'Côlon irritable : activité régulière modérée.',
   ian:'Côlon irritable : plats simples, peu gras et peu épicés, légumineuses et crudités en petite quantité, aucun édulcorant polyol ; pas de régime sans gluten sans maladie cœliaque.'},
- mici:{s:'MICI',fort:1,r:'Hors poussée, tu peux bouger et manger presque normalement : l’alimentation ne change pas l’évolution de la maladie, mais une alimentation variée évite les carences et la fatigue.',
+ mici:{s:'intestin (MICI)',fort:1,r:'Hors poussée, tu peux bouger et manger presque normalement : l’alimentation ne change pas l’évolution de la maladie, mais une alimentation variée évite les carences et la fatigue.',
   f:[['Hors poussée','Les repères de tous : 150 minutes par semaine et 2 séances de renforcement, à ton rythme.'],['En poussée','Repos relatif, puis reprise douce quand ça va mieux.']],
   ev:['de prolonger un régime sans résidu après la poussée','d’éliminer d’office le gluten, le lactose, les fruits ou les légumes'],
   st:['une poussée (diarrhée avec du sang, douleurs, fièvre) → appelle ton gastro-entérologue','des vomissements ou un ventre très gonflé et douloureux → urgence'],
@@ -10602,7 +10843,7 @@ const UXIDX=[
  ['Programmes santé (par maladie)','Sport › Programme','sante maladie maladies programme programmes fiche fiches','p:sport/programme|#patCard'],
  ['Menu du jour','Cuisine › Idées repas','menu idees repas quoi manger ce soir diner recette cuisiner','p:cuisine/menus'],
  ['Une recette avec mon frigo','Cuisine › Mon frigo','frigo placard ingredients restes recette ce soir','p:cuisine/frigo'],
- ['Ma semaine et ma liste de courses','Cuisine › Idées repas','courses liste semaine planning batch','p:cuisine/menus|#genWeek'],
+ ['Ma semaine de repas','Cuisine › Idées repas','courses liste semaine planning batch','p:cuisine/menus|#genWeek'],
  ['Mes recettes favorites','Cuisine › Favoris','favoris recettes gardees etoile','p:cuisine/favoris'],
  ['Tour du monde','Cuisine › Tour du monde','monde pays cuisine etrangere voyage','p:cuisine/monde'],
  ['Sauces maison','Cuisine › Sauces','sauce sauces','p:cuisine/sauces'],
@@ -11516,6 +11757,588 @@ try{(()=>{
  addEventListener('resize',soon,{passive:true});addEventListener('orientationchange',soon);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);setTimeout(soon,900)}
 /* === /ag10_final === */
+/* === s_nav === architecture simple : 5 onglets (Aujourd'hui · Manger · Bouger · Progrès · Moi), sous-onglets courts + « Plus », Accueil « Aujourd'hui », Moi = profil + réglages, « Tous les outils ».
+   Aucune clé ni aucun format de données touchés : on range, on renomme, on cache. Mêmes hash (#accueil #cuisine #sport #suivi #moi #scan #sommeil #coach) et mêmes data-pane. */
+const SN_TABS=[['accueil','Aujourd\'hui'],['cuisine','Manger'],['sport','Bouger'],['suivi','Progrès'],['moi','Moi']];
+/* onglet surligné pour chaque section (et pour quelques panes) */
+function snTabOf(v){if(v==='scan'){const p=document.querySelector('section[data-v=scan] .pane.on');return p&&/^(machine|corps)$/.test(p.dataset.pane)?'sport':'cuisine'}
+  if(v==='suivi'){const p=document.querySelector('section[data-v=suivi] .pane.on');if(p&&p.dataset.pane==='donnees')return 'moi'}
+  return {accueil:'accueil',sommeil:'accueil',cuisine:'cuisine',sport:'sport',suivi:'suivi',moi:'moi'}[v]||''}
+/* sous-onglets : 3 visibles au plus, le reste dans « Plus » */
+const SN_SEG={cuisine:['journal','menus','courses|favoris'],sport:['programme','prets','exos'],suivi:['progres2','sante2','corps2'],scan:['produit','assiette','quoi'],sommeil:['nuit','detente','conseils'],coach:['chat','fiches']};
+const SN_LAB={cuisine:{journal:'Repas',menus:'Recettes',courses:'Courses',frigo:'Mon frigo',favoris:'Favoris',monde:'Tour du monde',sauces:'Sauces',reperes:'Bon à savoir'},
+  sport:{programme:'Ma séance',prets:'Séances',exos:'Exercices',progres:'Historique',zones:'Mes muscles'},
+  suivi:{progres2:'Poids',sante2:'Santé',corps2:'Corps',calendrier:'Calendrier',donnees:'Sauvegarde'},
+  scan:{produit:'Produit',assiette:'Repas en photo',quoi:'C\'est quoi ?',machine:'Une machine',corps:'Mes zones',fpic:'Photo du frigo'}};
+/* liens en plus dans la feuille « Plus » (vers d'autres sections) : [titre, sous-titre, cible uxDo] */
+const SN_XTRA={cuisine:[['Scanner un code-barres','est-ce un bon produit ?','a:nowScan'],['Photo de mon assiette','le coach estime le repas','p:scan/assiette'],['C\'est quoi, cet aliment ?','reconnaître en photo','p:scan/quoi']],
+  sport:[['Une machine de sport','comment l\'utiliser','p:scan/machine'],['Entoure tes zones','les exercices pour ces zones','p:scan/corps']],
+  suivi:[['Mon sommeil','ma nuit, détente, conseils','v:sommeil'],['Historique sport et records','mes séances faites','p:sport/progres'],['Sauvegarder mes données','fichier, autre téléphone','p:suivi/donnees']]};
+const SN_TITLE={accueil:'',cuisine:['Manger','Tes repas, tes recettes, tes courses.'],sport:['Bouger','Ta séance, simplement.'],suivi:['Progrès','Ton poids, ta santé, ton corps.'],moi:['Moi','Ton profil et tes réglages.'],scan:['Scanner','Choisis ce que tu veux prendre en photo.']};
+const SN_IDX=[["Boire un verre d'eau", "", "eau boire verre hydratation soif", "a:uxNote"], ["Noter un repas", "", "repas manger noter journal aliment calories dejeuner diner petit dejeuner collation", "p:cuisine/journal"], ["Chercher un aliment (calories, protéines)", "", "aliment calories proteines table ciqual nutrition valeurs", "p:cuisine/journal|#cqQ"], ["Photo de mon assiette", "", "photo assiette plat estimer calories", "p:scan/assiette"], ["Scanner un code-barres", "", "code barre barres scanner produit nutriscore etiquette paquet", "a:nowScan"], ["C'est quoi, cet aliment ?", "", "reconnaitre aliment photo champignon cueillette fruit legume inconnu plante identifier", "p:scan/quoi"], ["Une machine de sport", "", "machine appareil salle utiliser reglage", "p:scan/machine"], ["Me peser", "", "poids peser pesee balance kilos kg maigrir", "p:suivi/progres2|#wIn2"], ["Mes progrès et ma courbe", "", "progres courbe graphique evolution resultats tendance", "p:suivi/progres2"], ["Mes mensurations", "", "mensurations tour taille hanches mesures metre ruban ventre", "p:suivi/corps2"], ["Photos avant / après", "", "photos avant apres silhouette", "p:suivi/corps2"], ["Calendrier de mes journées", "", "calendrier jours historique mois note", "p:suivi/calendrier"], ["Sauvegarder mes données", "", "sauvegarde sauvegarder donnees exporter importer copie perdre nouveau telephone fichier", "p:suivi/donnees"], ["Mon pilulier (médicaments)", "", "medicaments medicament pilulier vitamines comprimes traitement prise", "p:suivi/sante2"], ["Mon moral, comment je me sens", "", "moral humeur stress energie ressenti bien etre fatigue", "p:suivi/sante2"], ["À deux : comparer avec ma moitié", "", "deux duo couple moitie partenaire conjoint", "p:suivi/progres2|#duoCard"], ["Badges et niveau", "", "badges niveau points recompense", "p:suivi/progres2|#lvlCard"], ["Noter ma nuit", "", "sommeil dormir nuit coucher lever reveil insomnie dormi", "v:sommeil"], ["Respiration et sons pour dormir", "", "respiration detente sons pluie vagues stress relaxation calme meditation bruit", "p:sommeil/detente"], ["Conseils pour bien dormir", "", "conseils sommeil apnee ronflement", "p:sommeil/conseils"], ["Ma séance du jour", "", "seance sport entrainement muscu musculation programme jour", "p:sport/programme"], ["Séances prêtes (maison, à deux, étirements)", "", "seance prete maison etirements express rapide duo", "p:sport/prets"], ["Exercices et démonstrations", "", "exercice exercices demonstration mouvement technique", "p:sport/exos"], ["Historique et records", "", "historique records seances faites", "p:sport/progres"], ["Muscles et récupération", "", "muscles recuperation courbatures zones", "p:sport/zones"], ["Programmes santé (par maladie)", "", "sante maladie maladies programme programmes fiche fiches", "p:sport/programme|#patCard"], ["Menu du jour", "", "menu idees repas quoi manger ce soir diner recette cuisiner", "p:cuisine/menus"], ["Une recette avec mon frigo", "", "frigo placard ingredients restes recette ce soir", "p:cuisine/frigo"], ["Ma semaine et ma liste de courses", "", "courses liste semaine planning batch", "p:cuisine/menus|#genWeek"], ["Mes recettes favorites", "", "favoris recettes gardees etoile", "p:cuisine/favoris"], ["Tour du monde", "", "monde pays cuisine etrangere voyage", "p:cuisine/monde"], ["Sauces maison", "", "sauce sauces", "p:cuisine/sauces"], ["Bon à savoir (repères)", "", "reperes portions equivalences savoir", "p:cuisine/reperes"], ["Mes rappels", "", "rappel rappels notification notifications alarme cloche penser oublier", "a:rapOpen"], ["Changer de thème", "", "theme themes couleur couleurs apparence sombre clair nuit fond style mode", "f:foldApp"], ["Taille du texte", "", "texte taille police gros caracteres lire lisible grand zoom ecriture", "f:foldApp"], ["Animations et effets", "", "animations effets mouvement sobre", "f:foldApp"], ["Image de fond de l'accueil", "", "image photo fond accueil", "f:foldApp"], ["Mon profil (âge, taille, objectif)", "", "profil age taille objectif niveau prenom", "v:moi"], ["Ma santé (opération, traitements)", "", "sante operation sleeve bypass allergies traitements maladie medecin", "f:foldSante"], ["Mon matériel", "", "materiel halteres equipement appareil", "f:foldEq"], ["L'app et mes données", "", "donnees application version mise a jour", "f:appCard"], ["Clés IA (réglages avancés)", "", "cle cles ia intelligence artificielle reglages avances", "f:iaCard"], ["Parler au coach", "", "coach question discuter demander aide", "p:coach/chat"], ["Conseils pratiques", "", "conseils fiches astuces restaurant", "p:coach/fiches"], ["Installer l'app sur l'écran d'accueil", "", "installer ecran accueil application raccourci icone", "a:installHelp"], ["Partager l'app", "", "partager envoyer app ami", "a:shareApp"], ["Ma liste de courses", "", "courses liste magasin supermarche acheter", "p:cuisine/courses"], ["Mes produits déjà scannés", "", "scans scannes historique produits effacer supprimer", "p:scan/produit|#prodHistC"], ["Mon sommeil", "", "sommeil nuit", "v:sommeil"]];
+const uxIc=(id,cls='i')=>`<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const snIc=(id)=>`<svg class="i" aria-hidden="true"><use href="#${id}"/></svg>`;
+function snSyms(){const sp=document.querySelector('body>svg symbol')?.parentNode;if(!sp||$('i-sngrid'))return;
+  const S={'i-snme':'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.2 4.3-6.3 8-6.3s6.8 2.1 8 6.3"/>','i-sngrid':'<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>','i-snmore':'<circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/>','i-snbag':'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'};
+  sp.insertAdjacentHTML('beforeend',Object.entries(S).map(([k,v])=>`<symbol id="${k}" viewBox="0 0 24 24">${v}</symbol>`).join(''))}
+function snPaneList(v){return [...document.querySelectorAll(`section[data-v="${v}"] .seg button[data-pane]`)]}
+function snVisible(v){const L=SN_SEG[v];if(!L)return null;const have=new Set(snPaneList(v).map(b=>b.dataset.pane));return L.map(x=>x.split('|').find(p=>have.has(p))).filter(Boolean)}
+function snSegSetup(){Object.keys(SN_SEG).forEach(v=>{const seg=document.querySelector(`section[data-v="${v}"] .seg`);if(!seg)return;const vis=snVisible(v),lab=SN_LAB[v]||{};
+    snPaneList(v).forEach(b=>{const p=b.dataset.pane;if(lab[p]&&!b.dataset.snLab&&!b.children.length){b.dataset.snLab=1;b.textContent=lab[p]}b.classList.toggle('sn-hid',!vis.includes(p))});
+    const hidden=snPaneList(v).filter(b=>b.classList.contains('sn-hid')).length+(SN_XTRA[v]||[]).length;
+    let m=seg.querySelector('.sn-more');if(!hidden){if(m)m.remove();return}if(m&&m.nextElementSibling)seg.append(m);
+    if(!m){seg.insertAdjacentHTML('beforeend',`<button type="button" class="sn-more" data-act="snMore" data-v="${v}" aria-haspopup="dialog"><span>Plus</span></button>`)}
+    seg.classList.add('sn-seg');if(!seg.dataset.snMo){seg.dataset.snMo=1;new MutationObserver(()=>{clearTimeout(snSegSetup.t);snSegSetup.t=setTimeout(snSegSetup,30)}).observe(seg,{childList:true})}});snSegSync()}
+/* le pane ouvert est rangé dans « Plus » : on montre son bouton (vous êtes ici) */
+function snSegSync(){Object.keys(SN_SEG).forEach(v=>{const seg=document.querySelector(`section[data-v="${v}"] .seg`);if(!seg)return;const on=document.querySelector(`section[data-v="${v}"] .pane.on`),k=on&&on.dataset.pane;
+  let cl='';snPaneList(v).forEach(b=>{if(b.classList.contains('sn-hid')&&b.dataset.pane===k)cl=((SN_LAB[v]||{})[k]||b.textContent).trim();b.classList.toggle('on',b.dataset.pane===k)});
+  const m=seg.querySelector('.sn-more');if(m){m.classList.toggle('on',!!cl);const sp=m.querySelector('span');if(sp)sp.textContent=cl||'Plus';m.setAttribute('aria-label',cl?cl+' (autres rubriques)':'Plus de rubriques')}})}
+function snTabs(){const h=location.hash.slice(1),v=document.querySelector('section[data-v].on')?.dataset.v||h||'accueil',t=snTabOf(v),tb=document.querySelector('.tabs');if(!tb)return;
+  tb.querySelectorAll('a').forEach(a=>{const on=a.dataset.t===t;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const i=SN_TABS.findIndex(x=>x[0]===t);tb.style.setProperty('--ti',Math.max(i,0));tb.classList.toggle('noti',i<0)}
+/* en-têtes : titres courts, même ton partout */
+function snHeads(){Object.entries(SN_TITLE).forEach(([v,x])=>{if(!x)return;const lt=document.querySelector(`section[data-v="${v}"] .lt`);if(!lt)return;const h=lt.querySelector('h1');if(h&&!h.dataset.sn){h.dataset.sn=1;h.textContent=x[0]}
+    const p=lt.querySelector(':scope>p');if(p&&!p.dataset.sn&&!p.id){p.dataset.sn=1;const tn=[...p.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(tn)tn.textContent=x[1]+' '}});
+  const sl=document.querySelector('section[data-v=scan] .lt');if(sl&&!sl.querySelector('.snback'))sl.insertAdjacentHTML('afterbegin','<a href="#cuisine" class="mute snback">‹ Manger</a>')}
+/* ---------- Aujourd'hui : l'essentiel du jour, 3 lignes ---------- */
+function snEss(){const sec=document.querySelector('section[data-v=accueil]');if(!sec)return;let box=$('snEss');
+  if(!box){box=document.createElement('div');box.id='snEss';box.className='sn-keep';const ref=$('agsToday')||sec.querySelector('.hero');(ref||sec.firstChild).after?ref.after(box):sec.prepend(box);
+    const t=document.createElement('div');t.className='sn-keep sn-toolsw';t.innerHTML=`<button type="button" class="ghost wide sn-toolsb" data-act="snTools">${snIc('i-sngrid')}Tous les outils</button>`;box.after(t)}
+  const rows=[],row=(act,attrs,ic,col,t,sub)=>`<button type="button" class="tile snrow" data-act="${act}" ${attrs}><span class="ic ${col}">${snIc(ic)}</span><span class="snt"><b>${t}</b><small>${sub}</small></span>${snIc('i-chev')}</button>`;
+  /* 1. séance */
+  try{const n=simpleNext();if(n&&n.j){const ji=PR.jours.indexOf(n.j);rows.push(n.done?row('goPane','data-v="sport" data-p="programme"','i-dumb','c-red','Séance faite aujourd\'hui','bravo ! revoir mon programme'):row('start',`data-j="${ji}"`,'i-dumb','c-red','Ma séance : '+esc(n.j.nom),[n.j.focus,n.j.duree_min?n.j.duree_min+' min':''].filter(Boolean).map(esc).join(' · ')||'démarrer maintenant'))}
+    else rows.push(row('goPane','data-v="sport" data-p="prets"','i-dumb','c-red','Ma séance du jour','choisir une séance prête'))}catch(e){}
+  /* 2. repas de ce soir (ou prochain repas du menu) */
+  try{const d=MENUS[today()],R=arr(d&&d.repas),h=new Date().getHours();let r=null;
+    if(R.length){r=R.find(x=>h>=15?/d[îi]ner|soir/i.test(x.moment||''):h>=10?/d[ée]jeuner/i.test(x.moment||'')&&!/petit/i.test(x.moment||''):/petit/i.test(x.moment||''))||R.find(x=>/d[îi]ner|soir/i.test(x.moment||''))||R[R.length-1]}
+    rows.push(r?row('cook',`data-r="${reg(r)}"`,'i-fork','c-yel',esc(r.nom),(esc(r.moment||'Au menu'))+' · la recette et ses ingrédients'):row('goPane','data-v="cuisine" data-p="menus"','i-fork','c-yel','Quoi manger aujourd\'hui ?','une recette avec ses ingrédients'))}catch(e){}
+  /* 3. poids */
+  try{const l=W[W.length-1];rows.push(row('goPane','data-v="suivi" data-p="progres2"','i-scale','c-blue','Mon poids',l?`${fr(num(l.w))} kg le ${frd(l.d)}`:'pas encore de pesée'))}catch(e){}
+  box.innerHTML=`<h2 class="sn-h">L'essentiel</h2>${rows.join('')}`}
+/* ---------- Moi : profil + réglages courants, le reste en « avancés » ---------- */
+const SN_ADV=['foldSante','foldEq','foldW','iaCard','appCard'];
+function snMoi(){const sec=document.querySelector('section[data-v=moi]');if(!sec)return;
+  const lt=sec.querySelector('.lt'),apps=$('foldApp');if(!lt)return;
+  const r=(act,attrs,ic,col,t,sub)=>`<button type="button" class="tile snrow" data-act="${act}" ${attrs}><span class="ic ${col}">${snIc(ic)}</span><span class="snt"><b>${t}</b><small>${sub}</small></span>${snIc('i-chev')}</button>`;
+  let top=$('snMoiTop');if(!top){top=document.createElement('div');top.id='snMoiTop';top.className='sn-moi';
+    top.innerHTML=`${r('uxThemeGo','','i-star','c-yel','Thème et taille du texte','couleurs, lisibilité')}${r('rapOpen','','i-bell','c-blue','Mes rappels','boire, médicaments, repas')}${r('goPane','data-v="suivi" data-p="donnees"','i-copy','c-green','Sauvegarder mes données','pour ne rien perdre')}${r('snTools','','i-sngrid','c-red','Tous les outils','tout ce que fait l\'app')}`}
+  /* Mes infos : repliées derrière une ligne (le formulaire fait 13 champs) */
+  let inf=$('snInfos');const infos=[...sec.querySelectorAll('.card')].find(c=>c.querySelector('#p-nom')&&c.id!=='snInfos');
+  if(!inf){inf=document.createElement('details');inf.id='snInfos';inf.className='card fold';inf.innerHTML='<summary><span><h2>Mes infos</h2><span class="mute fsum" id="snInfoSum"></span></span></summary>'}
+  if(infos&&infos.parentNode!==inf)inf.append(infos);
+  try{const P0=store.get('profil',{})||{};$('snInfoSum').textContent=[P0.nom,P0.age?P0.age+' ans':'',P0.taille?P0.taille+' cm':'',P0.poids?fr(num(P0.poids))+' kg':''].filter(Boolean).join(' · ')||'prénom, âge, taille, objectif'}catch(e){}
+  let adv=sec.querySelector('.sn-advw');if(!adv){adv=document.createElement('div');adv.className='sn-advw';adv.innerHTML=`<button type="button" class="ghost wide sn-advb" data-act="snAdv" aria-expanded="false" aria-controls="snAdvIn">Réglages avancés<small>ma santé, mon matériel, mes pesées, clés IA, l'app</small></button><div id="snAdvIn" hidden></div>`}
+  const inn=adv.querySelector('#snAdvIn'),imc=[...sec.querySelectorAll('.card')].find(c=>c.querySelector('#imc')&&!c.closest('#snAdvIn'));
+  let h1=$('snHCur');if(!h1){h1=document.createElement('h2');h1.id='snHCur';h1.className='sn-h';h1.textContent='Réglages courants'}
+  let h2=$('snHProf');if(!h2){h2=document.createElement('h2');h2.id='snHProf';h2.className='sn-h';h2.textContent='Mon profil'}
+  /* ordre : titre · réglages courants · mon profil (infos, apparence) · avancés */
+  const seq=[h1,top,h2,inf,apps,adv].filter(Boolean);let prev=lt;seq.forEach(x=>{if(prev.nextElementSibling!==x)prev.after(x);prev=x});
+  if(imc)inn.append(imc);SN_ADV.forEach(id=>{const e=$(id);if(e&&e.parentNode!==inn)inn.append(e)})}
+function snAdvOpen(on){const i=$('snAdvIn'),b=document.querySelector('.sn-advb');if(!i)return;i.hidden=!on;if(b)b.setAttribute('aria-expanded',String(on))}
+/* ---------- « Tous les outils » : construit depuis l'index de la loupe ---------- */
+const SN_GRP=[['Aujourd\'hui','i-home'],['Manger','i-fork'],['Bouger','i-dumb'],['Progrès','i-trend'],['Sommeil','i-moon'],['Moi et réglages','i-snme']];
+function snGroup(c){const [k,r]=[c.slice(0,c.indexOf(':')),c.slice(c.indexOf(':')+1)],v=r.split(/[\/|]/)[0];
+  if(k==='a')return {uxNote:0,nowScan:1,nowSport:2,quick:2}[v]??5;if(k==='f'||k==='h')return 5;
+  if(v==='scan')return /machine|corps/.test(r)?2:1;if(v==='cuisine')return 1;if(v==='sport')return 2;if(v==='sommeil')return 4;if(v==='suivi')return /donnees/.test(r)?5:3;if(v==='coach'||v==='moi')return 5;return 0}
+function snWhere(c){const k=c.slice(0,c.indexOf(':')),r=c.slice(c.indexOf(':')+1),[vp]=r.split('|'),[v,p]=vp.split('/');
+  if(k==='a')return {uxNote:'Bouton « + Noter »',nowScan:'Manger › Plus › Scanner',rapOpen:'Moi › Mes rappels',installHelp:'Moi › Réglages avancés › L\'app',shareApp:'Moi › Réglages avancés › L\'app',snTools:'Aujourd\'hui ou Moi'}[v]||'';
+  if(k==='f')return v==='foldApp'?'Moi › Apparence':'Moi › Réglages avancés';if(k==='v'&&v==='moi')return 'Moi';
+  if(v==='sommeil')return 'Progrès › Plus › Sommeil'+(p?' › '+({detente:'Me détendre',conseils:'Conseils'}[p]||''):'');
+  if(v==='coach')return 'Bulle Coach en haut'+(p==='fiches'?' › Conseils pratiques':'');
+  const top={cuisine:'Manger',sport:'Bouger',suivi:'Progrès',scan:'Manger › Scanner'}[v];if(!top)return '';
+  if(v==='suivi'&&p==='donnees')return 'Moi › Sauvegarder mes données';
+  const vis=snVisible(v)||[],lab=(SN_LAB[v]||{})[p]||'';if(v==='scan')return (/machine|corps/.test(p)?'Bouger › Plus › ':'Manger › Plus › Scanner › ')+lab;
+  return top+(p?(vis.includes(p)?' › ':' › Plus › ')+lab:'')}
+function snIdxFix(){/* l'index de la loupe (bloc ag10_ux) est privé : on corrige ses « où c'est » à l'affichage */
+  const fix=()=>{const sh=$('sheetIn');if(!sh)return;sh.querySelectorAll('.uxhit[data-t]:not([data-sn])').forEach(b=>{b.dataset.sn=1;const t=b.dataset.t;let w='';try{w=snWhere(t.replace(/^p:cuisine\/courses$/,'p:cuisine/courses'))}catch(e){}const sm=b.querySelector('small');if(w&&sm&&!/^h:|^fi:|^food:|^ask:/.test(t))sm.textContent=w});
+    const r=$('uxRes');if(r&&!r.querySelector('.sn-toolsb'))r.insertAdjacentHTML('beforeend',`<button type="button" class="ghost wide sn-toolsb" data-act="snTools" style="margin-top:12px">${snIc('i-sngrid')}Tous les outils</button>`)};
+  new MutationObserver(fix).observe($('sheetIn'),{childList:true,subtree:true})}
+function snToolsHTML(){const G=SN_GRP.map(()=>[]),cv=snVisible('cuisine')||[];SN_IDX.forEach(([t,w,k,c])=>{if(/^p:cuisine\/courses/.test(c)&&!cv.includes('courses'))c='p:cuisine/menus|#genWeek';if(/^Ma semaine et ma liste/.test(t)&&cv.includes('courses'))t='Planifier ma semaine';G[snGroup(c)].push([t,snWhere(c)||w,c])});
+  return `<div class="row sb uxhd"><h2>Tous les outils</h2><button class="ghost sm" data-act="closeSheet">Fermer</button></div><p class="mute sn-tsub">Tout ce que fait l'app, rangé par onglet. Tu peux aussi chercher avec la loupe.</p>`+
+   G.map((L,i)=>L.length?`<h3 class="sn-tg">${snIc(SN_GRP[i][1])}${SN_GRP[i][0]}</h3><div class="sn-tl">${L.map(([t,w,c])=>`<button type="button" class="tile uxhit" data-act="uxHit" data-t="${esc(c)}"><span><b>${esc(t)}</b><small>${esc(w)}</small></span>${uxIc('i-chev','i uxchev')}</button>`).join('')}</div>`:'').join('')}
+const SN_ACTS={
+  snTools(){openSheet(snToolsHTML())},
+  snMore(b){snSegSetup();const v=b.dataset.v,lab=SN_LAB[v]||{},cur=document.querySelector(`section[data-v="${v}"] .pane.on`)?.dataset.pane;
+    const H=snPaneList(v).filter(x=>x.classList.contains('sn-hid')).map(x=>`<button type="button" class="tile uxhit${x.dataset.pane===cur?' on':''}" data-act="snGo" data-v="${v}" data-p="${x.dataset.pane}"${x.dataset.pane===cur?' aria-current="true"':''}><span><b>${esc(lab[x.dataset.pane]||x.textContent.trim())}</b></span>${uxIc('i-chev','i uxchev')}</button>`).join('');
+    const X=(SN_XTRA[v]||[]).map(([t,s,c])=>`<button type="button" class="tile uxhit" data-sn="1" data-act="uxHit" data-t="${esc(c)}"><span><b>${esc(t)}</b><small>${esc(s)}</small></span>${uxIc('i-chev','i uxchev')}</button>`).join('');
+    const T=(SN_TITLE[v]&&SN_TITLE[v][0])||'';
+    openSheet(`<div class="row sb uxhd"><h2>${esc(T)} : autres rubriques</h2><button class="ghost sm" data-act="closeSheet">Fermer</button></div><div class="sn-tl">${H}</div>${X?`<h3 class="sn-tg">Aussi utile</h3><div class="sn-tl">${X}</div>`:''}<button type="button" class="ghost wide sn-toolsb" data-act="snTools" style="margin-top:14px">${snIc('i-sngrid')}Tous les outils</button>`)},
+  snGo(b){A.uxHit({dataset:{t:'p:'+b.dataset.v+'/'+b.dataset.p}})},
+  snAdv(){const i=$('snAdvIn');snAdvOpen(!!(i&&i.hidden))}};
+/* anciens liens et nouveaux noms : #manger, #bouger, #progres, #aujourdhui, #outils, #courses, #scanner, #profil */
+const SN_ALIAS={aujourdhui:['accueil'],manger:['cuisine'],bouger:['sport'],progres:['suivi'],profil:['moi'],reglages:['moi'],scanner:['scan'],sommeil:null,courses:['cuisine','courses|menus'],recettes:['cuisine','menus'],seance:['sport','programme'],poids:['suivi','progres2'],sauvegarde:['suivi','donnees'],outils:['accueil','@tools']};
+function snAlias(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCase(),a=SN_ALIAS[h];if(!a)return false;const [v,p]=a;
+  try{history.replaceState(history.state,'','#'+v)}catch(e){}try{route()}catch(e){}
+  if(p==='@tools')setTimeout(()=>A.snTools(),60);else if(p){const pp=p.split('|').find(x=>document.querySelector(`section[data-v="${v}"] .seg [data-pane="${x}"]`));if(pp)openPane(v,pp)}return true}
+function snRefresh(){snTabs();snSegSync();const v=document.querySelector('section[data-v].on')?.dataset.v;if(v==='accueil')try{snEss()}catch(e){}if(v==='moi')try{snMoi()}catch(e){}}
+function snActs(){Object.assign(A,SN_ACTS);
+/* ouvrir un réglage rangé dans « avancés » (loupe, Bien démarrer, liens) : on déplie d'abord */
+{const f0=A.uxFold,g0=A.goFold,adv=id=>{const e=$(id);if(e&&e.closest('#snAdvIn'))snAdvOpen(true)};
+  A.uxFold=function(b){adv(b&&b.dataset&&b.dataset.id);return f0.apply(this,arguments)};
+  A.goFold=function(b){const id=b&&b.dataset&&b.dataset.p;setTimeout(()=>adv(id),120);return g0.apply(this,arguments)}}
+}
+function snInit(){snActs();snSyms();snSegSetup();snHeads();snMoi();snIdxFix();try{snEss()}catch(e){}snAlias();snTabs();
+  document.documentElement.classList.add('sn-on');
+  addEventListener('hashchange',()=>{if(!snAlias())setTimeout(snRefresh,0)});
+  /* pane changé (clic, openPane, NEWS, rappels) → onglet + « vous êtes ici » */
+  const mo=new MutationObserver(()=>{cancelAnimationFrame(snInit.r);snInit.r=requestAnimationFrame(()=>{snTabs();snSegSync()})});
+  document.querySelectorAll('section[data-v] .pane').forEach(p=>mo.observe(p,{attributes:true,attributeFilter:['class']}));
+  /* l'Accueil se redessine : on remet l'essentiel à jour */
+  {const rh=renderHome;renderHome=function(){const r=rh.apply(this,arguments);try{snEss()}catch(e){}return r}}}
+snSyms();snSegSetup();snHeads();snMoi();
+setTimeout(snInit,0);
+/* === fin s_nav === */
+
+/* === s_cuisine === Manger simplifié : UN seul écran « Courses » (Manger › Courses, compteur) qui réunit la liste de la semaine
+   (coach_semaine + coach_courses), les ingrédients des recettes et les ajouts manuels (coach_coursesPlus) sans doublon à l'affichage ;
+   ajout en 1 champ, grosses cases, « Vider les cochés » avec Annuler, message « Ajouté à tes courses · Voir » ;
+   ingrédients visibles tout de suite (fiche recette : en haut, quantités pour le nombre de portions ; cartes : « 6 ingrédients : … »).
+   Uniquement des ENVELOPPES (renderWeek, renderK, loadCook, A.ag10kShop, renderProd) et un observateur d'affichage.
+   Formats existants inchangés. 1 petite clé nouvelle : coach_coursesMasque {w:empreinte de la semaine,k:[clés « rayon-article » retirées par « Vider les cochés »]}. */
+const SC={};
+SC.n=t=>String(t==null?'':t).replace(/[’`]/g,"'").replace(/\s+/g,' ').trim();
+SC.key=t=>{try{return cqNorm(SC.n(t)).replace(/\s+/g,' ').trim()}catch(e){return SC.n(t).toLowerCase()}};
+SC.wh=()=>{try{const s=JSON.stringify(WEEK&&WEEK.courses||[]);let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)}catch(e){return''}};
+SC.mask=()=>{const m=store.get('coursesMasque',null);return m&&typeof m==='object'&&m.w===SC.wh()&&Array.isArray(m.k)?m.k:[]};
+SC.raw=()=>{const L=store.get('coursesPlus',[]);return Array.isArray(L)?L:[]};
+/* toutes les sources réunies ; un même article (même texte) n'apparaît qu'une fois, il pointe vers toutes ses origines */
+SC.items=()=>{const out=[],by={},M=SC.mask(),push=(t,grp,id,ok,src)=>{t=SC.n(t);if(!t)return;const k=SC.key(t);let it=by[k];
+    if(it){it.ids.push(id);it.ok=it.ok&&ok;if(src&&!it.src.includes(src))it.src.push(src);return}
+    it=by[k]={t,g:grp,ids:[id],ok,src:src?[src]:[]};out.push(it)};
+  try{arr(WEEK&&WEEK.courses).forEach((r,ri)=>arr(r&&r.articles).forEach((a,ai)=>{const k=ri+'-'+ai;if(M.includes(k))return;push(a,String(r.rayon||'Autres'),{w:k},!!SHOP[k],'')}))}catch(e){}
+  SC.raw().forEach((x,i)=>{if(!x||typeof x!=='object')return;push(x.t,x.r?'Pour '+SC.n(x.r):'Ajouté par moi',{p:i},!!x.ok,x.r?SC.n(x.r):'')});
+  return out};
+SC.left=()=>{try{return SC.items().filter(x=>!x.ok).length}catch(e){return 0}};
+SC.setOk=(it,v)=>{const L=SC.raw();let pc=0;it.ids.forEach(id=>{if(id.w!=null){SHOP[id.w]=v}else if(L[id.p]&&typeof L[id.p]==='object'){L[id.p].ok=v?1:0;pc=1}});
+  store.set('courses',SHOP);if(pc)store.set('coursesPlus',L);it.ok=v};
+/* ajout : ignore ce qui est déjà sur la liste (non coché) */
+SC.add=(L,from)=>{if(typeof L==='string')L=[L];const P=SC.raw(),have=new Set(SC.items().filter(x=>!x.ok).map(x=>SC.key(x.t)));let n=0;
+  strs(L).forEach(t=>{t=SC.n(t).slice(0,80);const k=SC.key(t);if(!t||have.has(k))return;have.add(k);P.push({t,r:from?String(from).slice(0,40):'',ok:0});n++});
+  if(n)store.set('coursesPlus',P.slice(-400));SC.refresh();return n};
+SC.ingN=s=>{let t=SC.n(s).replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim();
+  t=t.replace(/^(environ|≈|~|env\.)\s*/i,'').replace(/^[\d½¼¾⅓⅔.,/\s-]+(x\s+)?/i,'');
+  for(let i=0;i<2;i++)t=t.replace(/^(kg|g|gr|grammes?|mg|ml|cl|dl|l|litres?|c\.?\s*à\s*(soupe|café|s\.?|c\.?)|cuill[eè]res?\s*à\s*(soupe|café)|cs|cc|càs|càc|pinc[ée]es?|gousses?|tranches?|bo[iî]tes?|sachets?|brins?|bottes?|feuilles?|poign[ée]es?|verres?|tasses?|bols?|pots?|morceaux?|filets?|traits?|zestes?|bouquets?|branches?|tiges?|petite?s?|grosses?|gros|moyens?|moyennes?|belles?|beaux?|bel|demi|1\/2)\b\.?\s*/i,'');
+  t=t.replace(/^(de |d'|du |des |la |le |les )/i,'').split(/,| pour | ou /)[0].trim();return t.length>28?t.slice(0,26).trim()+'…':t};
+SC.prev=L=>{L=strs(L).map(x=>SC.n(typeof x==='object'&&x?[x.quantite,x.nom].join(' '):x)).filter(Boolean);if(!L.length)return'';const N=L.map(SC.ingN).filter(Boolean),sh=N.slice(0,4);
+  return `<b>${L.length} ingrédient${L.length>1?'s':''}</b> : ${esc(sh.join(', '))}${N.length>4?', …':''}`};
+/* ---------- message « Ajouté à tes courses · Voir » ---------- */
+SC.toast=n=>{document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast sctoast';d.setAttribute('role','status');d.setAttribute('aria-live','polite');
+  d.innerHTML=`<span>Ajouté à tes courses${n>1?' ('+n+')':''}</span><button class="sm" data-act="scCourses">Voir</button>`;document.body.appendChild(d);
+  setTimeout(()=>{if(!d.isConnected)return;d.style.transition='opacity .3s';d.style.opacity=0;setTimeout(()=>d.remove(),300)},6000)};
+/* ---------- l'écran Courses ---------- */
+SC.html=()=>{const L=SC.items(),todo=L.filter(x=>!x.ok),done=L.filter(x=>x.ok),G=[];todo.forEach(x=>{let g=G.find(y=>y[0]===x.g);if(!g)G.push(g=[x.g,[]]);g[1].push(x)});
+  SC.cur=L;const li=x=>{const i=L.indexOf(x);return `<label class="scit${x.ok?' ok':''}"><input type="checkbox" data-sci="${i}" ${x.ok?'checked':''}><span>${esc(x.t)}${x.src.length&&!/^Pour /.test(x.g)?`<small>pour ${esc(x.src.join(', '))}</small>`:''}</span></label>`};
+  return `<div class="card scshop">
+  <div class="scadd"><input id="scIn" aria-label="Ajouter un article à mes courses" placeholder="Ajouter un article (ex. citrons)" data-enter="scAdd" enterkeyhint="done" autocomplete="off"><button data-act="scAdd">Ajouter</button></div>
+  ${L.length?`<p class="scsum" aria-live="polite"><b>${todo.length}</b> à acheter${done.length?` · ${done.length} dans le panier`:''}</p>`:`<div class="scempty"><b>Ta liste est vide.</b><span>Écris un article ci-dessus, ou touche « Ajouter à mes courses » sur une recette.</span></div>`}
+  ${L.length&&!todo.length?'<p class="tip">Tout est dans le panier. Bravo !</p>':''}
+  ${G.map(([g,xs])=>`<p class="scr">${esc(g)}</p>${xs.map(li).join('')}`).join('')}
+  ${done.length?`<details class="scdone"${!todo.length?' open':''}><summary>Dans le panier (${done.length})</summary>${done.map(li).join('')}</details>
+  <button class="ghost wide" data-act="scClear">Vider les cochés (${done.length})</button>`:''}
+  ${L.length?`<div class="row scmore"><button class="ghost sm" data-act="ag10sShare">Envoyer la liste</button><button class="ghost sm" data-act="ag10Shop">Mode magasin</button></div>`:''}
+  </div>`};
+SC.paint=()=>{const b=$('scShop');if(!b)return;const f=document.activeElement&&document.activeElement.id==='scIn',v=f?$('scIn').value:'';b.innerHTML=SC.html();if(f){const i=$('scIn');i.value=v;try{i.focus({preventScroll:true})}catch(e){}}};
+SC.badge=()=>{const n=SC.left();document.querySelectorAll('[data-pane=courses]:not(.pane),.scnb').forEach(b=>{let s=b.querySelector('.scbadge');if(!s){s=document.createElement('span');s.className='scbadge';b.appendChild(s)}s.textContent=n?String(n):'';s.hidden=!n;
+    if(b.matches('button'))b.setAttribute('aria-label','Courses'+(n?', '+n+' article'+(n>1?'s':'')+' à acheter':''))})};
+SC.refresh=()=>{try{SC.paint()}catch(e){console.error(e)}try{SC.badge()}catch(e){}try{const g=$('scWeekGo');if(g){const n=SC.left();g.querySelector('small').textContent=n?n+' article'+(n>1?'s':'')+' à acheter':'liste à jour'}}catch(e){}};
+document.addEventListener('change',e=>{try{const t=e.target,i=t&&t.dataset&&t.dataset.sci;if(i==null||!SC.cur)return;const it=SC.cur[+i];if(!it)return;SC.setOk(it,t.checked);
+  const lb=t.closest('label');if(lb)lb.classList.toggle('ok',t.checked);try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}SC.badge();clearTimeout(SC._t);SC._t=setTimeout(SC.paint,450)}catch(x){console.error(x)}});
+/* les cases de la liste « semaine » ou du mode magasin mettent aussi le compteur à jour */
+document.addEventListener('change',e=>{const d=e.target&&e.target.dataset;if(d&&(d.shop!=null||d.ag10s!=null)){clearTimeout(SC._b);SC._b=setTimeout(()=>{SC.badge();if(!$('ag10shop'))SC.paint()},300)}});
+/* ---------- semaine : la liste part dans « Courses », un lien la remplace ---------- */
+SC.weekPost=()=>{const el=$('week');if(!el)return;const h3=[...el.querySelectorAll('h3')].find(x=>/courses/i.test(x.textContent));
+  el.querySelectorAll('.shop,#ag10sGo').forEach(x=>x.remove());const cp=el.querySelector('[data-act=copyShop]');if(cp&&cp.parentNode)cp.parentNode.remove();
+  const n=SC.left(),btn=`<button class="wide scgo" id="scWeekGo" data-act="scCourses"><span>Ma liste de courses<small>${n?n+' article'+(n>1?'s':'')+' à acheter':'liste à jour'}</small></span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>`;
+  if(h3)h3.outerHTML=btn;else if(WEEK||SC.raw().length){if(!$('scWeekGo'))el.insertAdjacentHTML(WEEK?'beforeend':'afterbegin',btn)}};
+/* ---------- fiche recette : ingrédients en haut, quantités pour le nombre de portions ---------- */
+SC.kPost=()=>{if(!K||!K.d||K.i>=0)return;const d=K.d,ing=arr(d.ingredients),shop=ov.querySelector('.shop');if(!shop||ov.querySelector('.scingh'))return;
+  const h3=shop.previousElementSibling,kn=$('kN'),row=kn&&kn.closest('.row'),lab=ov.querySelector('label[for=kN]');
+  if(h3&&h3.tagName==='H3')h3.outerHTML=`<div class="scingh"><h2>Ingrédients <span class="mute">· ${ing.length}</span></h2><span class="mute">coche quand c'est sorti</span></div>`;
+  const hd=ov.querySelector('.scingh');if(lab){lab.textContent='Pour combien de portions ?';lab.classList.add('sclab')}
+  if(hd&&lab&&row){hd.after(lab);lab.after(row);const re=$('ag10kRe');if(re)row.after(re)}
+  const mac=ov.querySelector('.macro'),anc=hd&&hd.previousElementSibling;
+  /* photo et note d'origine passent sous la liste : les ingrédients sont visibles sans faire défiler */
+  const ph=ov.querySelector('.dph.wide'),sn=ov.querySelector('.srcnote'),sb=$('ag10kShop'),tail=sb||shop;
+  if(sb){sb.className='alt wide scks';sb.innerHTML='<svg class="i" aria-hidden="true"><use href="#i-list"/></svg> Ajouter à mes courses'}
+  if(sn)tail.after(sn);if(ph){(sn||tail).after(ph);ph.classList.add('scph')}
+  const sl=$('ag10kSl');if(sl&&mac)mac.after(sl)};
+{const _rk=renderK;renderK=function(){const r=_rk.apply(this,arguments);try{SC.kPost()}catch(e){console.error(e)}return r}}
+/* pendant la préparation de la recette, les ingrédients déjà connus s'affichent tout de suite */
+{const _lc=loadCook;loadCook=function(){const r=_lc.apply(this,arguments);try{const o=K&&K.o,L=strs(o&&o.ingredients);if(L.length&&!ov.querySelector('.scpre')){const h=ov.querySelector('.ovh');
+  if(h)h.insertAdjacentHTML('afterend',`<div class="card scpre"><h2>Ingrédients prévus</h2>${list(L)}<p class="mute">Quantités exactes pour ${K.n} portion${K.n>1?'s':''} dans un instant…</p></div>`)}}catch(e){}return r}}
+{const _rw=renderWeek;renderWeek=function(){const r=_rw.apply(this,arguments);try{SC.weekPost()}catch(e){console.error(e)}try{SC.refresh()}catch(e){}return r}}
+/* ---------- cartes de recettes : aperçu court des ingrédients ---------- */
+SC.objOf=el=>{const b=el.querySelector('[data-act=cook][data-r]');return b?REG[+b.dataset.r]:null};
+SC.detIng=o=>{if(!o)return[];if(strs(o.ingredients).length)return strs(o.ingredients);const D=o.det&&typeof o.det==='object'?Object.values(o.det).find(d=>d&&arr(d.ingredients).length):null;return D?arr(D.ingredients).map(g=>typeof g==='string'?g:[g.quantite,g.nom].filter(Boolean).join(' ')):[]};
+SC.cards=root=>{(root||document).querySelectorAll('.meal:not([data-sci]),.dish:not([data-sci])').forEach(el=>{const o=SC.objOf(el),L=SC.detIng(o);if(!o)return;
+  if(!L.length){if(el.classList.contains('dish'))return;el.dataset.sci='0';return}el.dataset.sci='1';const r=reg(o),buy=strs(o.manque).length?'manque':'ing';
+  const html=`<div class="scing"><p>${SC.prev(L)}</p><button class="ghost sm" data-act="scAddR" data-r="${r}" data-k="${buy}" aria-label="Ajouter ${buy==='manque'?'ce qui manque':'les ingrédients'} à mes courses">+ Courses</button></div>`;
+  if(el.classList.contains('dish')){const b=el.querySelector(':scope>b');if(b)b.insertAdjacentHTML('afterend',`<small class="scdi">${SC.prev(L)}</small>`);return}
+  const mac=el.querySelector('.macro');if(mac)mac.insertAdjacentHTML('afterend',html);const sm=el.querySelector('details>summary');if(sm&&/Aperçu des ingrédients/.test(sm.textContent))sm.textContent='Tous les ingrédients'})};
+SC.obs=()=>{const sec=document.querySelector('section[data-v=cuisine]');if(!sec||SC._mo)return;let q=0;SC._mo=new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{SC.cards(sec)}catch(e){}})});SC._mo.observe(sec,{childList:true,subtree:true});SC.cards(sec)};
+/* ---------- Recettes : le menu du jour d'abord, « Plus d'idées » ensuite ; la carte santé seulement si un problème de santé est indiqué ---------- */
+SC.menuPost=()=>{const c=$('patRec'),hub=$('cookHub');if(c){let L=[];try{L=patL()}catch(e){}c.hidden=!L.length;const st=hub&&hub.previousElementSibling;if(L.length&&hub&&c.previousElementSibling!==hub)hub.after(c)}
+  const cp=document.querySelector('#menu [data-act=copyMenu]');if(cp&&!$('scMenuShop')){cp.hidden=true;cp.insertAdjacentHTML('beforebegin','<button class="ghost sm" id="scMenuShop" data-act="scMenuShop">Tout le menu dans mes courses</button>')}
+  const mb=document.querySelector('#menu>.more.card');if(mb&&!mb.closest('details')){const d=document.createElement('details');d.className='scmb';d.innerHTML='<summary>Pas convaincu ? D\'autres idées</summary>';mb.before(d);d.appendChild(mb)}};
+{const _rm=renderMenu;renderMenu=function(){const r=_rm.apply(this,arguments);try{SC.menuPost()}catch(e){console.error(e)}return r}}
+/* ---------- Scanner (côté repas) : un produit scanné peut aller dans les courses ---------- */
+{const _rp=renderProd;renderProd=function(p){const r=_rp.apply(this,arguments);try{const pr=$('prodRes');if(pr&&p&&p.nom&&!$('scProd')){const a=$('ag10jump')||pr.querySelector(':scope>.card');
+  if(a)a.insertAdjacentHTML('afterend',`<button class="ghost sm" id="scProd" data-act="scAddP" style="margin:8px 0">+ Mes courses</button>`)}}catch(e){}return r}}
+/* ---------- sous-écrans de « Plus d'idées » : un retour vers Recettes ---------- */
+SC.backs=()=>{['frigo','monde','sauces','favoris','reperes'].forEach(p=>{const pn=document.querySelector(`section[data-v=cuisine] .pane[data-pane="${p}"]`);if(pn&&!pn.querySelector(':scope>.scback'))pn.insertAdjacentHTML('afterbegin','<button class="ghost sm scback" data-act="go" data-to="cuisine/menus"><svg class="i" aria-hidden="true" style="transform:scale(-1,1)"><use href="#i-chev"/></svg> Recettes</button>')})};
+SC.ensure=()=>{const sec=document.querySelector('section[data-v=cuisine]');if(!sec)return;const seg=sec.querySelector('.seg');
+  if(seg&&!seg.querySelector('[data-pane=courses]')){const fb=seg.querySelector('[data-pane=frigo]'),b=document.createElement('button');b.dataset.pane='courses';b.textContent='Courses';if(fb)seg.insertBefore(b,fb);else seg.appendChild(b)}
+  if(!sec.querySelector('.pane[data-pane=courses]')){const pn=document.createElement('div');pn.className='pane';pn.dataset.pane='courses';pn.innerHTML='<div id="scShop"></div>';const fp=sec.querySelector('.pane[data-pane=frigo]');if(fp)sec.insertBefore(pn,fp);else sec.appendChild(pn)}
+  else if(!$('scShop'))sec.querySelector('.pane[data-pane=courses]').insertAdjacentHTML('afterbegin','<div id="scShop"></div>');
+  const hub=$('cookHub');if(hub&&!hub.querySelector('[data-to="cuisine/reperes"]'))hub.insertAdjacentHTML('beforeend','<button class="tile" data-act="go" data-to="cuisine/reperes"><span class="ic c-green"><svg class="i"><use href="#i-apple"/></svg></span><span>Bon à savoir<small>repères simples</small></span></button>');
+  const st=hub&&hub.previousElementSibling;if(st&&st.classList.contains('sect')&&/Autres idées/.test(st.textContent))st.textContent='Plus d\'idées'};
+const SC_ACTS={
+  scCourses(){try{if(K&&ov.classList.contains('on'))A.kClose()}catch(e){}if(K&&ov.classList.contains('on')){try{AG10C.shopOpen()}catch(e){}return}try{$('sheet').classList.remove('on')}catch(e){}document.querySelectorAll('.sctoast').forEach(x=>x.remove());openPane('cuisine','courses');setTimeout(()=>{SC.paint();SC.badge()},80)},
+  scAdd(){const i=$('scIn'),t=i&&SC.n(i.value);if(!t){i&&i.focus();return}const parts=t.split(/\s*[,;]\s*/).filter(Boolean),n=SC.add(parts,'');const j=$('scIn');if(j){j.value='';try{j.focus({preventScroll:true})}catch(e){}}if(!n)toast('Déjà sur ta liste')},
+  scAddR(b){const o=REG[+b.dataset.r];if(!o)return;const L=b.dataset.k==='manque'?strs(o.manque):SC.detIng(o);const n=SC.add(L.filter(x=>!/^(1 )?pinc|^sel\b|^poivre\b|^eau\b|^sel,|^sel et poivre/i.test(SC.ingN(x))),o.nom||'');
+    b.textContent=n?'Ajouté ✓':'Déjà sur ta liste';b.disabled=true;if(n)SC.toast(n)},
+  scAddP(b){const p=PROD;if(!p||!p.nom)return;const n=SC.add([[p.nom,p.marque].filter(Boolean).join(' · ')],'');b.textContent=n?'Dans tes courses ✓':'Déjà sur ta liste';b.disabled=true;if(n)SC.toast(n)},
+  scMenuShop(b){const d=MENUS[today()];if(!d)return;const L=[];arr(d.repas).forEach(m=>strs(m&&m.ingredients).forEach(x=>{if(!/^(1 )?pinc|^sel\b|^poivre\b|^eau\b/i.test(SC.ingN(x)))L.push([x,m.nom])}));
+    let n=0;const by={};L.forEach(([x,nm])=>(by[nm]=by[nm]||[]).push(x));Object.entries(by).forEach(([nm,xs])=>n+=SC.add(xs,nm));b.textContent=n?'Dans tes courses ✓':'Déjà sur ta liste';b.disabled=true;if(n)SC.toast(n)},
+  scClear(){const L=SC.items().filter(x=>x.ok);if(!L.length)return;const P0=JSON.stringify(SC.raw()),M0=store.get('coursesMasque',null);
+    const rmP=new Set(),addM=[];L.forEach(it=>it.ids.forEach(id=>id.w!=null?addM.push(id.w):rmP.add(id.p)));
+    store.set('coursesPlus',SC.raw().filter((x,i)=>!rmP.has(i)));if(addM.length)store.set('coursesMasque',{w:SC.wh(),k:[...new Set([...SC.mask(),...addM])]});SC.refresh();try{SC.weekPost()}catch(e){}
+    undoToast(L.length+' article'+(L.length>1?'s':'')+' retiré'+(L.length>1?'s':''),()=>{store.set('coursesPlus',JSON.parse(P0));store.set('coursesMasque',M0);SC.refresh()})}
+};
+Promise.resolve().then(()=>{try{
+  SC.ensure();SC.backs();Object.assign(A,SC_ACTS);
+  /* « Mettre les ingrédients dans ma liste » de la fiche : même ajout, puis « Ajouté à tes courses · Voir » */
+  const _ks=A.ag10kShop;if(_ks)A.ag10kShop=function(b){const n0=SC.raw().length,r=_ks.apply(this,arguments);try{const n=SC.raw().length-n0;if(n>0)SC.toast(n);if(b){b.innerHTML=n?'Ajouté à tes courses ✓':'Déjà sur ta liste'}SC.refresh()}catch(e){}return r};
+  const _sa=A.ag10sAdd;if(_sa)A.ag10sAdd=function(){const r=_sa.apply(this,arguments);SC.badge();return r};
+  const _sc=A.ag10sClean;if(_sc)A.ag10sClean=function(){const r=_sc.apply(this,arguments);SC.badge();return r};
+  const _sr=A.ag10sReset;if(_sr)A.ag10sReset=function(){const r=_sr.apply(this,arguments);SC.badge();return r};
+  try{const sec=document.querySelector('section[data-v=cuisine]');sec&&sec.querySelector('.seg')&&sec.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pane=courses]');if(b)setTimeout(SC.refresh,0)})}catch(e){}
+  try{UXIDX.unshift(['Ma liste de courses','Manger › Courses','courses liste magasin acheter articles ajouter supermarche','p:cuisine/courses'])}catch(e){}
+  SC.obs();try{SC.weekPost()}catch(e){}try{SC.menuPost()}catch(e){}SC.refresh();
+  addEventListener('storage',e=>{if(e.key&&/coach_(courses|coursesPlus|semaine)$/.test(e.key))SC.refresh()});
+}catch(e){console.error(e)}});
+/* === /s_cuisine === */
+
+/* === s_sport === Bouger simplifié (lot SIMPLE, agent s_sport).
+   « Ma séance » (pane programme) = la séance du jour + 1 gros bouton + 2 choix (« Choisir une autre séance », « Exercices »)
+   + un lien discret « Mon programme ». Le reste est DÉPLACÉ (nœuds DOM, rendus d'origine intacts) dans 2 écrans
+   secondaires créés ici et rangés par s_nav dans « Plus » : « Mon programme » (data-pane=plan : créer/refaire, jours,
+   envie, feu vert sleeve) et « Programmes santé » (data-pane=sante : carte #patCard, 44 maladies).
+   Séances prêtes : groupes repliés (le 1er ouvert) + jours du programme en 1 touche. Séance guidée : série en cours
+   seulement, conseil « la dernière fois » rangé dans « Comment bien le faire ». Aucune clé ni donnée touchée. */
+const SS={};
+SS.sec=()=>document.querySelector('section[data-v=sport]');
+SS.pane=k=>document.querySelector(`section[data-v=sport] .pane[data-pane="${k}"]`);
+SS.svg=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+SS.IC={list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',ex:'<circle cx="12" cy="4.5" r="2"/><path d="M12 7v7l-3 6M12 14l3 6M7 10h10"/>',chev:'<path d="M9 6l6 6-6 6"/>'};
+SS.PANES=[['plan','Mon programme',''],['sante','Programmes santé','Des séances adaptées à ta santé, d’après les recommandations officielles. Parles-en à ton médecin.']];
+SS.setup=()=>{const sec=SS.sec();if(!sec)return;const seg=sec.querySelector('.seg');
+  SS.PANES.forEach(([k,t,d])=>{if(seg&&!seg.querySelector(`[data-pane="${k}"]`))seg.insertAdjacentHTML('beforeend',`<button data-pane="${k}">${t}</button>`);
+    if(!SS.pane(k)){const p=document.createElement('div');p.className='pane';p.dataset.pane=k;p.innerHTML=`<div class="ss-hd"><h2>${t}</h2>${d?`<p>${d}</p>`:''}</div>`;const L=sec.querySelectorAll(':scope>.pane');L[L.length-1].after(p)}});
+  SS.tidy()};
+/* range ce qui n'est pas « la séance du jour » (appelé après chaque rendu du programme) */
+SS.tidy=()=>{const pg=SS.pane('programme'),plan=SS.pane('plan'),san=SS.pane('sante');if(!pg||!plan||!san)return;
+  const g=$('genProg'),gc=g&&g.closest('.card');if(gc)gc.classList.add('ss-gc');if(gc&&gc.closest('.pane')===pg)plan.querySelector('.ss-hd').after(gc);
+  const pr=$('prog');if(pr&&pr.parentNode===pg)(gc&&gc.parentNode===plan?gc:plan.querySelector('.ss-hd')).after(pr);
+  const ev=$('envie'),ec=ev&&ev.closest('.card');if(ec&&ec.closest('.pane')===pg&&pr)pr.after(ec);
+  const fv=$('agrSport');if(fv&&fv.nextElementSibling)plan.appendChild(fv);
+  const pc=$('patCard');if(pc&&pc.parentNode!==san)san.appendChild(pc);
+  SS.acts()};
+SS.fv=()=>{try{const d=AGR.days();if(d==null||d>=182)return'';const wk=Math.floor(d/7),s=AGR.SP[AGR.SP.findIndex(x=>wk<x[0])];return s?`<button type="button" class="ss-fv" data-ssgo="plan"><b>Feu vert sport (${esc(s[1])}) :</b> ce que tu peux faire maintenant</button>`:''}catch(e){return''}};
+SS.acts=()=>{const pg=SS.pane('programme');if(!pg)return;let a=$('ssActs');if(!a){a=document.createElement('div');a.id='ssActs'}
+  const nEx=(()=>{try{return EXO.length}catch(e){return 0}})();
+  const h=`${SS.fv()}<div class="ss-acts"><button type="button" class="ss-act" data-ssgo="prets"><span class="ic">${SS.svg(SS.IC.list)}</span><span>Choisir une autre séance<small>Maison, courte, yoga, à deux…</small></span>${SS.svg(SS.IC.chev).replace('class="i"','class="i chev"')}</button>
+  <button type="button" class="ss-act" data-ssgo="exos"><span class="ic">${SS.svg(SS.IC.ex)}</span><span>Exercices<small>${nEx?nEx+' exercices ':''}animés et expliqués</small></span>${SS.svg(SS.IC.chev).replace('class="i"','class="i chev"')}</button></div>
+  <div class="ss-more"><button type="button" class="ss-lnk" data-ssgo="plan">${PR&&arr(PR.jours).length?'Mon programme et réglages':'Créer mon programme sur mesure'}</button></div>`;
+  if(a._h!==h){a.innerHTML=h;a._h=h}if(a.parentNode!==pg||a.nextElementSibling)pg.appendChild(a)};
+/* « Choisir une autre séance » : les jours du programme en 1 touche, puis les séances prêtes groupées et repliées */
+SS.days=()=>{const pp=SS.pane('prets');if(!pp)return;let c=$('ssDays');const J=PR?arr(PR.jours):[];
+  if(!J.length){if(c)c.remove();return}if(!c){c=document.createElement('div');c.className='card';c.id='ssDays'}if(pp.firstElementChild!==c)pp.prepend(c);
+  let n=null;try{n=simpleNext()}catch(e){}
+  c.innerHTML=`<h2>Mon programme</h2><div class="ss-day">${J.map((j,i)=>`<button class="${n&&n.ji===i?'':'ghost'}" data-act="start" data-j="${i}"><span>${esc(j.nom||('Séance '+(i+1)))}</span>${j.duree_min?`<small>${+j.duree_min} min</small>`:''}</button>`).join('')}</div>`};
+SS.group=()=>{const el=$('pretsBox');if(!el||el.querySelector(':scope>details.ss-grp'))return;const kids=[...el.children];let g=null,first=1;
+  kids.forEach(k=>{if(k.tagName==='H3'){g=document.createElement('details');g.className='ss-grp';if(first){g.open=true;first=0}g.innerHTML=`<summary><span>${esc(k.textContent)}</span><em></em></summary>`;k.before(g)}if(g)g.appendChild(k)});
+  el.querySelectorAll(':scope>details.ss-grp').forEach(d=>{const n=d.querySelectorAll('.pret').length;d.querySelector('summary em').textContent=n?n+' séance'+(n>1?'s':''):''})};
+/* séance guidée : une chose à la fois */
+SS.ex=()=>{const w=ov.querySelector('.sxw.sxex');if(!w||!S)return;const x=S.ex[S.i];if(!x)return;const n=Math.max(1,+x.series||3),cur=w.querySelector('.sxsets li.cur .sv');
+  if(cur&&!cur.dataset.ss){cur.dataset.ss=1;cur.textContent=cur.textContent.replace(/^(Série\s?\d+)/,'$1 sur '+n)}
+  const det=w.querySelector('details.sxdet:not(#wu)');if(det)w.querySelectorAll(':scope>.tip.sxtip:not(.spx-safe):not(.warn)').forEach(t=>det.querySelector('summary').after(t))};
+SS.show=k=>{const b=document.querySelector(`section[data-v=sport] .seg [data-pane="${k}"]`);if(b)b.click()};
+document.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target.closest('[data-ssgo]'):null;if(!t)return;const k=t.dataset.ssgo;
+  if(location.hash!=='#sport')openPane('sport',k);else SS.show(k)});
+/* écrans secondaires ouverts directement (loupe, Plus) : le programme est rendu s'il ne l'a jamais été */
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('section[data-v=sport] .seg [data-pane]');if(!b)return;
+  setTimeout(()=>{try{const k=b.dataset.pane;if((k==='plan'||k==='sante')&&(!$('prog')||!$('prog').children.length||!$('patCard')))renderProg();if(k==='prets'){SS.days();SS.group()}}catch(e){console.error('s_sport',e)}},0)});
+try{SS.setup()}catch(e){console.error('s_sport',e)}
+/* garde-fou : si l'en-tête a été réécrit (#weekCount disparu), recovery() plantait et coupait le rendu de « Ma séance » */
+SS._rec=recovery;recovery=function(){try{if(!$('weekCount')){const sec=SS.sec(),d=document.createElement('div');d.hidden=true;d.className='ss-wk';d.innerHTML='<span id="weekCount"></span>';(sec||document.body).appendChild(d)}}catch(e){}return SS._rec.apply(this,arguments)};
+SS._rp=renderProg;renderProg=function(){const r=SS._rp.apply(this,arguments);try{SS.tidy();SS.days()}catch(e){console.error('s_sport',e)}return r};
+SS._rpr=renderPrets;renderPrets=function(){const r=SS._rpr.apply(this,arguments);try{SS.group();SS.days()}catch(e){console.error('s_sport',e)}return r};
+SS._rS=renderS;renderS=function(){const r=SS._rS.apply(this,arguments);try{if(S&&ov.classList.contains('on')&&!S.rest)SS.ex()}catch(e){console.error('s_sport',e)}return r};
+/* les actions qui écrivent dans #prog (création, envie, express) montrent l'écran « Mon programme » où le résultat s'affiche */
+Promise.resolve().then(()=>{try{['genProg','quick','seanceEnvie','semaineEnvie'].forEach(k=>{const o=A[k];if(typeof o!=='function'||o._ss)return;A[k]=function(){const r=o.apply(this,arguments);setTimeout(()=>{try{if(location.hash==='#sport')SS.show('plan')}catch(e){}},90);return r};A[k]._ss=1})}catch(e){console.error('s_sport',e)}});
+/* loupe : « Programmes santé » ouvre son nouvel écran */
+try{UXIDX.forEach(e=>{if(Array.isArray(e)&&/#patCard/.test(e[3]||''))e[3]='p:sport/sante|#patCard'})}catch(e){}
+/* === /s_sport === */
+/* === s_suivi === Progrès, Scanner, Rappels, Sauvegarde : version simple (lot « simple », agent s_suivi).
+   - Progrès › Mes progrès : la carte « Mon poids » (courbe + 3 chiffres) en tête, un gros bouton « Ajouter une mesure »
+     (feuille : poids, tour de taille, et liens vers les autres mesures), puis 3 ou 4 lignes courtes.
+     Niveau, semaine, à deux, régularité, badges et « au-delà de la balance » sont DÉPLACÉS (DOM, mêmes id) dans un
+     nouveau pane data-pane="bilans" « Mes bilans ».
+   - Scanner : un gros bouton par écran qui ouvre la caméra tout de suite (capture), « Choisir dans mes photos » à côté,
+     le reste replié. « Déjà scannés » (produits = clé existante coach_produits, inchangée ; assiettes et « C'est quoi ? »
+     = NOUVELLE petite clé coach_scanLog, sans photo) : revoir, ajouter au repas, aux courses, supprimer avec Annuler.
+     Supprimer un scan ne touche JAMAIS au journal des repas.
+   - Rappels : coches + heures + UN gros bouton « Mettre les alarmes dans mon téléphone » (.ics : TZID Europe/Paris +
+     VTIMEZONE, RRULE, VALARM à l'heure pile, UID stables + SEQUENCE ; « Retirer mes alarmes » = METHOD:CANCEL).
+     Les notifications push (GitHub) ne sont plus dans la feuille : action ssPush (Moi › Réglages avancés).
+     Nouvelle petite clé coach_rapIcs {seq,uids,d}.
+   - Sauvegarde : 1 carte visible (fichier + restaurer), copies automatiques listées avec date, motif, taille,
+     corbeille + Annuler, « Garder seulement les 3 plus récentes » ; la plus récente ne peut pas être supprimée ;
+     transfert, protection, crédits repliés sous « Avancé ». bkPrune, autoSnap, formats : inchangés. */
+const SSU={};
+SSU.ic=(id,c)=>`<svg class="i${c?' '+c:''}" aria-hidden="true"><use href="#${id}"/></svg>`;
+SSU.trash='<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+SSU.row=(act,attrs,ic,col,t,sub)=>`<button type="button" class="ss-row" data-act="${act}" ${attrs||''}><span class="ic ${col}">${SSU.ic(ic)}</span><span class="ss-rt"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>${SSU.ic('i-chev','ss-chev')}</button>`;
+SSU.ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?'aujourd\'hui':d===1?'hier':'il y a '+d+' jours'};
+SSU.when=t=>{if(!t)return'';const d=new Date(t),td=new Date();const same=d.toDateString()===td.toDateString(),y=new Date(td.getTime()-864e5).toDateString()===d.toDateString();
+  const h=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}).replace(':',' h ');return same?'aujourd\'hui à '+h:y?'hier à '+h:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+(d.getFullYear()!==td.getFullYear()?' '+d.getFullYear():'')};
+SSU.size=b=>b<1024?b+' o':b<1048576?Math.round(b/1024)+' Ko':(Math.round(b/104857.6)/10).toString().replace('.',',')+' Mo';
+
+/* ================= PROGRÈS ================= */
+SSU.suivi=()=>{const sec=document.querySelector('section[data-v=suivi]');if(!sec||sec.dataset.ss)return;sec.dataset.ss=1;
+  const pg=sec.querySelector('.pane[data-pane=progres2]'),seg=sec.querySelector('.seg');if(!pg)return;
+  /* 1. la carte Poids (Mon corps) passe en tête de Mes progrès */
+  const tsv=$('trendSvg'),wc=tsv&&tsv.closest('.card');
+  if(wc){wc.classList.add('ss-wcard');pg.prepend(wc);const sub=wc.querySelector('.sub');if(sub)sub.textContent='La ligne lissée montre ta vraie tendance.';
+    const r=$('wIn2')&&$('wIn2').closest('.row');if(r)r.classList.add('ss-wrow');
+    wc.insertAdjacentHTML('beforeend',`<button type="button" class="wide ss-add" data-act="ssMes">${SSU.ic('i-add')}<span>Ajouter une mesure</span></button>`)}
+  /* 2. nouveau pane « Mes bilans » : niveau, semaine, à deux, régularité, badges, au-delà de la balance */
+  let bl=sec.querySelector('.pane[data-pane=bilans]');
+  if(!bl){bl=document.createElement('div');bl.className='pane';bl.dataset.pane='bilans';(sec.querySelector('.pane[data-pane=corps2]')||pg).after(bl)}
+  bl.innerHTML='<div class="ss-back"><button type="button" class="ghost sm" data-act="ssPane" data-p="progres2">‹ Mes progrès</button></div><h2 class="ss-h">Mes bilans</h2>';
+  let ap=$('agsProg');if(!ap){ap=document.createElement('div');ap.id='agsProg';ap.className='card agsprog'}
+  [ap,$('weekCard'),$('duoCard'),$('lvlCard'),$('heat')&&$('heat').closest('.card'),$('badges')&&$('badges').closest('.card')].forEach(c=>{if(c)bl.append(c)});
+  if(seg&&!seg.querySelector('[data-pane=bilans]')){const b=document.createElement('button');b.dataset.pane='bilans';b.textContent='Mes bilans';const d=seg.querySelector('[data-pane=donnees]');d?d.before(b):seg.append(b)}
+  /* Santé : pilulier, phase, boire, signes d'alerte visibles ; le reste (rendez-vous, moral, tension, ressenti) replié */
+  const sp=sec.querySelector('.pane[data-pane=sante2]');if(sp){const keep=new Set(['phaseCard','drinkCard','alertCard']),pil=$('pills')&&$('pills').closest('.card');
+    const d=document.createElement('details');d.className='card ss-adv';d.id='ssSanteMore';d.innerHTML='<summary><span><b>Plus de suivi</b><small>rendez-vous, moral, tension, ressenti du matin</small></span></summary>';sp.append(d);
+    const fold=()=>{[...sp.querySelectorAll(':scope>.card')].forEach(c=>{if(c!==d&&c!==pil&&!keep.has(c.id))d.append(c)});if(sp.lastElementChild!==d)sp.append(d)};fold();new MutationObserver(fold).observe(sp,{childList:true})}
+  /* 3. lignes courtes sous le poids */
+  const sl=pg.querySelector('a.card.lnk[href="#sommeil"]');if(sl)sl.classList.add('ss-off');
+  let rw=$('ssRows');if(!rw){rw=document.createElement('div');rw.id='ssRows';rw.className='ss-rows';(wc||pg.firstChild)?(wc?wc.after(rw):pg.prepend(rw)):pg.append(rw)}
+  SSU.rows()};
+SSU.bkAge=()=>{const l=store.get('lastbk','');if(!l)return Infinity;const t=/^\d{4}-\d\d-\d\d$/.test(l)?new Date(l+'T12:00').getTime():+l;return t?Date.now()-t:Infinity};
+SSU.rows=()=>{const rw=$('ssRows');if(!rw)return;const X=(()=>{try{return xpInfo()}catch(e){return null}})();
+  const age=SSU.bkAge(),old=age>14*864e5;
+  rw.innerHTML=SSU.row('ssPane','data-p="bilans"','i-star','c-yel','Mes bilans',X?`niveau ${X.lvl} · ${X.nb} badges · ma semaine`:'ma semaine, mes badges, ma force')
+   +SSU.row('ssPane','data-p="calendrier"','i-chart','c-blue','Mon calendrier','chaque jour en un coup d\'œil')
+   +SSU.row('goPane','data-v="sommeil" data-p="nuit"','i-moon','c-blue','Mon sommeil','mes nuits, me détendre')
+   +(old?SSU.row('goPane','data-v="suivi" data-p="donnees"','i-copy','c-red ss-warn','Sauvegarder mes données',age===Infinity?'jamais sauvegardé dans un fichier':'dernière fois '+SSU.ago(Date.now()-age)):'')};
+SSU.pane=p=>{const sec=document.querySelector('section[data-v=suivi]');if(!sec)return;const b=sec.querySelector(`.seg [data-pane="${p}"]`);
+  if(location.hash!=='#suivi'){openPane('suivi',p);return}if(b){b.click();return}
+  sec.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.dataset.pane===p));lazyPane(sec);window.scrollTo(0,0)};
+/* feuille « Ajouter une mesure » */
+SSU.mesHTML=()=>{const l=W[W.length-1],ms=arr(MES).filter(m=>num(m.taille)),lt=ms[ms.length-1],has=!!$('agsMs');
+  return`<div class="row sb"><h2 style="margin:0">Ajouter une mesure</h2><button class="ghost sm" data-act="closeSheet">Fermer</button></div>
+  <div class="ss-mf"><label for="ssW">Mon poids (kg)</label><div class="row ss-in"><input id="ssW" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-enter="ssW" placeholder="${l?esc(fr(num(l.w))):'ex. 82,4'}"><button data-act="ssW">Enregistrer</button></div>
+  <small class="mute">${l?'Dernière pesée : '+esc(fr(num(l.w)))+' kg le '+frd(l.d)+'. ':''}Le matin, à jeun, c'est le plus fiable.</small></div>
+  <div class="ss-mf"><label for="ssT">Mon tour de taille (cm)</label><div class="row ss-in"><input id="ssT" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-enter="ssT" placeholder="${lt?esc(fr(num(lt.taille))):'ex. 98'}"><button class="alt" data-act="ssT">Enregistrer</button></div>
+  <small class="mute">Au niveau du nombril, sans serrer.</small></div>
+  <h3 class="ss-h3">Autre chose</h3><div class="ss-rows">${SSU.row('ssGoM','data-p="corps2" data-q="#mesForm"','i-ruler','c-green','Autres mensurations et photos','hanches, bras, photo de progrès')}${has?SSU.row('ssGoM','data-p="sante2" data-q="#agsMs"','i-trend','c-red','Tension ou glycémie','pour ton médecin'):''}${SSU.row('ssGoM','data-p="sante2" data-q="#chkForm"','i-bolt','c-yel','Mon ressenti du matin','énergie, humeur')}${SSU.row('ssGoM','data-v="sommeil" data-q="#slQ"','i-moon','c-blue','Ma nuit','coucher, lever, qualité')}</div>`};
+
+/* ================= SCANNER ================= */
+SSU.scan=()=>{const sec=document.querySelector('section[data-v=scan]');if(!sec||sec.dataset.ss)return;sec.dataset.ss=1;
+  const seg=sec.querySelector('.seg');
+  /* « Déjà scannés » : une ligne en haut, visible sur les 3 écrans */
+  const hr=document.createElement('button');hr.type='button';hr.id='ssHistRow';hr.className='ss-row ss-hrow';hr.dataset.act='ssHist';
+  (seg||sec.querySelector('.lt')).after(hr);
+  const cap=k=>{const i=sec.querySelector(`input[data-in="${k}"]`);if(i)i.setAttribute('capture','environment');return i};
+  const gal=(k,lab)=>`<button type="button" class="ss-gal" data-act="ssGal" data-k="${k}">${SSU.ic('i-cam')}${lab||'Choisir dans mes photos'}</button>`;
+  /* Produit */
+  const pr=sec.querySelector('.pane[data-pane=produit] .card');
+  if(pr){const sub=pr.querySelector('.sub');if(sub)sub.textContent='Scanne le code-barres : je te dis s\'il est bon pour toi.';
+    const or=pr.querySelector('.scanor'),d3=pr.querySelector('.drop3'),an=pr.querySelector('[data-act=anaProd]'),ar=an&&an.closest('.row'),tp=pr.querySelector('details');
+    const dt=document.createElement('details');dt.className='ss-alt';dt.innerHTML='<summary>Pas de code-barres ? Photo du paquet</summary>';
+    if(or)or.textContent='Le devant du paquet suffit. Ajoute le tableau ou les ingrédients pour plus de précision.';[or,d3,ar].forEach(x=>{if(x)dt.append(x)});
+    if(tp){tp.after(dt);const s=tp.querySelector('summary');if(s)s.textContent='Taper le code-barres ou le nom'}else pr.append(dt);
+    ['produit','ptab','ping'].forEach(cap)}
+  /* Assiette */
+  const as=sec.querySelector('.pane[data-pane=assiette] .card');
+  if(as){const h=as.querySelector('h2');if(h)h.textContent='Mon repas en photo';const sub=as.querySelector('.sub');if(sub)sub.textContent='Une photo suffit. Tu peux aussi le décrire en quelques mots.';
+    const dr=as.querySelector('label.drop[data-drop=assiette]');if(dr){dr.classList.add('ss-cam');const b=dr.querySelector('b');if(b)b.textContent='Prendre mon repas en photo';const m=dr.querySelector('.mute');if(m)m.textContent='vue de dessus, toute l\'assiette';dr.insertAdjacentHTML('afterend',gal('assiette'))}
+    const lb=as.querySelector('label[for=plTxt]');if(lb)lb.textContent='Ou décris-le (facultatif)';
+    const ch=$('plChips');if(ch){const d=document.createElement('details');d.className='ss-alt';d.innerHTML='<summary>Précisions rapides (fait maison, huile…)</summary>';ch.before(d);d.append(ch)}
+    const pm=as.querySelector(':scope>p.mute:last-child');if(pm)pm.textContent='C\'est une estimation : tu pourras ajuster la portion.';cap('assiette')}
+  /* C'est quoi ? */
+  const qu=sec.querySelector('.pane[data-pane=quoi] .card');
+  if(qu){const sub=qu.querySelector('.sub');if(sub)sub.textContent='Fruit, légume, champignon, poisson, fromage… Montre-le-moi : je te dis ce que c\'est et comment bien le manger.';
+    const dr=qu.querySelector('label.drop[data-drop=fid]');if(dr){dr.classList.add('ss-cam');const b=dr.querySelector('b');if(b)b.textContent='Prendre l\'aliment en photo';const m=dr.querySelector('.mute');if(m)m.textContent='de près, bien éclairé';dr.insertAdjacentHTML('afterend',gal('fid'))}
+    const lb=qu.querySelector('label[for=fidTx]');if(lb)lb.textContent='Ou écris son nom (facultatif)';cap('fid')}
+  SSU.histRow()};
+/* journal des scans : coach_produits (existant, inchangé) + coach_scanLog (nouveau : dates des produits, assiettes, « C'est quoi ? ») */
+SSU.log=()=>{let o=store.get('scanLog',null);if(!o||typeof o!=='object'||Array.isArray(o))o={};if(!o.d||typeof o.d!=='object'||Array.isArray(o.d))o.d={};if(!Array.isArray(o.L))o.L=[];o.L=o.L.filter(x=>x&&x.id&&x.k);return o};
+SSU.logSet=o=>{o.L=o.L.slice(0,40);const ids=new Set(PRODS.map(SSU.pid));Object.keys(o.d).forEach(k=>{if(!ids.has(k))delete o.d[k]});store.set('scanLog',o)};
+SSU.pid=p=>'p:'+String(p.ean||p.nom||'').slice(0,60);
+SSU.items=()=>{const o=SSU.log(),L=[];PRODS.forEach((p,i)=>{let a=null;try{a=prodAnalyse(p)}catch(e){}L.push({k:'prod',id:SSU.pid(p),nom:p.nom||'Produit',sub:p.marque||'',t:o.d[SSU.pid(p)]||0,o:i,p,
+    v:a&&a.known?(a.sc!=null?a.sc+'/100 · ':'')+String(a.lab||'').replace(/<[^>]*>/g,''):'note à compléter',col:a&&a.known?a.col:''})});
+  o.L.forEach((x,i)=>L.push({...x,o:100+i,sub:x.k==='assiette'?'repas en photo':'c\'est quoi ?'}));
+  return L.sort((a,b)=>(b.t||0)-(a.t||0)||a.o-b.o)};
+SSU.histRow=()=>{const r=$('ssHistRow');if(!r)return;let n=0;try{n=PRODS.length+SSU.log().L.length}catch(e){}
+  r.innerHTML=`<span class="ic c-green">${SSU.ic('i-list')}</span><span class="ss-rt"><b>Déjà scannés</b><small>${n?'revoir, ajouter, supprimer':'tes produits et repas scannés iront ici'}</small></span><span class="ss-badge" aria-label="${n} article${n>1?'s':''}">${n}</span>${SSU.ic('i-chev','ss-chev')}`};
+SSU.histHTML=()=>{const L=SSU.items(),n=L.length;
+  const it=x=>`<div class="ss-it" data-id="${esc(x.id)}"><div class="ss-sw"><button type="button" class="ss-open" data-act="ssOpen" data-id="${esc(x.id)}"><span class="ss-th"><span class="dph jph" data-q="${esc(x.nom)}" data-n="${esc(x.nom)}"${x.k==='prod'?` data-kind="prod" data-ean="${esc(x.p.ean||'')}" data-c=""`:''}></span></span><span class="ss-tx"><b>${esc(x.nom)}</b><small>${esc([x.sub,SSU.when(x.t)].filter(Boolean).join(' · '))}</small><span class="ss-v"${x.col?` style="--vc:${esc(x.col)}"`:''}>${esc(x.v||'')}</span></span></button>
+  <div class="ss-acts"><button type="button" class="ghost sm" data-act="ssMeal" data-id="${esc(x.id)}">${SSU.ic('i-add')}Ajouter à mon repas</button><button type="button" class="ghost sm" data-act="ssShop" data-id="${esc(x.id)}">Ajouter aux courses</button><button type="button" class="ghost ss-del" data-act="ssDel" data-id="${esc(x.id)}" aria-label="Supprimer ${esc(x.nom)}">${SSU.trash}</button></div></div></div>`;
+  return`<div class="row sb"><h2 style="margin:0">Déjà scannés <span class="ss-badge">${n}</span></h2><button class="ghost sm" data-act="closeSheet">Fermer</button></div>
+  ${n?`<p class="sub" style="margin:6px 0 10px">Touche un article pour revoir sa fiche. Corbeille ou glisser vers la gauche pour l'enlever : tes repas déjà notés ne bougent pas.</p><div class="ss-list" id="ssList">${L.map(it).join('')}</div>
+  <div id="ssClr" class="ss-clr"><button type="button" class="ghost wide" data-act="ssClrAsk">${SSU.trash}Tout effacer</button></div>`
+  :`<div class="ss-empty"><p><b>Rien pour l'instant.</b></p><p class="mute">Scanne un code-barres ou prends ton repas en photo : tu le retrouveras ici.</p><button type="button" class="wide" data-act="ssCam" data-k="code">${SSU.ic('i-bar')}Scanner un code-barres</button></div>`}`};
+SSU.histPaint=()=>{if($('sheet').classList.contains('on')&&$('sheetIn').querySelector('#ssList,.ss-empty')){const y=$('sheetIn').scrollTop;$('sheetIn').innerHTML='<div class="grab"></div>'+SSU.histHTML();$('sheetIn').scrollTop=y}SSU.histRow()};
+SSU.find=id=>SSU.items().find(x=>x.id===id);
+SSU.del=id=>{const x=SSU.find(id);if(!x)return;const P0=PRODS.slice(),o0=JSON.stringify(SSU.log());
+  if(x.k==='prod'){PRODS=PRODS.filter(p=>SSU.pid(p)!==id);store.set('produits',PRODS);try{renderProdHist()}catch(e){}}
+  else{const o=SSU.log();o.L=o.L.filter(y=>y.id!==id);SSU.logSet(o)}
+  SSU.histPaint();undoToast(`« ${String(x.nom).slice(0,30)} » enlevé`,()=>{PRODS=P0;store.set('produits',PRODS);store.set('scanLog',JSON.parse(o0));try{renderProdHist()}catch(e){}SSU.histPaint()})};
+/* enregistrement des nouveaux scans (dates) */
+SSU.lastP=undefined;
+SSU.noteProd=()=>{const p=PRODS[0];if(SSU.lastP===undefined){SSU.lastP=p||null;return}if(!p||p===SSU.lastP)return;SSU.lastP=p;const o=SSU.log();o.d[SSU.pid(p)]=Date.now();SSU.logSet(o)};
+SSU.lastPl=null;
+SSU.notePlate=r=>{if(!r||r===SSU.lastPl||!(r.nom||arr(r.aliments).length))return;SSU.lastPl=r;const o=SSU.log(),now=Date.now(),c={};
+  ['nom','kcal','proteines_g','glucides_g','lipides_g','confiance','avis'].forEach(k=>{if(r[k]!=null)c[k]=typeof r[k]==='string'?r[k].slice(0,400):r[k]});
+  c.aliments=arr(r.aliments).slice(0,20).map(a=>{const y={};Object.keys(a||{}).forEach(k=>{const v=a[k];if(v!=null&&(typeof v!=='string'||v.length<200)&&typeof v!=='object')y[k]=v});return y});
+  const e={k:'assiette',id:'a:'+now,nom:String(r.nom||'Mon repas').slice(0,60),t:now,v:(num(r.kcal)?Math.round(num(r.kcal))+' kcal':'')+(num(r.proteines_g)?' · '+Math.round(num(r.proteines_g))+' g de protéines':''),r:c};
+  if(o.L[0]&&o.L[0].k==='assiette'&&now-o.L[0].t<20*60e3)o.L[0]={...e,id:o.L[0].id};else o.L.unshift(e);SSU.logSet(o);SSU.histRow()};
+SSU.noteFid=S=>{try{if(!S||!S.c||!S.c.nom||S.stage==='cands')return;const nom=String(S.c.nom).slice(0,60),id='q:'+cqNorm(nom),o=SSU.log();if(o.L[0]&&o.L[0].id===id)return;
+  let risk='';try{risk=fidRisk(S.c,S.cat)}catch(e){}const f=S.f;
+  o.L=o.L.filter(y=>y.id!==id);o.L.unshift({k:'quoi',id,nom,t:Date.now(),v:risk==='wild'||risk==='unk'?'cueillette : à faire vérifier':f&&f.kcal!=null?Math.round(f.kcal)+' kcal pour 100 g':'fiche aliment',col:risk==='wild'||risk==='unk'?'#c0392b':''});SSU.logSet(o);SSU.histRow()}catch(e){}};
+SSU.shop=x=>{const t=(x.nom+(x.k==='prod'&&x.sub?' ('+x.sub+')':'')).slice(0,80);
+  if(typeof SC!=='undefined'&&SC&&typeof SC.add==='function'){try{SC.add(t,'Scanner');return true}catch(e){}}
+  const L=store.get('coursesPlus',[]),Lc=Array.isArray(L)?L:[];if(Lc.some(y=>y&&!y.ok&&String(y.t).toLowerCase()===t.toLowerCase()))return false;
+  Lc.push({t,r:'Scanner',ok:0});store.set('coursesPlus',Lc.slice(-120));try{AG10C.shopPaint()}catch(e){}try{renderWeek()}catch(e){}return true};
+
+/* ================= RAPPELS : alarmes du calendrier du téléphone ================= */
+SSU.VTZ=['BEGIN:VTIMEZONE','TZID:Europe/Paris','X-LIC-LOCATION:Europe/Paris','BEGIN:DAYLIGHT','TZOFFSETFROM:+0100','TZOFFSETTO:+0200','TZNAME:CEST','DTSTART:19700329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:+0200','TZOFFSETTO:+0100','TZNAME:CET','DTSTART:19701025T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','END:STANDARD','END:VTIMEZONE'];
+SSU.ics=()=>{let o=store.get('rapIcs',null);if(!o||typeof o!=='object'||Array.isArray(o))o={};o.seq=+o.seq||0;o.uids=Array.isArray(o.uids)?o.uids:[];return o};
+SSU.icsHead=m=>['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//EdilganSuperCoach//Rappels//FR','CALSCALE:GREGORIAN','METHOD:'+m,'X-WR-CALNAME:EdilganSuperCoach','X-WR-TIMEZONE:Europe/Paris',...SSU.VTZ];
+SSU.stamp=()=>new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+/* même nom que l'original (rapCal et rapCalShare l'appellent) : UID stables = type + n° du créneau */
+SSU.buildICS=function(){const st=SSU.stamp(),seq=SSU.ics().seq+1,L=SSU.icsHead('PUBLISH'),uids=[];let n=0;const per={};
+  for(const k of Object.keys(RAPD))for(const x of rapTimes(k)){n++;per[k]=(per[k]||0)+1;const uid='edg-'+k+'-'+per[k]+'@edilgan.app';uids.push(uid);
+    let d0=new Date(Date.now()+864e5);if(x.days)for(let i=0;i<7&&!x.days.includes(d0.getDay());i++)d0=new Date(d0.getTime()+864e5);
+    const ds=dkey(d0).replace(/-/g,'')+'T'+x.h.replace(':','')+'00',rr=x.days?'FREQ=WEEKLY;BYDAY='+x.days.map(d=>['SU','MO','TU','WE','TH','FR','SA'][d]).join(','):'FREQ=DAILY';
+    L.push('BEGIN:VEVENT','UID:'+uid,'SEQUENCE:'+seq,'DTSTAMP:'+st,'DTSTART;TZID=Europe/Paris:'+ds,'DURATION:PT5M','RRULE:'+rr,'SUMMARY:'+icsEsc(x.t),'DESCRIPTION:'+icsEsc(x.d),'TRANSP:TRANSPARENT','STATUS:CONFIRMED',
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(x.t),'TRIGGER:PT0M','END:VALARM','END:VEVENT')}
+  L.push('END:VCALENDAR');return{n,txt:L.map(icsFold).join('\r\n')+'\r\n',uids,seq}};
+SSU.cancelICS=()=>{const o=SSU.ics(),st=SSU.stamp(),seq=o.seq+1,L=SSU.icsHead('CANCEL');
+  o.uids.forEach(uid=>{const k=(uid.match(/^edg-([a-z]+)-/)||[])[1]||'';L.push('BEGIN:VEVENT','UID:'+uid,'SEQUENCE:'+seq,'DTSTAMP:'+st,'DTSTART;TZID=Europe/Paris:'+dkey(Date.now()+864e5).replace(/-/g,'')+'T080000','SUMMARY:'+icsEsc((RAPN[k]||['Rappel'])[0]+' (annulé)'),'STATUS:CANCELLED','END:VEVENT')});
+  L.push('END:VCALENDAR');return{n:o.uids.length,txt:L.map(icsFold).join('\r\n')+'\r\n',seq}};
+SSU.openICS=txt=>{const u=URL.createObjectURL(new Blob([txt],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},60000)};
+SSU.alarmSvg='<svg class="ss-alimg" viewBox="0 0 120 84" aria-hidden="true" focusable="false"><rect x="34" y="4" width="52" height="76" rx="10" class="a1"/><rect x="40" y="16" width="40" height="22" rx="5" class="a2"/><path d="M47 27h26M47 32h16" class="a3"/><circle cx="60" cy="56" r="11" class="a2"/><path d="M60 50v6l4 3" class="a3"/><path d="M22 30c-4 6-4 14 0 20M14 25c-7 9-7 21 0 30M98 30c4 6 4 14 0 20M106 25c7 9 7 21 0 30" class="a4"/></svg>';
+SSU.rapHTML=h=>{try{const o=SSU.ics(),n=Object.keys(RAPD).reduce((a,k)=>a+rapTimes(k).length,0);
+  /* on garde : titre + coches/heures (rapBox) ; on retire : notifications push (GitHub) et l'ancien calendrier replié */
+  const i0=h.indexOf('<div id="pushBox"');let top=i0>0?h.slice(0,i0):h;
+  top=top.replace('Choisis ce que le coach doit te rappeler.','Coche ce que tu veux, règle les heures, puis touche le gros bouton.');
+  return top+`<div class="ss-alarm"><button type="button" class="wide ss-albtn" data-act="ssAlarm" ${n?'':'disabled'}>${SSU.ic('i-bell')}<span>Mettre les alarmes dans mon téléphone${n?` (${n})`:''}</span></button>
+  <div class="ss-alex">${SSU.alarmSvg}<p>Ton téléphone sonne à l'heure, même verrouillé, même app fermée. Sur iPhone, touche ensuite <b>« Ajouter tous »</b>.</p></div>
+  ${o.d?`<p class="mute ss-ald">Alarmes mises le ${frd(o.d)}${o.uids.length?' ('+o.uids.length+')':''}. Tu as changé tes heures ? Touche à nouveau le gros bouton.</p>`:''}
+  ${o.uids.length?`<details class="ss-alt"><summary>Retirer mes alarmes</summary><button type="button" class="ghost wide" data-act="ssAlarmOff" style="margin-top:8px">Retirer mes alarmes du calendrier</button>
+  <p class="mute" style="font-size:15px;margin:8px 0 0">Si ton téléphone ne les enlève pas tout seul : ouvre Calendrier, touche une alarme « EdilganSuperCoach », puis Supprimer › <b>Tous les événements futurs</b>.</p></details>`:''}
+  <details class="ss-alt"><summary>Ça ne s'ouvre pas ?</summary><button type="button" class="ghost sm" data-act="rapCalShare" style="width:100%;margin-top:8px" ${n?'':'disabled'}>Enregistrer le fichier des alarmes</button><p class="mute" style="font-size:15px;margin:8px 0 0">Puis ouvre-le depuis l'app Fichiers.</p></details></div>
+  <p class="mute" style="font-size:15px;margin-top:12px">Quand l'app est ouverte, le coach te fait aussi signe à l'écran.</p>`}catch(e){return h}};
+SSU.pushHTML=()=>`<div class="row sb"><h2 style="margin:0">Notifications (avancé)</h2><button class="ghost sm" data-act="closeSheet">Fermer</button></div><p class="sub" style="margin-top:6px">Réservé au propriétaire de l'app : demande un réglage technique une seule fois. Pour tout le monde, les alarmes du calendrier suffisent.</p><div id="pushBox">${pushHTML()}</div>`;
+
+/* ================= SAUVEGARDE ================= */
+SSU.donnees=()=>{const pn=document.querySelector('section[data-v=suivi] .pane[data-pane=donnees]');if(!pn||pn.dataset.ss)return;pn.dataset.ss=1;
+  const cards=[...pn.querySelectorAll(':scope>.card')],main=cards.find(c=>c.querySelector('[data-act=bkSave]')),auto=$('autoBk')&&$('autoBk').closest('.card');
+  if(main){const h=main.querySelector('h2');if(h)h.textContent='Sauvegarder mes données';const m=main.querySelector(':scope>p.mute');if(m)m.textContent='Choisis ensuite « Enregistrer dans Fichiers » (ou iCloud Drive). À faire avant de changer de téléphone.';
+    const lb=main.querySelector('label.vid');if(lb)lb.classList.add('ss-rest')}
+  if(auto){const h=auto.querySelector('h2');if(h)h.textContent='Copies sur ce téléphone';const s=auto.querySelector(':scope>.sub');if(s)s.textContent='L\'app garde une copie chaque jour et avant chaque mise à jour. Tes données en cours ne sont jamais touchées ici.';
+    const m=auto.querySelector(':scope>p.mute');if(m)m.classList.add('ss-off')}
+  const adv=document.createElement('details');adv.className='card ss-adv';adv.innerHTML='<summary><span><b>Avancé</b><small>autre téléphone, protection, dépannage, crédits</small></span></summary>';
+  pn.append(adv);[...pn.querySelectorAll(':scope>.card')].forEach(c=>{if(c!==main&&c!==auto&&c!==adv)adv.append(c)});
+  /* la carte « Protection » (ajoutée plus tard par ag10_robuste) rejoint « Avancé » */
+  new MutationObserver(()=>{[...pn.querySelectorAll(':scope>.card')].forEach(c=>{if(c!==main&&c!==auto&&c!==adv)adv.append(c)})}).observe(pn,{childList:true})};
+SSU.bkSz=new Map();
+SSU.bkSize=x=>{const k=x.id+'|'+x.d;let s=SSU.bkSz.get(k);if(s==null){try{s=new Blob([JSON.stringify(x.data||{})]).size}catch(e){s=0}SSU.bkSz.set(k,s)}return s};
+SSU.bkWhy=r=>r==='maj'?'avant une mise à jour':r==='jour'?'copie du jour':r==='compactage'?'avant rangement':r==='avant-restauration'?'avant une restauration':r?'copie de sécurité':'copie du jour';
+SSU.bkHold=null;
+SSU.renderAutoBk=async function(){const el=$('autoBk');if(!el)return;const g=BKGEN;if(el.dataset.bkg===String(g)&&el.querySelector('.ss-bk,.mute'))return;const L=await bkList();
+  if(!L.length){el.innerHTML='<p class="mute">La première copie se fera aujourd\'hui.</p>';el.dataset.bkg=String(g);return}
+  const tot=L.reduce((a,x)=>a+SSU.bkSize(x),0);
+  const row=(x,i)=>{const st=bkStatsM(x),sz=SSU.bkSize(x),first=i===0;return`<div class="ss-bk${first?' ss-bk1':''}"><div class="ss-bkt"><b>${new Date(x.d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})} ${new Date(x.d).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</b>
+   <small>${SSU.bkWhy(x.reason)} · ${st.jd} jour${st.jd>1?'s':''} de repas · ${st.ses} séance${st.ses>1?'s':''} · ${SSU.size(sz)}</small>${first?'<small class="ss-keep">la plus récente, gardée pour ta sécurité</small>':''}</div>
+   <div class="ss-bka"><button class="ghost sm" data-act="bkAutoRestore" data-id="${esc(x.id)}">Restaurer</button>${first?`<button class="ghost ss-del" disabled aria-label="La plus récente ne peut pas être supprimée">${SSU.trash}</button>`:`<button class="ghost ss-del" data-act="ssBkDel" data-id="${esc(x.id)}" aria-label="Supprimer la copie du ${new Date(x.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}">${SSU.trash}</button>`}</div></div>`};
+  el.innerHTML=`<p class="ss-bks">${L.length} copie${L.length>1?'s':''} · ${SSU.size(tot)} en tout</p>`+L.slice(0,5).map(row).join('')+(L.length>5?`<details class="ss-alt"><summary>Plus anciennes (${L.length-5})</summary>${L.slice(5).map((x,i)=>row(x,i+5)).join('')}</details>`:'')
+   +(L.length>3?`<button type="button" class="ghost wide ss-keep3" data-act="ssBkKeep3">Garder seulement les 3 plus récentes</button>`:'');
+  if(g===BKGEN)el.dataset.bkg=String(g)};
+SSU.bkRemove=async(ids)=>{const L=await bkList(),kill=L.slice(1).filter(x=>ids.includes(x.id));if(!kill.length)return;let freed=0;
+  for(const x of kill){freed+=SSU.bkSize(x);await phOp('readwrite',st=>st.delete(x.id))}BKGEN++;await SSU.renderAutoBk();
+  const keep=kill.map(x=>({...x}));undoToast(`${kill.length>1?kill.length+' copies supprimées':'Copie supprimée'} · ${SSU.size(freed)} libérés`,async()=>{for(const x of keep){try{await phOp('readwrite',st=>st.put(x))}catch(e){}}BKGEN++;SSU.renderAutoBk()})};
+
+/* ================= ENVELOPPES ================= */
+{const _rt=renderTrend;renderTrend=function(){const r=_rt.apply(this,arguments);try{const b=document.querySelector('.ss-wcard .ss-add'),k=$('trendTxt')&&$('trendTxt').querySelector('.sxwk3');if(b){if(k)k.after(b);else $('trendTxt').after(b)}}catch(e){}return r}}
+{const _rs=renderSuivi;renderSuivi=function(){const r=_rs.apply(this,arguments);try{SSU.rows()}catch(e){}return r}}
+{const _ph=renderProdHist;renderProdHist=function(){const r=_ph.apply(this,arguments);try{SSU.noteProd();SSU.histRow()}catch(e){}return r}}
+{const _pl=renderPlate;renderPlate=function(){const r=_pl.apply(this,arguments);try{SSU.notePlate(PLATE)}catch(e){}return r}}
+{const _fd=fidDraw;fidDraw=function(k){const r=_fd.apply(this,arguments);try{if(k==='main')SSU.noteFid(FID_ST[k])}catch(e){}return r}}
+{const _rh=rapHTML;rapHTML=function(){return SSU.rapHTML(_rh.apply(this,arguments))}}
+buildICS=SSU.buildICS;
+{const _rr=rapRefresh;rapRefresh=function(){const r=_rr.apply(this,arguments);try{const pb=$('pushBox');if(pb&&!$('rapBox')&&$('sheet').classList.contains('on'))pb.innerHTML=pushHTML()}catch(e){}return r}}
+renderAutoBk=SSU.renderAutoBk;
+
+const SSU_ACTS={
+  ssPane(b){SSU.pane(b.dataset.p)},
+  ssMes(b){openSheet(SSU.mesHTML());if(!(b&&b.dataset&&b.dataset.nf))setTimeout(()=>{const i=$('ssW');if(i)try{i.focus({preventScroll:true})}catch(e){}},300)},
+  ssW(){const i=$('ssW'),w=num(i&&i.value);if(!w||w<25||w>350){toast(w?'Ce poids semble faux : écris-le en kilos (ex. 82,4)':'Écris ton poids (ex. 82,4)');i&&i.focus();return}
+    $('wIn2').value=String(w).replace('.',',');A.logW2();A.closeSheet();toast('Poids enregistré : '+fr(w)+' kg')},
+  ssT(){const i=$('ssT'),v=num(i&&i.value);if(!v||v<40||v>250){toast('Écris ton tour de taille en cm (ex. 98)');i&&i.focus();return}
+    try{if(!$('ms-taille'))renderSuivi()}catch(e){}const f=$('ms-taille');if(!f){toast('Mesure impossible ici');return}
+    MESF.forEach(([k])=>{const e=$('ms-'+k);if(e)e.value=''});f.value=String(v);A.mesSave();A.closeSheet()},
+  ssGoM(b){A.closeSheet();const v=b.dataset.v||'suivi',p=b.dataset.p,q=b.dataset.q;if(v==='suivi')SSU.pane(p);else openPane(v,p||'nuit');
+    setTimeout(()=>{const e=q&&document.querySelector(q),c=e&&(e.closest('.card')||e);if(e){const dd=e.closest('details');if(dd)dd.open=true}if(c){c.scrollIntoView({block:'start'});window.scrollBy(0,-80)}},220)},
+  ssCam(b){const k=b.dataset.k;try{A.closeSheet()}catch(e){}
+    if(k==='code'){openPane('scan','produit');A.liveScan();return}
+    const id=k==='quoi'?'fid':'assiette',i=document.querySelector(`input[data-in="${id}"]`);openPane('scan',k==='quoi'?'quoi':'assiette');if(i){i.setAttribute('capture','environment');i.click()}},
+  ssGal(b){const i=document.querySelector(`input[data-in="${b.dataset.k}"]`);if(!i)return;i.removeAttribute('capture');i.click();setTimeout(()=>i.setAttribute('capture','environment'),1500)},
+  ssHist(){openSheet(SSU.histHTML())},
+  ssOpen(b){const x=SSU.find(b.dataset.id);if(!x)return;A.closeSheet();
+    if(x.k==='prod'){openPane('scan','produit');setTimeout(()=>{renderProd(x.p);$('prodRes').scrollIntoView({behavior:'smooth',block:'start'})},120)}
+    else if(x.k==='assiette'){PLATE={...x.r};openPane('scan','assiette');setTimeout(()=>{renderPlate();$('plateRes').scrollIntoView({behavior:'smooth',block:'start'})},120)}
+    else setTimeout(()=>fidSheet(x.nom,{ctx:'sheet'}),60)},
+  ssMeal(b){const x=SSU.find(b.dataset.id);if(!x)return;
+    if(x.k==='assiette'){SSU.lastPl=PLATE={...x.r};A.plAll();A.closeSheet();return}
+    A.closeSheet();if(x.k==='quoi'){setTimeout(()=>fidSheet(x.nom,{ctx:'sheet'}),60);return}
+    openPane('scan','produit');setTimeout(()=>{renderProd(x.p);const q=$('qty');if(q){q.scrollIntoView({block:'center'});try{q.focus({preventScroll:true})}catch(e){}}toast('Combien en as-tu mangé ?')},150)},
+  ssShop(b){const x=SSU.find(b.dataset.id);if(!x)return;const ok=SSU.shop(x);b.disabled=true;b.textContent=ok?'Dans tes courses ✓':'Déjà dans tes courses';
+    if(ok)toast('Ajouté à ta liste de courses')},
+  ssDel(b){SSU.del(b.dataset.id)},
+  ssClrAsk(){const c=$('ssClr');if(!c)return;const n=SSU.items().length;c.innerHTML=`<div class="ss-confirm" role="alertdialog" aria-label="Tout effacer ?"><p><b>Effacer les ${n} article${n>1?'s':''} ?</b><br><span class="mute">Tes repas déjà notés restent dans ton journal.</span></p><div class="row"><button type="button" class="ss-danger" data-act="ssClr">Tout effacer</button><button type="button" class="ghost" data-act="ssClrNo">Annuler</button></div></div>`;c.querySelector('[data-act=ssClrNo]').focus()},
+  ssClrNo(){const c=$('ssClr');if(c)c.innerHTML=`<button type="button" class="ghost wide" data-act="ssClrAsk">${SSU.trash}Tout effacer</button>`},
+  ssClr(){const P0=PRODS.slice(),o0=JSON.stringify(SSU.log()),n=SSU.items().length;PRODS=[];store.set('produits',PRODS);store.set('scanLog',{d:{},L:[]});try{renderProdHist()}catch(e){}SSU.histPaint();
+    undoToast(n+' article'+(n>1?'s':'')+' effacé'+(n>1?'s':''),()=>{PRODS=P0;store.set('produits',PRODS);store.set('scanLog',JSON.parse(o0));try{renderProdHist()}catch(e){}SSU.histPaint()})},
+  ssAlarm(){const r=SSU.buildICS();if(!r.n){toast('Coche au moins un rappel.');return}SSU.openICS(r.txt);const o=SSU.ics();o.seq=r.seq;o.uids=r.uids;o.d=today();store.set('rapIcs',o);store.set('rapCalD',today());setTimeout(rapRefresh,400)},
+  ssAlarmOff(){const r=SSU.cancelICS();if(!r.n){toast('Aucune alarme à retirer.');return}SSU.openICS(r.txt);const o=SSU.ics();o.seq=r.seq;o.uids=[];o.d='';store.set('rapIcs',o);setTimeout(rapRefresh,400);toast('Si elles restent : Calendrier › une alarme › Supprimer › Tous les événements futurs.')},
+  ssPush(){openSheet(SSU.pushHTML());try{pushKeys().then(()=>{pushSync();const b=$('pushBox');if(b)b.innerHTML=pushHTML()})}catch(e){}},
+  ssBkDel(b){SSU.bkRemove([b.dataset.id])},
+  async ssBkKeep3(){const L=await bkList();if(L.length<=3)return;SSU.bkRemove(L.slice(3).map(x=>x.id))}
+};
+/* glisser vers la gauche pour enlever un article (feuille « Déjà scannés ») */
+{let sx=0,sy=0,it=null,dx=0,lock=0;
+ document.addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.closest('#ssList .ss-it');if(!t){it=null;return}it=t;sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0;lock=0},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!it)return;const x=e.touches[0].clientX-sx,y=e.touches[0].clientY-sy;if(!lock)lock=Math.abs(x)>12&&Math.abs(x)>Math.abs(y)*1.4?1:Math.abs(y)>12?2:0;if(lock!==1)return;dx=Math.min(0,x);it.querySelector('.ss-sw').style.transform=`translateX(${dx}px)`;it.classList.toggle('ss-go',dx<-90)},{passive:true});
+ document.addEventListener('touchend',()=>{if(!it)return;const t=it,d=dx;it=null;const sw=t.querySelector('.ss-sw');if(d<-90){SSU.del(t.dataset.id)}else if(sw){sw.style.transform='';t.classList.remove('ss-go')}},{passive:true})}
+/* mise en place (le DOM est déjà là : le script est en fin de page) */
+try{SSU.suivi()}catch(e){console.error('s_suivi',e)}
+try{SSU.scan()}catch(e){console.error('s_suivi',e)}
+try{SSU.donnees()}catch(e){console.error('s_suivi',e)}
+Promise.resolve().then(()=>{try{Object.assign(A,SSU_ACTS);
+  /* « Me peser » (Maintenant, anciens liens) : la feuille « Ajouter une mesure » */
+  const nw=A.nowWeigh;if(nw)A.nowWeigh=function(){openPane('suivi','progres2');setTimeout(()=>A.ssMes({dataset:{}}),180)};
+  /* Moi › Réglages avancés : notifications push du propriétaire (si s_nav a créé le conteneur) */
+  const adv=$('snAdvIn');if(adv&&!$('ssPushCard'))adv.insertAdjacentHTML('beforeend',`<div class="card" id="ssPushCard"><h2>Notifications (propriétaire)</h2><p class="sub">Réglage technique, une seule fois. Pour tous, les alarmes du calendrier suffisent (Mes rappels).</p><button type="button" class="ghost" data-act="ssPush">Ouvrir</button></div>`);
+  SSU.histRow();SSU.rows()}catch(e){console.error('s_suivi',e)}});
+/* === fin s_suivi === */
+
 const IMGQ=q=>`https://www.google.fr/search?tbm=isch&hl=fr&gl=fr&lr=lang_fr&q=${encodeURIComponent(q)}`;
 const machBox=x=>!x.machine?'':`<div class="mach"><span class="ic c-blue"><svg class="i"><use href="#i-dumb"/></svg></span><div style="flex:1"><div class="mute" style="font-size:12px;font-weight:700">Sur quel appareil</div><b>${esc(x.machine)}</b>${x.reglage?`<div class="mute">${esc(x.reglage)}</div>`:''}</div></div>
  <div class="row" style="margin:8px 0 10px">${/poids du corps/i.test(x.machine)?'':`<a class="vid" href="${IMGQ(x.machine+' machine musculation')}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg>Voir la machine</a>`}${yt(x.nom+' '+(x.machine||'')+' exécution','Vidéo de l\'exercice')}</div>`;
@@ -12323,7 +13146,7 @@ function route(){
   $('sheet').classList.remove('on');if($('scanOv').classList.contains('on')&&A.scanStop)A.scanStop();let h=location.hash.slice(1);if(h==='programme')h='sport';if(h==='machine'){h='scan';setTimeout(()=>{const b=document.querySelector('section[data-v="scan"] .seg [data-pane="machine"]');if(b&&!b.classList.contains('on'))b.click()},0)}
   const v=VIEWS.includes(h)?h:'accueil';
   document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
-  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===(v==='sommeil'?'accueil':v)));{const tb=document.querySelector('.tabs'),ti=['accueil','sport','scan','cuisine','suivi'].indexOf(v==='sommeil'?'accueil':v);if(tb){tb.style.setProperty('--ti',Math.max(ti,0));tb.classList.toggle('noti',ti<0)}}
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===(v==='sommeil'?'accueil':v==='scan'?'cuisine':v)));{const tb=document.querySelector('.tabs'),ti=['accueil','cuisine','sport','suivi','moi'].indexOf(v==='sommeil'?'accueil':v==='scan'?'cuisine':v);if(tb){tb.style.setProperty('--ti',Math.max(ti,0));tb.classList.toggle('noti',ti<0)}}
   $('avatar').classList.toggle('on',v==='moi');
   if(v!=='sommeil'&&bT)stopBreath();const sw=$('sweep');if(sw&&document.documentElement.dataset.fx!=='off'&&route.last&&route.last!==v){requestAnimationFrame(()=>{sw.classList.remove('go');void sw.offsetWidth;sw.classList.add('go')})}route.last=v;if(v==='moi')drawW();if(v==='sport')recovery();if(v==='accueil')renderHome();if(v==='suivi'){try{renderWeekCard();renderDuo();renderAutoBk()}catch(e){}}lazyPane(document.querySelector(`section[data-v="${v}"]`));if(v==='sommeil'){renderSleep();renderBModes();renderGrnd();renderGood();sleepKpi()}if(v==='suivi')renderSuivi();$('coachBtn').classList.toggle('on',v==='coach');window.scrollTo(0,0);
 }
@@ -12823,11 +13646,11 @@ function coachMsg(){const A=activeDays(),d1=dkey(Date.now()-864e5),d2=dkey(Date.
   const st=streak().st;if(st>=7&&st%7===0)return`${st} jours d'affilée : cette habitude devient vraiment la tienne !`;
   return'';}
 /* ---------- Mises à jour automatiques ---------- */
-const APP_VERSION='2026.12.07-109';
+const APP_VERSION='2026.12.07-110';
 
 /* ---- Quoi de neuf (après une mise à jour) ---- */
 const NEWS=[
- ['2026.12.07-109','L\'IA gratuite épargnée','La vérification des photos de plats ne se fait plus en arrière-plan sur toutes les listes : seulement quand tu ouvres un plat, 6 fois par jour au plus. L\'IA reste disponible pour toi.','cuisine',''],
+ ['2026.12.07-110','Une app beaucoup plus simple','5 onglets clairs : Aujourd\'hui · Manger · Bouger · Progrès · Moi. Ta liste de courses a sa page (Manger › Courses). Les ingrédients sont en haut de chaque recette. Les rappels deviennent de vraies alarmes dans ton téléphone, sans rien installer. Tu peux supprimer tes vieilles sauvegardes et tes anciens scans. Tout le reste est dans « Tous les outils ».','accueil',''],
  ['2026.12.06-108','Photos vérifiées par l\'IA','Avant d\'afficher la photo d\'un plat, l\'IA regarde plusieurs photos trouvées et garde celle qui correspond vraiment au plat (pas un autre plat, pas l\'ingrédient cru, pas un emballage). Dans « Changer de photo », les meilleures portent « ✓ vérifiée ».','cuisine',''],
  ['2026.12.06-107','Toujours une vraie photo','Plus aucun dessin : chaque plat et chaque aliment affiche une vraie photo, cherchée dans plusieurs banques d\'images libres. Touche « Changer de photo » pour choisir parmi plusieurs photos du plat ; ton choix est gardé. Un lien ouvre aussi Google Images pour regarder.','cuisine',''],
  ['2026.12.06-106','Plus simple, plus beau, plus juste','Nouveau bouton « + Noter » en bas à droite : eau, repas, poids ou nuit en 1 toucher, avec « Annuler ». Une loupe en haut pour tout retrouver. L\'accueil te dit quoi faire maintenant. Séance : « Comme la dernière fois », repos qui continue écran verrouillé, et reprise si l\'app se ferme. Repas : « Comme hier », portions parlantes, protéines d\'abord. Nouveaux graphiques de progrès, photos de plats plus justes, une lumière propre à chaque thème et un nouveau thème Jardin zen.','accueil',''],
