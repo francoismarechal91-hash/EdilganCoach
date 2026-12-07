@@ -10333,6 +10333,11 @@ const IMG10=(()=>{
   let pvT=0;const pvSave=()=>{clearTimeout(pvT);pvT=setTimeout(()=>{try{const ks=Object.keys(PV);if(ks.length>400)ks.slice(0,ks.length-400).forEach(k=>delete PV[k]);store.set('photoVerif',PV)}catch(e){}},800)};
   const sid=s=>String(s||'').replace(/\/\d+px-/,'/').replace(/\?.*$/,'').slice(-90);
   const VFAIL=new Set(),VQ=[];let VR=0;
+  /* Économie d'IA : la vérification des photos ne doit jamais épuiser l'IA gratuite de la personne.
+     Seulement quand elle ouvre un plat (fiche ou « Changer de photo »), 6 au plus par jour, pause de 30 min après un échec. */
+  let VPAUSE=0;const vDay=()=>{try{const o=store.get('photoVerifN',{}),d=new Date().toDateString();return o&&o.d===d?(+o.n||0):0}catch(e){return 0}};
+  const vSpend=()=>{try{store.set('photoVerifN',{d:new Date().toDateString(),n:vDay()+1})}catch(e){}};
+  const vOK=b=>Date.now()>VPAUSE&&vDay()<6&&!!(b&&b.closest&&b.closest('#ov,.sheet,dialog,[role=dialog]'));
   const vis=b=>{try{const r=b.getBoundingClientRect();return r.width>0&&r.bottom>-50&&r.top<innerHeight+50?1:0}catch(e){return 0}};
   function vqueue(box,fn){return new Promise(res=>{VQ.push({box,fn,res});pump()})}
   function pump(){while(VR<2&&VQ.length){VQ.sort((a,b)=>vis(b.box)-vis(a.box));const t=VQ.shift();VR++;Promise.resolve().then(t.fn).then(t.res,()=>t.res(null)).finally(()=>{VR--;pump()})}}
@@ -10343,13 +10348,13 @@ const IMG10=(()=>{
       g.fillStyle='rgba(0,0,0,.78)';g.beginPath();g.arc(x+24,y+24,19,0,7);g.fill();g.fillStyle='#fff';g.font='bold 22px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(String(i+1),x+24,y+25)});
     return new Promise(ok=>{try{cv.toBlob(b=>ok(b),'image/jpeg',.7)}catch(e){ok(null)}})}
   /* notes 0-10 pour chaque image (ordre de L) ; null si l'IA ne répond pas */
-  async function vnotes(name,en,desc,ims){if(!ims.length)return null;const pl=await planche(ims);if(!pl)return null;
+  async function vnotes(name,en,desc,ims){if(!ims.length||Date.now()<VPAUSE)return null;const pl=await planche(ims);if(!pl)return null;vSpend();
     const r=await tmo(askJSON(`Vérifie ces photos de plats. Sur la planche, chaque photo porte un numéro (1 à ${ims.length}).
 Le plat attendu : « ${name} »${en?` (en anglais : ${en})`:''}${desc?`. Description : ${String(desc).slice(0,140)}`:''}.
 Pour chaque numéro, dis si la photo montre bien CE plat, cuisiné et prêt à manger. Note 0 à 2 si : autre plat, ingrédient cru au lieu du plat cuisiné, personne visible, emballage ou logo, dessin ou illustration. Note 8 à 10 seulement si c'est clairement ce plat.
-Format JSON : {"photos":[{"n":1,"note":0,"raison":"5 mots maximum"}]}`,{images:[pl],modelTier:'default',cache:false}),30000);
+Format JSON : {"photos":[{"n":1,"note":0,"raison":"5 mots maximum"}]}`,{images:[pl],modelTier:'default',cache:false}),30000).catch(()=>null);
     const out=ims.map(()=>-1);arr(r&&r.photos).forEach(x=>{const i=Math.round(+(x&&x.n))-1,v=+(x&&x.note);if(i>=0&&i<out.length&&isFinite(v))out[i]=Math.max(0,Math.min(10,v))});
-    return out.some(v=>v>=0)?out:null}
+    if(!out.some(v=>v>=0)){VPAUSE=Date.now()+30*60e3;return null}return out}
   /* choix de la personne (coach_photoChoix) */
   let PCH=null;const pch=()=>{if(!PCH){PCH=store.get('photoChoix',{});if(!PCH||typeof PCH!=='object'||Array.isArray(PCH))PCH={}}return PCH};
   /* ---------- remplissage d'un cadre : tenace, en parallèle, jusqu'à une vraie photo ---------- */
@@ -10372,7 +10377,7 @@ Format JSON : {"photos":[{"n":1,"note":0,"raison":"5 mots maximum"}]}`,{images:[
       (s=>s?[C(()=>wiki('fr.wikipedia.org',s)),C(()=>openverse(s,s)),C(()=>commons(s))]:[])(simplify(n)),
       ing?[C(()=>wikiTitle('en.wikipedia.org',ing))]:[],
       cat&&CATW[cat]?[C(()=>wikiTitle('en.wikipedia.org',CATW[cat][0])),C(()=>openverse(CATW[cat][1],CATW[cat][1]))]:[]];
-    let bestAll=null;const noV=ch||prod||VFAIL.has(key);
+    let bestAll=null;const noV=ch||prod||VFAIL.has(key)||!vOK(box);
     for(let i=0;i<stages.length;i++){ctx.lvl=i;const res=await Promise.all(stages[i].map(fn=>fn()));if(!box.isConnected)return;
       const seen=new Set(),Cs=res.flat().filter(w=>{if(!w||!w.src)return false;const k=sid(w.src);if(seen.has(k))return false;seen.add(k);return true}).slice(0,4);if(!Cs.length)continue;
       const Ls=(await Promise.all(Cs.map(async w=>{const r=await loadW(box,w);return r?{w,r}:null}))).filter(Boolean);if(!box.isConnected)return;if(!Ls.length)continue;
@@ -12818,10 +12823,11 @@ function coachMsg(){const A=activeDays(),d1=dkey(Date.now()-864e5),d2=dkey(Date.
   const st=streak().st;if(st>=7&&st%7===0)return`${st} jours d'affilée : cette habitude devient vraiment la tienne !`;
   return'';}
 /* ---------- Mises à jour automatiques ---------- */
-const APP_VERSION='2026.12.06-108';
+const APP_VERSION='2026.12.07-109';
 
 /* ---- Quoi de neuf (après une mise à jour) ---- */
 const NEWS=[
+ ['2026.12.07-109','L\'IA gratuite épargnée','La vérification des photos de plats ne se fait plus en arrière-plan sur toutes les listes : seulement quand tu ouvres un plat, 6 fois par jour au plus. L\'IA reste disponible pour toi.','cuisine',''],
  ['2026.12.06-108','Photos vérifiées par l\'IA','Avant d\'afficher la photo d\'un plat, l\'IA regarde plusieurs photos trouvées et garde celle qui correspond vraiment au plat (pas un autre plat, pas l\'ingrédient cru, pas un emballage). Dans « Changer de photo », les meilleures portent « ✓ vérifiée ».','cuisine',''],
  ['2026.12.06-107','Toujours une vraie photo','Plus aucun dessin : chaque plat et chaque aliment affiche une vraie photo, cherchée dans plusieurs banques d\'images libres. Touche « Changer de photo » pour choisir parmi plusieurs photos du plat ; ton choix est gardé. Un lien ouvre aussi Google Images pour regarder.','cuisine',''],
  ['2026.12.06-106','Plus simple, plus beau, plus juste','Nouveau bouton « + Noter » en bas à droite : eau, repas, poids ou nuit en 1 toucher, avec « Annuler ». Une loupe en haut pour tout retrouver. L\'accueil te dit quoi faire maintenant. Séance : « Comme la dernière fois », repos qui continue écran verrouillé, et reprise si l\'app se ferme. Repas : « Comme hier », portions parlantes, protéines d\'abord. Nouveaux graphiques de progrès, photos de plats plus justes, une lumière propre à chaque thème et un nouveau thème Jardin zen.','accueil',''],
